@@ -123,7 +123,7 @@ jobs:
             cd Docker-helmcharts
             git checkout main
             ls
-            cd iom-demo
+            cd iom-octosuite-admin
             cat values.yaml
             sed -i '/tag:/d' values.yaml
             sed -i "/repository/a \ \ tag: $VERSION " values.yaml

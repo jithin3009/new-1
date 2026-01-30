@@ -14,8 +14,6 @@ RUN npm run build
 WORKDIR /usr/src/app
 
 RUN npm install -g serve
- 
- 
   
 CMD ["serve", "-s", "dist", "-l", "3000"]
 
