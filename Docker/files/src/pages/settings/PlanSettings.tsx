@@ -1,14 +1,14 @@
 
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { PageHeader, Card, Button, Table, Thead, Tbody, Tr, Th, Td } from '../../components/UI';
 import { TrendingUp, CreditCard, ArrowUpRight, Zap } from '../../components/Icons';
 import { usageData } from '../../data/usage';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const PlanSettings: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const goBack = () => navigate('/dashboard');
 
   const invoices = [
@@ -21,14 +21,14 @@ const PlanSettings: React.FC = () => {
 
   return (
     <div className="p-6 space-y-8 max-w-[1200px] mx-auto animate-in fade-in duration-500">
-      <PageHeader 
-        title={t('plan_billing')} 
-        breadcrumbs={[{ label: t('settings') }, { label: t('plan_billing') }]} 
+      <PageHeader
+        title={t('plan_billing')}
+        breadcrumbs={[{ label: t('settings') }, { label: t('plan_billing') }]}
         onBack={goBack}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
+
         {/* Left Column: Current Plan Summary */}
         <div className="md:col-span-1 space-y-6">
           <Card className="p-8 border-brand-medium/20 shadow-md">
@@ -71,7 +71,7 @@ const PlanSettings: React.FC = () => {
 
         {/* Right Column: Billing & Payment */}
         <div className="md:col-span-2 space-y-8">
-          
+
           {/* Payment Method */}
           <Card className="p-8">
             <div className="flex items-center gap-3 mb-6">

@@ -1,14 +1,15 @@
 
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { BrandLogo } from '../components/BrandLogo';
 import { Button, Input, Card } from '../components/UI';
 import { Shield, Globe, Lock, User, Mail, ArrowRight } from '../components/Icons';
 import { useTranslation } from '../contexts/LanguageContext';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 const Signup: React.FC = () => {
   const { t, language, setLanguage } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -24,9 +25,9 @@ const Signup: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-[#F4F4F4] dark:bg-[#050505] flex flex-col items-center justify-center p-6 relative overflow-hidden">
       <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-[#474D22] opacity-5 blur-[120px] rounded-full pointer-events-none"></div>
-      
+
       <div className="absolute top-0 right-0 p-8 z-10">
-        <button 
+        <button
           onClick={() => setLanguage(language === 'en' ? 'de' : 'en')}
           className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#161616] border border-gray-200 dark:border-gray-800 text-[10px] font-bold uppercase tracking-wider text-[#474D22] dark:text-white hover:border-[#474D22] transition-colors shadow-sm"
         >
@@ -38,10 +39,10 @@ const Signup: React.FC = () => {
       <div className="w-full max-w-[440px] z-10">
         <div className="flex flex-col items-center mb-10 text-center">
           <div className="w-16 h-16 bg-[#474D22] flex items-center justify-center mb-6 shadow-xl">
-             <BrandLogo type="main" size={32} />
+            <BrandLogo type="main" size={32} />
           </div>
           <h1 className="text-2xl font-bold text-[#161616] dark:text-white tracking-tight uppercase">
-             Create Enterprise Account
+            Create Enterprise Account
           </h1>
           <p className="text-xs font-bold text-gray-500 uppercase tracking-[0.2em] mt-3">Multichannel Gateway Registration</p>
         </div>
@@ -74,8 +75,8 @@ const Signup: React.FC = () => {
             </div>
 
             <div className="pt-4">
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full h-12 text-xs font-bold tracking-[0.15em] shadow-lg"
                 disabled={isLoading}
               >
@@ -93,8 +94,8 @@ const Signup: React.FC = () => {
         </Card>
 
         <div className="mt-8 flex items-center justify-center gap-2 text-gray-400 dark:text-gray-600 opacity-60">
-           <Shield size={12} />
-           <span className="text-[10px] font-bold uppercase tracking-widest">ISO 27001 Certified Gateway</span>
+          <Shield size={12} />
+          <span className="text-[10px] font-bold uppercase tracking-widest">ISO 27001 Certified Gateway</span>
         </div>
       </div>
     </div>

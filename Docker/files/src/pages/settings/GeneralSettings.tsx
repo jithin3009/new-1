@@ -1,25 +1,25 @@
 
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { PageHeader, Card, Button, Input, Select } from '../../components/UI';
 import { User, Globe } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const GeneralSettings: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const goBack = () => navigate('/dashboard');
 
   return (
     <div className="p-6 space-y-8 max-w-[1200px] mx-auto animate-in fade-in duration-500">
-      <PageHeader 
-        title={t('general_settings')} 
-        breadcrumbs={[{ label: t('settings') }, { label: t('general_settings') }]} 
+      <PageHeader
+        title={t('general_settings')}
+        breadcrumbs={[{ label: t('settings') }, { label: t('general_settings') }]}
         onBack={goBack}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
+
         {/* Left Column: Profile Card */}
         <div className="md:col-span-1">
           <Card className="p-8 text-center flex flex-col items-center border-brand-light">
@@ -35,14 +35,14 @@ const GeneralSettings: React.FC = () => {
 
         {/* Right Column: Settings Sections */}
         <div className="md:col-span-2 space-y-6">
-          
+
           {/* Section: Profile Info */}
           <Card className="p-8 space-y-6">
             <div className="flex items-center gap-3 mb-2">
               <User className="text-brand-medium" size={20} />
               <h4 className="text-sm font-black uppercase tracking-widest text-brand-dark dark:text-white">{t('personal_information')}</h4>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-1.5">
                 <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-medium/60 ml-1">{t('first_name')}</label>
@@ -65,7 +65,7 @@ const GeneralSettings: React.FC = () => {
               <Globe className="text-brand-medium" size={20} />
               <h4 className="text-sm font-black uppercase tracking-widest text-brand-dark dark:text-white">{t('interface_preferences')}</h4>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <Select label={t('language')} defaultValue="English (US)">
                 <option className="dark:bg-brand-card-dark">English (US)</option>
@@ -81,8 +81,8 @@ const GeneralSettings: React.FC = () => {
           </Card>
 
           <div className="flex justify-end gap-3 pt-4">
-             <Button variant="ghost">{t('discard_changes')}</Button>
-             <Button variant="primary" className="px-10">{t('save_changes')}</Button>
+            <Button variant="ghost">{t('discard_changes')}</Button>
+            <Button variant="primary" className="px-10">{t('save_changes')}</Button>
           </div>
         </div>
       </div>

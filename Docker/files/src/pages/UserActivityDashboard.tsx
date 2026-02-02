@@ -1,14 +1,14 @@
 
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { PageHeader, Card, Table, Thead, Tbody, Tr, Th, Td } from '../components/UI';
-import { 
-  Activity, User, Check, AlertCircle, FileText, Settings, Download, Lock, TrendingUp 
+import {
+  Activity, User, Check, AlertCircle, FileText, Settings, Download, Lock, TrendingUp
 } from '../components/Icons';
 import { activityData, userStats, ActivityType } from '../data/userActivity';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 const UserActivityDashboard: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
 
   const getActivityIcon = (type: ActivityType) => {
     switch (type) {
@@ -31,8 +31,8 @@ const UserActivityDashboard: React.FC = () => {
 
   return (
     <div className="p-6 space-y-8 max-w-[1600px] mx-auto animate-in fade-in duration-500">
-      <PageHeader 
-        title="User Activity" 
+      <PageHeader
+        title="User Activity"
         breadcrumbs={[{ label: 'Settings' }, { label: 'Users' }, { label: 'Activity' }]}
         onBack={() => navigate('/settings/users')}
       />
@@ -72,15 +72,15 @@ const UserActivityDashboard: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        
+
         {/* Activity Feed */}
         <div className="xl:col-span-2 space-y-6">
           <Card className="overflow-hidden border-t-4 border-t-brand-medium p-0">
             <div className="px-6 py-4 border-b border-gray-200 dark:border-[#333] flex items-center justify-between bg-white dark:bg-[#161616]">
-               <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Recent Activity Log</h3>
-               <button className="text-[10px] font-bold uppercase text-brand-medium hover:text-brand-dark transition-colors">View All</button>
+              <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Recent Activity Log</h3>
+              <button className="text-[10px] font-bold uppercase text-brand-medium hover:text-brand-dark transition-colors">View All</button>
             </div>
-            
+
             <Table>
               <Thead>
                 <Tr isHeader>
@@ -127,53 +127,53 @@ const UserActivityDashboard: React.FC = () => {
 
         {/* Analytics / Distribution */}
         <div className="space-y-6">
-           <Card className="p-6">
-              <div className="flex items-center gap-2 mb-6">
-                 <TrendingUp size={18} className="text-brand-medium" />
-                 <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Action Distribution</h3>
-              </div>
-              
-              <div className="space-y-6">
-                 {/* Invoice Actions */}
-                 <div>
-                    <div className="flex justify-between items-end mb-2">
-                       <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Invoices Sent</span>
-                       <span className="text-sm font-bold text-brand-dark dark:text-white">65%</span>
-                    </div>
-                    <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
-                       <div className="h-full bg-brand-medium w-[65%] rounded-full" />
-                    </div>
-                 </div>
+          <Card className="p-6">
+            <div className="flex items-center gap-2 mb-6">
+              <TrendingUp size={18} className="text-brand-medium" />
+              <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Action Distribution</h3>
+            </div>
 
-                 {/* System Config */}
-                 <div>
-                    <div className="flex justify-between items-end mb-2">
-                       <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">System Config</span>
-                       <span className="text-sm font-bold text-brand-dark dark:text-white">15%</span>
-                    </div>
-                    <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
-                       <div className="h-full bg-blue-500 w-[15%] rounded-full" />
-                    </div>
-                 </div>
-
-                 {/* Logins */}
-                 <div>
-                    <div className="flex justify-between items-end mb-2">
-                       <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Logins</span>
-                       <span className="text-sm font-bold text-brand-dark dark:text-white">20%</span>
-                    </div>
-                    <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
-                       <div className="h-full bg-purple-500 w-[20%] rounded-full" />
-                    </div>
-                 </div>
+            <div className="space-y-6">
+              {/* Invoice Actions */}
+              <div>
+                <div className="flex justify-between items-end mb-2">
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Invoices Sent</span>
+                  <span className="text-sm font-bold text-brand-dark dark:text-white">65%</span>
+                </div>
+                <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
+                  <div className="h-full bg-brand-medium w-[65%] rounded-full" />
+                </div>
               </div>
 
-              <div className="mt-8 p-4 bg-gray-50 dark:bg-[#1A1A1A] rounded border border-gray-100 dark:border-[#333]">
-                 <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                    <strong>Insight:</strong> Most user activity occurs between 08:00 and 11:00 AM on Tuesdays.
-                 </p>
+              {/* System Config */}
+              <div>
+                <div className="flex justify-between items-end mb-2">
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">System Config</span>
+                  <span className="text-sm font-bold text-brand-dark dark:text-white">15%</span>
+                </div>
+                <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
+                  <div className="h-full bg-blue-500 w-[15%] rounded-full" />
+                </div>
               </div>
-           </Card>
+
+              {/* Logins */}
+              <div>
+                <div className="flex justify-between items-end mb-2">
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Logins</span>
+                  <span className="text-sm font-bold text-brand-dark dark:text-white">20%</span>
+                </div>
+                <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
+                  <div className="h-full bg-purple-500 w-[20%] rounded-full" />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 p-4 bg-gray-50 dark:bg-[#1A1A1A] rounded border border-gray-100 dark:border-[#333]">
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                <strong>Insight:</strong> Most user activity occurs between 08:00 and 11:00 AM on Tuesdays.
+              </p>
+            </div>
+          </Card>
         </div>
       </div>
     </div>

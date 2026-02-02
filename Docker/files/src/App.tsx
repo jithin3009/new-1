@@ -42,7 +42,7 @@ const AppContent: React.FC = () => {
     return () => clearTimeout(timer);
   }, [location.pathname]);
 
-  if (!isAuthenticated) {
+  if (isAuthenticated) {
     return (
       <Routes>
         <Route path="/" element={<Navigate to="/admin" replace />} />

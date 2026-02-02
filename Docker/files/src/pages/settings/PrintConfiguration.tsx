@@ -1,16 +1,17 @@
 
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { Card, PageHeader, Button, Toggle, Radio, CustomSelect, Input, Select } from '../../components/UI';
-import { 
-  FileText, Settings, ArrowLeft, AlignLeft, AlignRight, Check, 
+import {
+  FileText, Settings, ArrowLeft, AlignLeft, AlignRight, Check,
   Printer, Mail, Package, User, MapPin, Tag, TrendingUp
 } from '../../components/Icons';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const PrintConfiguration: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
-  
+
   const queryParams = new URLSearchParams(location.search);
   const isOnboarding = queryParams.get('onboarding') === 'true';
   const obStep = queryParams.get('step');
@@ -19,7 +20,7 @@ const PrintConfiguration: React.FC = () => {
 
   const [view, setView] = useState<'selection' | 'form'>('selection');
   const [activeTab, setActiveTab] = useState('Print & Envelop Settings');
-  
+
   // Tab 1 State
   const [paperSize, setPaperSize] = useState('Letter');
   const [paperWeight, setPaperWeight] = useState('80');
@@ -32,7 +33,7 @@ const PrintConfiguration: React.FC = () => {
   const [customWindow, setCustomWindow] = useState(true);
   const [prePrintedLogo, setPrePrintedLogo] = useState(true);
   const [insertAddDocs, setInsertAddDocs] = useState(false);
-  
+
   // Tab 2 State
   const [postageService, setPostageService] = useState('B2');
   const [rrn, setRrn] = useState('234324345');
@@ -52,19 +53,19 @@ const PrintConfiguration: React.FC = () => {
 
   const goBack = () => {
     if (view === 'form') {
-        setView('selection');
+      setView('selection');
     } else if (isOnboarding) {
-        navigate(`/onboarding?step=${obStep}`);
+      navigate(`/onboarding?step=${obStep}`);
     } else {
-        navigate('/dashboard');
+      navigate('/dashboard');
     }
   };
 
   const handleFinish = () => {
     if (isOnboarding) {
-        navigate(`/onboarding?step=${obStep}&finished=${obType}&category=${obCategory}`);
+      navigate(`/onboarding?step=${obStep}&finished=${obType}&category=${obCategory}`);
     } else {
-        navigate('/dashboard');
+      navigate('/dashboard');
     }
   };
 
@@ -136,26 +137,26 @@ const PrintConfiguration: React.FC = () => {
         </div>
 
         <div className="pt-4 p-6 bg-[#f4f4f4] dark:bg-[#262626] border border-gray-300 dark:border-gray-600 space-y-6">
-           <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Package size={16} className="text-brand-medium" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-brand-dark dark:text-white">Additional Inserts</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Package size={16} className="text-brand-medium" />
+              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-dark dark:text-white">Additional Inserts</span>
+            </div>
+            <Toggle label="ON" enabled={insertAddDocs} onChange={setInsertAddDocs} />
+          </div>
+
+          {insertAddDocs && (
+            <div className="grid grid-cols-2 gap-6 animate-in slide-in-from-top-2 duration-300">
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest ml-1">Insert Name *</label>
+                <Input value="TEST" onChange={() => { }} />
               </div>
-              <Toggle label="ON" enabled={insertAddDocs} onChange={setInsertAddDocs} />
-           </div>
-           
-           {insertAddDocs && (
-             <div className="grid grid-cols-2 gap-6 animate-in slide-in-from-top-2 duration-300">
-                <div className="space-y-1.5">
-                   <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest ml-1">Insert Name *</label>
-                   <Input value="TEST" onChange={()=>{}} />
-                </div>
-                <div className="space-y-1.5">
-                   <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest ml-1">Quantity *</label>
-                   <Input value="510" onChange={()=>{}} />
-                </div>
-             </div>
-           )}
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest ml-1">Quantity *</label>
+                <Input value="510" onChange={() => { }} />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -165,14 +166,14 @@ const PrintConfiguration: React.FC = () => {
     <div className="p-8 lg:p-12 space-y-12 animate-in fade-in duration-300">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-1 space-y-4">
-           <div className="flex items-center gap-3 border-b border-gray-200 dark:border-white/10 pb-4">
+          <div className="flex items-center gap-3 border-b border-gray-200 dark:border-white/10 pb-4">
             <TrendingUp size={18} className="text-brand-medium" />
             <h5 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Postage Service</h5>
           </div>
           <CustomSelect label="Service Type *" value={postageService} options={['B2', 'B1', 'A', 'Priority']} onSelect={setPostageService} />
           <div className="space-y-1.5">
-             <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest ml-1">Reference Number (RRN) *</label>
-             <Input value={rrn} onChange={(e) => setRrn(e.target.value)} />
+            <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest ml-1">Reference Number (RRN) *</label>
+            <Input value={rrn} onChange={(e) => setRrn(e.target.value)} />
           </div>
         </div>
 
@@ -201,7 +202,7 @@ const PrintConfiguration: React.FC = () => {
               </div>
             </div>
             <div className="grid grid-cols-3 gap-4 md:col-span-2">
-               <div className="space-y-1.5">
+              <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest ml-1">Postal Code *</label>
                 <Input value={postalCode} onChange={(e) => setPostalCode(e.target.value)} />
               </div>
@@ -228,7 +229,7 @@ const PrintConfiguration: React.FC = () => {
           </div>
           <Toggle label="ENABLED" enabled={articleEnabled} onChange={setArticleEnabled} />
         </div>
-        
+
         {articleEnabled && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-in slide-in-from-top-4 duration-500">
             <CustomSelect label="Target Article *" value={article} options={['testarticle (47)', 'Service Fee (01)', 'Hardware (12)']} onSelect={setArticle} />
@@ -255,9 +256,9 @@ const PrintConfiguration: React.FC = () => {
   if (view === 'selection') {
     return (
       <div className={`p-10 space-y-8 max-w-[1200px] mx-auto animate-in fade-in duration-500 ${isOnboarding ? 'pt-24' : ''}`}>
-        <PageHeader 
-          title="Print configuration" 
-          breadcrumbs={[{ label: 'Settings' }, { label: 'Channels' }, { label: 'Print' }]} 
+        <PageHeader
+          title="Print configuration"
+          breadcrumbs={[{ label: 'Settings' }, { label: 'Channels' }, { label: 'Print' }]}
           onBack={goBack}
         />
         <div className="space-y-6">
@@ -271,13 +272,13 @@ const PrintConfiguration: React.FC = () => {
                 <span className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Invoice</span>
               </div>
               <div className="flex items-center gap-2 px-4 py-1.5 bg-brand-dark text-white text-[9px] font-bold uppercase tracking-widest">
-                 <Settings size={12} strokeWidth={3} /> Configure Output
+                <Settings size={12} strokeWidth={3} /> Configure Output
               </div>
             </div>
-            
+
             <div className="aspect-[1.1/1] bg-[#f4f4f4] dark:bg-[#161616] border border-dashed border-gray-300 dark:border-gray-700 flex flex-col items-center justify-center gap-3 opacity-50 cursor-not-allowed">
-                <Printer size={32} className="text-gray-400" strokeWidth={1.5} />
-                <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Add Template</span>
+              <Printer size={32} className="text-gray-400" strokeWidth={1.5} />
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Add Template</span>
             </div>
           </div>
         </div>
@@ -287,26 +288,25 @@ const PrintConfiguration: React.FC = () => {
 
   return (
     <div className={`p-10 space-y-8 max-w-[1200px] mx-auto animate-in slide-in-from-right-4 duration-500 ${isOnboarding ? 'pt-24' : ''}`}>
-      <PageHeader 
-        title="Print configuration" 
-        breadcrumbs={[{ label: 'Settings' }, { label: 'Channels' }, { label: 'Print' }, { label: 'Invoice' }]} 
+      <PageHeader
+        title="Print configuration"
+        breadcrumbs={[{ label: 'Settings' }, { label: 'Channels' }, { label: 'Print' }, { label: 'Invoice' }]}
         onBack={() => setView('selection')}
       />
-      
+
       <Card className="p-0 border-gray-200 dark:border-gray-700 shadow-none overflow-hidden">
         <div className="flex bg-[#f4f4f4] dark:bg-[#262626] border-b border-gray-200 dark:border-gray-700">
           {[
-            { id: 'Print & Envelop Settings', icon: Printer }, 
+            { id: 'Print & Envelop Settings', icon: Printer },
             { id: 'Return Address & Article Settings', icon: MapPin }
           ].map(tab => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 py-6 flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-widest relative transition-all ${
-                activeTab === tab.id 
-                  ? 'bg-white dark:bg-[#161616] text-brand-dark dark:text-white border-t-2 border-brand-medium' 
+              className={`flex-1 py-6 flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-widest relative transition-all ${activeTab === tab.id
+                  ? 'bg-white dark:bg-[#161616] text-brand-dark dark:text-white border-t-2 border-brand-medium'
                   : 'text-gray-500 hover:bg-gray-200 dark:hover:bg-[#353535]'
-              }`}
+                }`}
             >
               <tab.icon size={16} className={activeTab === tab.id ? 'text-brand-medium' : 'text-gray-400'} />
               {tab.id}
@@ -319,15 +319,15 @@ const PrintConfiguration: React.FC = () => {
         </div>
 
         <div className="p-8 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-0 bg-[#f4f4f4] dark:bg-[#262626]">
-          <Button 
-            variant="ghost" 
+          <Button
+            variant="ghost"
             onClick={() => {
               if (activeTab === 'Return Address & Article Settings') {
                 setActiveTab('Print & Envelop Settings');
               } else {
                 setView('selection');
               }
-            }} 
+            }}
             className="px-10 mr-4 border border-gray-300 dark:border-gray-600"
           >
             {activeTab === 'Print & Envelop Settings' ? 'Discard' : 'Back'}
