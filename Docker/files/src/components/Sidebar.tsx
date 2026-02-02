@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutGrid, ChevronDown, ChevronUp, ArrowRightLeft, 
-  ArrowLeft, Settings, Globe, CreditCard, Check, ArrowDownLeft,
+  ArrowLeft, Settings, Globe, CreditCard, Check, ArrowDownLeft, ArrowUpRight,
   ListOrdered, X, Banknote, BanknoteArrowUp, BanknoteArrowDown, LayoutDashboard, FileText,
   Users, Activity, Building
 } from './Icons';
@@ -89,7 +89,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
           
           {isSettingsMode && (
             <button
-              onClick={() => navigate('admin/dashboard')}
+              onClick={() => navigate('/dashboard')}
               className={`w-full flex items-center h-10 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#1A1A1A] hover:text-[#161616] dark:hover:text-white transition-colors mb-4 ${collapsed ? 'justify-center' : 'px-5'}`}
             >
               <ArrowLeft size={16} className={collapsed ? '' : 'mr-3'} />
@@ -101,7 +101,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
           {!isSettingsMode ? (
             <>
               <button
-                onClick={() => navigate('admin/dashboard')}
+                onClick={() => navigate('/dashboard')}
                 className={`w-full flex items-center h-10 ${TRANSITIONS} ${collapsed ? 'justify-center px-0' : 'justify-between pl-5 pr-4'} ${
                   isActive('/dashboard') 
                     ? 'bg-gray-100 dark:bg-[#161616] font-bold text-[#161616] dark:text-white border-l-[3px] border-[#474D22]' 
@@ -115,37 +115,37 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
               </button>
 
               <button
-                onClick={() => navigate('/admin/companies')}
+                onClick={() => navigate('/debtors/invoice')}
                 className={`w-full flex items-center h-10 ${TRANSITIONS} ${collapsed ? 'justify-center px-0' : 'justify-between pl-5 pr-4'} ${
-                  location.pathname.startsWith('/admin/companies')
+                  isActive('/debtors/invoice') 
                     ? 'bg-gray-100 dark:bg-[#161616] font-bold text-[#161616] dark:text-white border-l-[3px] border-[#474D22]' 
                     : 'border-l-[3px] border-transparent text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#1A1A1A] hover:text-[#161616] dark:hover:text-white'
                 }`}
               >
                 <div className="flex items-center">
-                  <Building size={20} strokeWidth={2} className={`${collapsed ? '' : 'mr-3'} ${location.pathname.startsWith('/admin/companies') ? 'text-[#474D22] dark:text-white' : ''}`} />
-                  {!collapsed && <span className="text-sm font-medium">Companies</span>}
+                  <FileText size={20} strokeWidth={2} className={`${collapsed ? '' : 'mr-3'} ${isActive('/debtors/invoice') ? 'text-[#474D22] dark:text-white' : ''}`} />
+                  {!collapsed && <span className="text-sm font-medium">{t('invoice')}</span>}
                 </div>
               </button>
 
               <button
-                onClick={() => navigate('admin/debtors/invoice')}
+                onClick={() => navigate('/companies')}
                 className={`w-full flex items-center h-10 ${TRANSITIONS} ${collapsed ? 'justify-center px-0' : 'justify-between pl-5 pr-4'} ${
-                  isActive('admin/debtors/invoice') 
+                  location.pathname.startsWith('/companies')
                     ? 'bg-gray-100 dark:bg-[#161616] font-bold text-[#161616] dark:text-white border-l-[3px] border-[#474D22]' 
                     : 'border-l-[3px] border-transparent text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#1A1A1A] hover:text-[#161616] dark:hover:text-white'
                 }`}
               >
                 <div className="flex items-center">
-                  <FileText size={20} strokeWidth={2} className={`${collapsed ? '' : 'mr-3'} ${isActive('admin/debtors/invoice') ? 'text-[#474D22] dark:text-white' : ''}`} />
-                  {!collapsed && <span className="text-sm font-medium">{t('invoice')}</span>}
+                  <Building size={20} strokeWidth={2} className={`${collapsed ? '' : 'mr-3'} ${location.pathname.startsWith('/companies') ? 'text-[#474D22] dark:text-white' : ''}`} />
+                  {!collapsed && <span className="text-sm font-medium">Companies</span>}
                 </div>
               </button>
             </>
           ) : (
             <div>
               <button
-                onClick={() => navigate('admin/settings/general')}
+                onClick={() => navigate('/settings/general')}
                 className={`w-full flex items-center h-10 ${TRANSITIONS} ${collapsed ? 'justify-center px-0' : 'justify-between pl-5 pr-4'} ${
                   isActive('/settings/general') 
                     ? 'bg-gray-100 dark:bg-[#161616] font-bold text-[#161616] dark:text-white border-l-[3px] border-[#474D22]' 
@@ -168,7 +168,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                   }`}
                 >
                   <div className="flex items-center">
-                    <Globe size={16} className={`mr-3 ${location.pathname.includes('/channels') ? 'text-[#474D22] dark:text-white' : ''}`} />
+                    <ArrowUpRight size={16} className={`mr-3 ${location.pathname.includes('/channels') ? 'text-[#474D22] dark:text-white' : ''}`} />
                     {!collapsed && <span className="text-sm font-medium">{t('channel_settings')}</span>}
                   </div>
                   {!collapsed && (expandedMenus['Channels'] ? <ChevronUp size={14} /> : <ChevronDown size={14} />)}
@@ -179,7 +179,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                     {channelOrder.map((chan) => (
                       <div 
                         key={chan.name}
-                        onClick={() => navigate(`/admin/settings/channels/${chan.name.toLowerCase()}`)}
+                        onClick={() => navigate(`/settings/channels/${chan.name.toLowerCase()}`)}
                         className={`w-full flex items-center justify-between h-9 pl-14 pr-4 text-[13px] font-medium cursor-pointer transition-colors group ${
                           isActive(`/settings/channels/${chan.name.toLowerCase()}`) 
                             ? 'text-[#474D22] dark:text-white font-bold bg-gray-50 dark:bg-[#1A1A1A]' 
@@ -193,15 +193,15 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                     
                     {/* Change Priority Button (Now links to page) */}
                     <button 
-                      onClick={() => navigate('admin/settings/channels/priority')}
+                      onClick={() => navigate('/settings/channels/priority')}
                       className={`w-full flex items-center h-9 pl-14 pr-4 text-[13px] font-medium transition-colors mt-1 border-t border-gray-100 dark:border-white/5 ${
                         isActive('/settings/channels/priority')
-                          ? 'text-brand-dark dark:text-white font-bold bg-gray-50 dark:bg-[#1A1A1A]'
-                          : 'text-brand-medium hover:text-brand-dark dark:text-brand-bright dark:hover:text-white'
+                          ? 'text-brand-dark dark:text-white font-bold bg-brand-secondary dark:bg-[#1A1A1A]'
+                          : 'text-brand-medium hover:text-brand-dark dark:text-brand-bright dark:hover:text-white bg-brand-light/40 dark:bg-white/5 hover:bg-brand-light dark:hover:bg-white/10'
                       }`}
                     >
                       <ListOrdered size={14} className="mr-2 opacity-80" />
-                      <span>{t('change_priority')}</span>
+                      <span>{t('channel_priority')}</span>
                     </button>
                   </div>
                 )}
@@ -232,7 +232,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                     ].map((chan) => (
                       <div 
                         key={chan.name}
-                        onClick={() => navigate(`admin/settings/inbound/${chan.path}`)}
+                        onClick={() => navigate(`/settings/inbound/${chan.path}`)}
                         className={`w-full flex items-center justify-between h-9 pl-14 pr-4 text-[13px] font-medium cursor-pointer transition-colors group ${
                           isActive(`/settings/inbound/${chan.path}`) 
                             ? 'text-[#474D22] dark:text-white font-bold bg-gray-50 dark:bg-[#1A1A1A]' 
@@ -266,7 +266,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                 {!collapsed && expandedMenus['Users'] && (
                   <div className="bg-white dark:bg-[#0F0F0F] py-1">
                     <div 
-                      onClick={() => navigate('/admin/settings/users')}
+                      onClick={() => navigate('/settings/users')}
                       className={`w-full flex items-center h-9 pl-14 pr-4 text-[13px] font-medium cursor-pointer transition-colors group ${
                         isActive('/settings/users') 
                           ? 'text-[#474D22] dark:text-white font-bold bg-gray-50 dark:bg-[#1A1A1A]' 
@@ -277,7 +277,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                       <span>Management</span>
                     </div>
                     <div 
-                      onClick={() => navigate('/admin/settings/users/activity')}
+                      onClick={() => navigate('/settings/users/activity')}
                       className={`w-full flex items-center h-9 pl-14 pr-4 text-[13px] font-medium cursor-pointer transition-colors group ${
                         isActive('/settings/users/activity') 
                           ? 'text-[#474D22] dark:text-white font-bold bg-gray-50 dark:bg-[#1A1A1A]' 
@@ -292,7 +292,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
               </div>
 
               <button
-                onClick={() => navigate('/admin/settings/plans')}
+                onClick={() => navigate('/settings/plans')}
                 className={`w-full flex items-center h-10 ${TRANSITIONS} ${collapsed ? 'justify-center px-0' : 'justify-between pl-5 pr-4'} ${
                   isActive('/settings/plans') 
                     ? 'bg-gray-100 dark:bg-[#161616] font-bold text-[#161616] dark:text-white border-l-[3px] border-[#474D22]' 

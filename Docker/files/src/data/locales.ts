@@ -1,5 +1,4 @@
 
-
 export const translations = {
   en: {
     dashboard: "Dashboard",
@@ -47,7 +46,7 @@ export const translations = {
     delivery_notes: "Delivery Notes",
     credit_notes: "Credit Notes",
     general_settings: "General Settings",
-    channel_settings: "Channel Settings",
+    channel_settings: "Outbound Channels",
     plan_billing: "Plan & Billing",
     profile_settings: "Profile Settings",
     sign_out: "Sign out",
@@ -135,7 +134,7 @@ export const translations = {
     email_gateway_verified: "The eMail gateway connection has been successfully verified and saved.",
     continue_dashboard: "Continue to Dashboard",
     all: "All",
-    change_priority: "Change Priority",
+    change_priority: "Channel Priority",
     channel_priority: "Channel Priority",
     save_order: "Save Order",
     processing_order: "Processing Order"
@@ -186,7 +185,7 @@ export const translations = {
     delivery_notes: "Lieferscheine",
     credit_notes: "Gutschriften",
     general_settings: "Allgemein",
-    channel_settings: "Kanaleinstellungen",
+    channel_settings: "Ausgehende Kanäle",
     plan_billing: "Plan & Abrechnung",
     profile_settings: "Profil-Einstellungen",
     sign_out: "Abmelden",
@@ -274,7 +273,7 @@ export const translations = {
     email_gateway_verified: "Die E-Mail-Gateway-Verbindung wurde erfolgreich verifiziert und gespeichert.",
     continue_dashboard: "Weiter zum Dashboard",
     all: "Alle",
-    change_priority: "Priorität ändern",
+    change_priority: "Kanal-Priorität",
     channel_priority: "Kanal-Priorität",
     save_order: "Reihenfolge speichern",
     processing_order: "Verarbeitungsreihenfolge"

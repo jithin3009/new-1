@@ -1,4 +1,5 @@
 
+// ... existing imports ...
 import React, { useState, useMemo } from 'react';
 import { 
   Send, Calendar, RefreshCw, AlertCircle, 
@@ -269,7 +270,7 @@ const DebtorsInvoice: React.FC = () => {
                 {/* Company / User Column */}
                 <Td>
                   <div className="flex flex-col gap-1">
-                    <span className="text-sm font-bold text-[#161616] dark:text-white">{row.customer}</span>
+                    <span className="text-sm font-medium text-[#161616] dark:text-white">{row.customer}</span>
                     {assignedUser ? (
                       <div className="flex items-center gap-2">
                         <div className="w-5 h-5 rounded-full bg-brand-light dark:bg-[#262626] border border-gray-200 dark:border-[#333] flex items-center justify-center text-[8px] font-bold text-brand-dark dark:text-white shrink-0">
