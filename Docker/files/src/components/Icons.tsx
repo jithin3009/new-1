@@ -84,7 +84,9 @@ import {
   // Added Building icon for Onboarding.tsx
   Building,
   // Added MoreHorizontal for UserManagement
-  MoreHorizontal
+  MoreHorizontal,
+  // Added Save icon
+  Save
 } from 'lucide-react';
 import { ChannelType } from '../types';
 
@@ -226,5 +228,6 @@ export {
   Banknote,
   // Added Building icon to export list
   Building,
-  MoreHorizontal
+  MoreHorizontal,
+  Save
 };

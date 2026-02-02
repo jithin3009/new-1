@@ -1,33 +1,107 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { PageHeader, Card, Table, Thead, Tbody, Tr, Th, Td, Button } from '../components/UI';
+import { PageHeader, Card, Table, Thead, Tbody, Tr, Th, Td, Button, Input } from '../components/UI';
 import { 
   Building, MapPin, Mail, Globe, Shield, Check, AlertCircle, FileText, 
-  Users, Zap, Printer, ArrowUpRight, Send 
+  Users, Zap, Printer, ArrowUpRight, Send, Plus, Trash2, X, Save 
 } from '../components/Icons';
 import { companiesData, companyUsersData } from '../data/companies';
 import { invoiceData } from '../data/invoices';
 import { BrandLogo } from '../components/BrandLogo';
 import { ChannelType } from '../types';
+import { DocumentPreview } from '../components/DocumentPreview';
 
 const CompanyDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'INVOICES' | 'USERS' | 'CHANNELS'>('OVERVIEW');
+  const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
 
   const company = companiesData.find(c => c.id === id);
   
+  // State for Users List to handle Add/Delete updates locally
+  const [usersList, setUsersList] = useState<any[]>([]);
+  const [isAddingUser, setIsAddingUser] = useState(false);
+  const [newUser, setNewUser] = useState({ name: '', email: '', role: 'Viewer' });
+  
+  // Filters
+  const [userFilters, setUserFilters] = useState({ name: '', email: '', role: 'All' });
+  const [invoiceFilters, setInvoiceFilters] = useState<Record<string, string>>({});
+
+  // Initialize users list when company loads or changes
+  useEffect(() => {
+    if (company) {
+      setUsersList(companyUsersData.filter(u => u.companyId === company.id));
+    }
+  }, [company]);
+
+  // Filtered Users Logic
+  const filteredUsers = useMemo(() => {
+    return usersList.filter(user => {
+      const matchesName = user.name.toLowerCase().includes(userFilters.name.toLowerCase());
+      const matchesEmail = user.email.toLowerCase().includes(userFilters.email.toLowerCase());
+      const matchesRole = userFilters.role === 'All' || user.role === userFilters.role;
+      return matchesName && matchesEmail && matchesRole;
+    });
+  }, [usersList, userFilters]);
+
+  // Filtered Invoices Logic
+  const companyInvoices = useMemo(() => {
+    if (!company) return [];
+    // First filter by company
+    const baseInvoices = invoiceData.filter(inv => inv.customer.toLowerCase().includes(company.name.toLowerCase()) || company.name.toLowerCase().includes(inv.customer.toLowerCase()));
+    
+    // Then apply column filters
+    return baseInvoices.filter(item => {
+        return Object.entries(invoiceFilters).every(([key, value]) => {
+            if (!value) return true;
+            const itemValue = String(item[key as keyof typeof item] || '').toLowerCase();
+            return itemValue.includes(value.toLowerCase());
+        });
+    });
+  }, [company, invoiceFilters]);
+
+  const handleInvoiceFilterChange = (key: string, value: string) => {
+    setInvoiceFilters(prev => ({ ...prev, [key]: value }));
+  };
+
   if (!company) {
     return <div className="p-10">Company not found</div>;
   }
+  
+  // Handlers for User Management
+  const handleAddUser = () => {
+    if (!newUser.name || !newUser.email) return;
+    
+    const u = {
+      id: `new_${Date.now()}`,
+      companyId: company.id,
+      name: newUser.name,
+      email: newUser.email,
+      role: newUser.role,
+      lastLogin: '-',
+      avatarInitials: newUser.name.split(' ').map(n => n[0]).join('').toUpperCase()
+    };
+    
+    setUsersList([...usersList, u]);
+    setIsAddingUser(false);
+    setNewUser({ name: '', email: '', role: 'Viewer' });
+  };
 
-  const companyInvoices = invoiceData.filter(inv => inv.customer.toLowerCase().includes(company.name.toLowerCase()) || company.name.toLowerCase().includes(inv.customer.toLowerCase()));
-  const companyUsers = companyUsersData.filter(u => u.companyId === company.id);
+  const handleDeleteUser = (userId: string) => {
+    if (window.confirm('Are you sure you want to remove this user from the company?')) {
+      setUsersList(usersList.filter(u => u.id !== userId));
+    }
+  };
 
   const formatSwissCurrency = (val: number) => {
     return new Intl.NumberFormat('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(val) + ' CHF';
   };
+
+  if (selectedInvoice) {
+    return <DocumentPreview type="INVOICE" document={selectedInvoice} onBack={() => setSelectedInvoice(null)} />;
+  }
 
   const renderOverview = () => (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-in fade-in duration-300">
@@ -88,7 +162,8 @@ const CompanyDetail: React.FC = () => {
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-[#1A1A1A] rounded-[6px] border border-gray-100 dark:border-[#333]">
                    <p className="text-[10px] text-gray-400 font-bold uppercase">Users</p>
-                   <p className="text-2xl font-bold text-brand-dark dark:text-white mt-1">{companyUsers.length}</p>
+                   {/* Use usersList.length to reflect live updates */}
+                   <p className="text-2xl font-bold text-brand-dark dark:text-white mt-1">{usersList.length}</p>
                 </div>
              </div>
           </div>
@@ -111,18 +186,87 @@ const CompanyDetail: React.FC = () => {
        <Table>
           <Thead>
              <Tr isHeader>
-                <Th>Invoice #</Th>
-                <Th>Date</Th>
-                <Th>Amount</Th>
-                <Th>Channel</Th>
-                <Th>Status</Th>
-                <Th className="text-right">Action</Th>
+                <Th>
+                    <div className="flex flex-col gap-1.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-gray-500">Invoice #</span>
+                        <input 
+                            className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                            placeholder="Filter..."
+                            onChange={(e) => handleInvoiceFilterChange('number', e.target.value)}
+                        />
+                    </div>
+                </Th>
+                <Th>
+                    <div className="flex flex-col gap-1.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-gray-500">Company</span>
+                        <input 
+                            className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                            placeholder="Filter..."
+                            onChange={(e) => handleInvoiceFilterChange('customer', e.target.value)}
+                        />
+                    </div>
+                </Th>
+                <Th>
+                    <div className="flex flex-col gap-1.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-gray-500">Date</span>
+                        <input 
+                            className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                            placeholder="DD.MM.YYYY"
+                            onChange={(e) => handleInvoiceFilterChange('date', e.target.value)}
+                        />
+                    </div>
+                </Th>
+                <Th>
+                    <div className="flex flex-col gap-1.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-gray-500">Amount</span>
+                        <input 
+                            className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                            placeholder="Filter..."
+                            onChange={(e) => handleInvoiceFilterChange('net', e.target.value)}
+                        />
+                    </div>
+                </Th>
+                <Th>
+                    <div className="flex flex-col gap-1.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-gray-500">Channel</span>
+                        <select 
+                            className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
+                            onChange={(e) => handleInvoiceFilterChange('channel', e.target.value)}
+                        >
+                            <option value="">All</option>
+                            {Object.values(ChannelType).map(c => (
+                                <option key={c} value={c}>{c}</option>
+                            ))}
+                        </select>
+                    </div>
+                </Th>
+                <Th>
+                    <div className="flex flex-col gap-1.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-gray-500">Status</span>
+                        <select 
+                            className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
+                            onChange={(e) => handleInvoiceFilterChange('status', e.target.value)}
+                        >
+                            <option value="">All</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                            <option value="draft">Draft</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </Th>
+                <Th className="text-right align-bottom pb-3">Action</Th>
              </Tr>
           </Thead>
           <Tbody>
              {companyInvoices.length > 0 ? companyInvoices.map(inv => (
-                <Tr key={inv.id}>
+                <Tr 
+                  key={inv.id} 
+                  onClick={() => setSelectedInvoice(inv)}
+                  className="cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1A1A1A] transition-colors"
+                >
                    <Td className="font-bold text-brand-dark dark:text-white">{inv.number}</Td>
+                   <Td className="text-sm font-bold text-[#161616] dark:text-white">{inv.customer}</Td>
                    <Td className="text-gray-500 dark:text-gray-400 text-xs">{inv.date}</Td>
                    <Td className="font-medium">{formatSwissCurrency(inv.net)}</Td>
                    <Td>
@@ -141,14 +285,20 @@ const CompanyDetail: React.FC = () => {
                       )}
                    </Td>
                    <Td className="text-right">
-                      <button className="text-brand-medium hover:text-brand-dark transition-colors">
+                      <button 
+                        className="text-brand-medium hover:text-brand-dark transition-colors"
+                        onClick={(e) => {
+                           e.stopPropagation();
+                           setSelectedInvoice(inv);
+                        }}
+                      >
                          <ArrowUpRight size={16} />
                       </button>
                    </Td>
                 </Tr>
              )) : (
                 <Tr>
-                   <Td colSpan={6} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No invoices found for this company</Td>
+                   <Td colSpan={7} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No invoices found for this company</Td>
                 </Tr>
              )}
           </Tbody>
@@ -157,24 +307,109 @@ const CompanyDetail: React.FC = () => {
   );
 
   const renderUsers = () => (
-    <Card className="overflow-hidden p-0 animate-in fade-in duration-300">
+    <Card className="overflow-hidden p-0 animate-in fade-in duration-300 border-t-4 border-t-brand-medium">
+       <div className="px-6 py-4 border-b border-gray-200 dark:border-[#393939] bg-white dark:bg-[#161616] flex justify-between items-center">
+          <h3 className="font-bold text-brand-dark dark:text-white text-sm uppercase tracking-widest">Associated Users</h3>
+          <Button size="sm" onClick={() => setIsAddingUser(true)} className="gap-2" disabled={isAddingUser}>
+             <Plus size={14} /> Add User
+          </Button>
+       </div>
        <Table>
           <Thead>
              <Tr isHeader>
-                <Th>Name</Th>
-                <Th>Email</Th>
-                <Th>Role</Th>
-                <Th>Last Login</Th>
+                <Th>
+                  <div className="flex flex-col gap-1.5 pb-1">
+                    <span className="text-[10px] font-bold uppercase text-gray-500">User</span>
+                    <input 
+                      className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                      placeholder="Filter..."
+                      value={userFilters.name}
+                      onChange={(e) => setUserFilters({...userFilters, name: e.target.value})}
+                    />
+                  </div>
+                </Th>
+                <Th>
+                  <div className="flex flex-col gap-1.5 pb-1">
+                    <span className="text-[10px] font-bold uppercase text-gray-500">Email</span>
+                    <input 
+                      className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                      placeholder="Filter..."
+                      value={userFilters.email}
+                      onChange={(e) => setUserFilters({...userFilters, email: e.target.value})}
+                    />
+                  </div>
+                </Th>
+                <Th>
+                  <div className="flex flex-col gap-1.5 pb-1">
+                    <span className="text-[10px] font-bold uppercase text-gray-500">Role</span>
+                    <select 
+                      className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
+                      value={userFilters.role}
+                      onChange={(e) => setUserFilters({...userFilters, role: e.target.value})}
+                    >
+                      <option value="All">All</option>
+                      <option value="Admin">Admin</option>
+                      <option value="Accountant">Accountant</option>
+                      <option value="Viewer">Viewer</option>
+                    </select>
+                  </div>
+                </Th>
+                <Th>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Last Login</span>
+                </Th>
                 <Th className="text-right">Action</Th>
              </Tr>
           </Thead>
           <Tbody>
-             {companyUsers.length > 0 ? companyUsers.map(user => (
+             {isAddingUser && (
+                <Tr className="bg-gray-50 dark:bg-[#1A1A1A]">
+                   <Td>
+                      <Input 
+                        placeholder="Full Name" 
+                        value={newUser.name}
+                        onChange={(e) => setNewUser({...newUser, name: e.target.value})}
+                        className="h-8 text-xs bg-white dark:bg-black"
+                      />
+                   </Td>
+                   <Td>
+                      <Input 
+                        placeholder="Email Address" 
+                        value={newUser.email}
+                        onChange={(e) => setNewUser({...newUser, email: e.target.value})}
+                        className="h-8 text-xs bg-white dark:bg-black"
+                      />
+                   </Td>
+                   <Td>
+                      <select 
+                        value={newUser.role}
+                        onChange={(e) => setNewUser({...newUser, role: e.target.value})}
+                        className="h-8 w-full bg-white dark:bg-black border border-gray-200 dark:border-[#333] rounded-[6px] text-xs px-2 outline-none focus:border-brand-medium"
+                      >
+                         <option>Admin</option>
+                         <option>Accountant</option>
+                         <option>Viewer</option>
+                      </select>
+                   </Td>
+                   <Td><span className="text-xs text-gray-400 italic">Pending...</span></Td>
+                   <Td className="text-right">
+                      <div className="flex items-center justify-end gap-2">
+                         <button onClick={handleAddUser} className="p-1.5 bg-brand-medium text-white rounded hover:bg-brand-dark transition-colors">
+                            <Check size={14} />
+                         </button>
+                         <button onClick={() => setIsAddingUser(false)} className="p-1.5 bg-gray-200 text-gray-500 rounded hover:bg-gray-300 dark:bg-[#333] dark:text-gray-400 dark:hover:bg-[#444] transition-colors">
+                            <X size={14} />
+                         </button>
+                      </div>
+                   </Td>
+                </Tr>
+             )}
+
+             {filteredUsers.length > 0 ? filteredUsers.map(user => (
                 <Tr key={user.id}>
                    <Td>
                       <div className="flex items-center gap-3">
                          <div className="w-8 h-8 rounded-full bg-brand-light dark:bg-[#262626] flex items-center justify-center text-xs font-bold text-brand-dark dark:text-white">
-                            {user.name.split(' ').map(n => n[0]).join('')}
+                            {user.name ? user.name.split(' ').map((n: string) => n[0]).join('') : 'U'}
                          </div>
                          <span className="font-bold text-brand-dark dark:text-white">{user.name}</span>
                       </div>
@@ -187,15 +422,30 @@ const CompanyDetail: React.FC = () => {
                    </Td>
                    <Td className="text-gray-500 dark:text-gray-400 text-xs font-mono">{user.lastLogin}</Td>
                    <Td className="text-right">
-                      <button className="text-brand-medium hover:text-brand-dark transition-colors">
-                         <ArrowUpRight size={16} />
-                      </button>
+                      <div className="flex items-center justify-end gap-2">
+                         <button 
+                           onClick={() => navigate(`/settings/users/${user.id}`)}
+                           className="text-brand-medium hover:text-brand-dark transition-colors"
+                           title="View Details"
+                         >
+                            <ArrowUpRight size={16} />
+                         </button>
+                         <button 
+                           onClick={() => handleDeleteUser(user.id)}
+                           className="text-gray-400 hover:text-red-600 transition-colors"
+                           title="Delete User"
+                         >
+                            <Trash2 size={16} />
+                         </button>
+                      </div>
                    </Td>
                 </Tr>
              )) : (
-                <Tr>
-                   <Td colSpan={5} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No users associated</Td>
-                </Tr>
+                !isAddingUser && (
+                   <Tr>
+                      <Td colSpan={5} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No users found</Td>
+                   </Tr>
+                )
              )}
           </Tbody>
        </Table>
@@ -205,20 +455,20 @@ const CompanyDetail: React.FC = () => {
   const renderChannels = () => (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in duration-300">
        {company.channels.map(channel => (
-          <Card key={channel.type} className={`p-6 border-l-4 ${channel.status === 'Active' ? 'border-l-green-500' : channel.status === 'Pending' ? 'border-l-yellow-500' : 'border-l-gray-300'}`}>
+          <Card key={channel.type} className={`p-6 border-l-4 ${channel.status === 'Active' ? 'border-l-brand-medium' : channel.status === 'Pending' ? 'border-l-yellow-500' : 'border-l-gray-300'}`}>
              <div className="flex items-start justify-between">
                 <div className="flex items-center gap-4">
                    <BrandLogo type={channel.type} size={40} />
                    <div>
                       <h4 className="font-bold text-brand-dark dark:text-white text-lg">{channel.type}</h4>
                       <p className={`text-[10px] font-black uppercase tracking-widest ${
-                         channel.status === 'Active' ? 'text-green-600' : channel.status === 'Pending' ? 'text-yellow-600' : 'text-gray-400'
+                         channel.status === 'Active' ? 'text-brand-medium' : channel.status === 'Pending' ? 'text-yellow-600' : 'text-gray-400'
                       }`}>
                          {channel.status}
                       </p>
                    </div>
                 </div>
-                {channel.status === 'Active' && <div className="w-8 h-8 rounded-full bg-green-50 dark:bg-green-900/20 flex items-center justify-center text-green-600"><Check size={16} strokeWidth={3} /></div>}
+                {channel.status === 'Active' && <div className="w-8 h-8 rounded-full bg-brand-light dark:bg-brand-medium/20 flex items-center justify-center text-brand-medium"><Check size={16} strokeWidth={3} /></div>}
              </div>
              
              {channel.identifier && (
@@ -262,7 +512,7 @@ const CompanyDetail: React.FC = () => {
                onClick={() => setActiveTab(tab)}
                className={`h-8 px-6 text-[10px] font-bold uppercase tracking-widest rounded-sm transition-all ${
                   activeTab === tab 
-                  ? 'bg-brand-dark text-white shadow-sm' 
+                  ? 'bg-white dark:bg-[#161616] text-brand-dark dark:text-white shadow-sm' 
                   : 'text-gray-500 hover:text-brand-dark dark:hover:text-white'
                }`}
             >

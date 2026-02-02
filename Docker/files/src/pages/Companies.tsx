@@ -11,15 +11,40 @@ const Companies: React.FC = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('All');
+  
+  // Column Filters
+  const [filters, setFilters] = useState<Record<string, string>>({});
+
+  const handleFilterChange = (key: string, value: string) => {
+    setFilters(prev => ({ ...prev, [key]: value }));
+  };
 
   const filteredCompanies = useMemo(() => {
     return companiesData.filter(company => {
+      // Global Search
       const matchesSearch = company.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
                             company.uid.toLowerCase().includes(searchTerm.toLowerCase());
+      
+      // Top Tab Status Filter
       const matchesStatus = filterStatus === 'All' || company.status === filterStatus;
-      return matchesSearch && matchesStatus;
+      
+      if (!matchesSearch || !matchesStatus) return false;
+
+      // Column Filters
+      return Object.entries(filters).every(([key, value]) => {
+        if (!value) return true;
+        
+        // Special handling for composed or specific fields
+        if (key === 'location') {
+            const locationStr = `${company.city} ${company.country}`;
+            return locationStr.toLowerCase().includes(value.toLowerCase());
+        }
+        
+        const itemValue = String(company[key as keyof typeof company] || '').toLowerCase();
+        return itemValue.includes(value.toLowerCase());
+      });
     });
-  }, [searchTerm, filterStatus]);
+  }, [searchTerm, filterStatus, filters]);
 
   const getChannelIcon = (type: ChannelType) => {
     switch (type) {
@@ -78,17 +103,66 @@ const Companies: React.FC = () => {
         <Table>
           <Thead>
             <Tr isHeader>
-              <Th>Company Name</Th>
-              <Th>Sector</Th>
-              <Th>UID / Enterprise ID</Th>
-              <Th>Location</Th>
-              <Th>Status</Th>
+              <Th>
+                <div className="flex flex-col gap-1.5 pb-1">
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Company Name</span>
+                  <input 
+                    className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                    placeholder="Filter..."
+                    onChange={(e) => handleFilterChange('name', e.target.value)}
+                  />
+                </div>
+              </Th>
+              <Th>
+                <div className="flex flex-col gap-1.5 pb-1">
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Sector</span>
+                  <input 
+                    className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                    placeholder="Filter..."
+                    onChange={(e) => handleFilterChange('sector', e.target.value)}
+                  />
+                </div>
+              </Th>
+              <Th>
+                <div className="flex flex-col gap-1.5 pb-1">
+                  <span className="text-[10px] font-bold uppercase text-gray-500">UID / Enterprise ID</span>
+                  <input 
+                    className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                    placeholder="Filter..."
+                    onChange={(e) => handleFilterChange('uid', e.target.value)}
+                  />
+                </div>
+              </Th>
+              <Th>
+                <div className="flex flex-col gap-1.5 pb-1">
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Location</span>
+                  <input 
+                    className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                    placeholder="City or Country..."
+                    onChange={(e) => handleFilterChange('location', e.target.value)}
+                  />
+                </div>
+              </Th>
+              <Th>
+                <div className="flex flex-col gap-1.5 pb-1">
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Status</span>
+                  <select 
+                    className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
+                    onChange={(e) => handleFilterChange('status', e.target.value)}
+                  >
+                    <option value="">All</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                    <option value="Onboarding">Onboarding</option>
+                  </select>
+                </div>
+              </Th>
               <Th>Channels</Th>
-              <Th className="text-right">Action</Th>
+              <Th className="text-right align-bottom pb-3">Action</Th>
             </Tr>
           </Thead>
           <Tbody>
-            {filteredCompanies.map((company) => (
+            {filteredCompanies.length > 0 ? filteredCompanies.map((company) => (
               <Tr 
                 key={company.id}
                 onClick={() => navigate(`/companies/${company.id}`)}
@@ -141,7 +215,11 @@ const Companies: React.FC = () => {
                    </button>
                 </Td>
               </Tr>
-            ))}
+            )) : (
+              <Tr>
+                <Td colSpan={7} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No companies found</Td>
+              </Tr>
+            )}
           </Tbody>
         </Table>
       </Card>

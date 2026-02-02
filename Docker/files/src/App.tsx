@@ -3,31 +3,30 @@ import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
+import Dashboard from './pages/Dashboard';
+import DebtorsInvoice from './pages/DebtorsInvoice';
+import DebtorsOrders from './pages/DebtorsOrders';
+import CreditorInvoice from './pages/CreditorInvoice';
+import CreditorOrders from './pages/CreditorOrders';
+import EmptyDocumentPage from './pages/EmptyDocumentPage';
+import GeneralSettings from './pages/settings/GeneralSettings';
+import PlanSettings from './pages/settings/PlanSettings';
+import EBillConfiguration from './pages/settings/EBillConfiguration';
+import EdiConfiguration from './pages/settings/EdiConfiguration';
+import EmailConfiguration from './pages/settings/EmailConfiguration';
+import EmailInboundConfiguration from './pages/settings/EmailInboundConfiguration';
+import PrintConfiguration from './pages/settings/PrintConfiguration';
+import SftpConfiguration from './pages/settings/SftpConfiguration';
+import ChannelSettings from './pages/settings/ChannelSettings';
+import ChannelPriority from './pages/settings/ChannelPriority';
 import UserManagement from './pages/settings/UserManagement';
-
+import UserDetail from './pages/settings/UserDetail';
+import UserActivityDashboard from './pages/UserActivityDashboard';
+import Companies from './pages/Companies';
+import CompanyDetail from './pages/CompanyDetail';
+import Onboarding from './pages/Onboarding';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import Dashboard from './pages/Dashboard';
-import Companies from './pages/Companies';
-// import DebtorsInvoice from './pages/DebtorsInvoice';
-// import CompanyDetail from './pages/CompanyDetail';
-// import DebtorsOrders from './pages/DebtorsOrders';
-// import EmptyDocumentPage from './pages/EmptyDocumentPage';
-// import CreditorInvoice from './pages/CreditorInvoice';
-// import CreditorOrders from './pages/CreditorOrders';
-// import UserActivityDashboard from './pages/UserActivityDashboard';
-// import UserDetail from './pages/settings/UserDetail';
-import GeneralSettings from './pages/settings/GeneralSettings';
-import ChannelSettings from './pages/settings/ChannelSettings';
-// import ChannelPriority from './pages/settings/ChannelPriority';
-// import EBillConfiguration from './pages/settings/EBillConfiguration';
-// import EdiConfiguration from './pages/settings/EdiConfiguration';
-// import EmailConfiguration from './pages/settings/EmailConfiguration';
-// import PrintConfiguration from './pages/settings/PrintConfiguration';
-// import SftpConfiguration from './pages/settings/SftpConfiguration';
-// import EmailInboundConfiguration from './pages/settings/EmailInboundConfiguration';
-// import PlanSettings from './pages/PlanSettings';
-// import Onboarding from './pages/Onboarding';
 
 const AppContent: React.FC = () => {
   const { isAuthenticated } = useAuth();
@@ -46,11 +45,11 @@ const AppContent: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <Routes>
-              <Route path="/" element={<Navigate to="/admin/dashboard" replace />} />
-              <Route path="/admin/dashboard" element={<Dashboard />} />
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<Dashboard />} />
               
-              <Route path="/admin/companies" element={<Companies />} />
-              {/* <Route path="/companies/:id" element={<CompanyDetail />} />
+              <Route path="/companies" element={<Companies />} />
+              <Route path="/companies/:id" element={<CompanyDetail />} />
 
               <Route path="/debtors/invoice" element={<DebtorsInvoice />} />
               <Route path="/debtors/orders" element={<DebtorsOrders />} />
@@ -60,14 +59,14 @@ const AppContent: React.FC = () => {
               <Route path="/creditors/orders" element={<CreditorOrders />} />
               <Route path="/creditors/delivery-notes" element={<EmptyDocumentPage title="Delivery Notes" parentLabel="Creditors" />} />
               <Route path="/creditors/credit-notes" element={<EmptyDocumentPage title="Credit Notes" parentLabel="Creditors" />} />
-               */}
+              
               <Route path="/settings/users" element={<UserManagement />} />
-              {/* <Route path="/settings/users/activity" element={<UserActivityDashboard />} />
-              <Route path="/settings/users/:userId" element={<UserDetail />} /> */}
+              <Route path="/settings/users/activity" element={<UserActivityDashboard />} />
+              <Route path="/settings/users/:userId" element={<UserDetail />} />
 
               <Route path="/settings/general" element={<GeneralSettings />} />
               <Route path="/settings/channels" element={<ChannelSettings />} />
-              {/* <Route path="/settings/channels/priority" element={<ChannelPriority />} />
+              <Route path="/settings/channels/priority" element={<ChannelPriority />} />
               <Route path="/settings/channels/ebill" element={<EBillConfiguration />} />
               <Route path="/settings/channels/edi" element={<EdiConfiguration />} />
               <Route path="/settings/channels/email" element={<EmailConfiguration />} />
@@ -76,8 +75,8 @@ const AppContent: React.FC = () => {
               <Route path="/settings/inbound/email" element={<EmailInboundConfiguration />} />
               <Route path="/settings/inbound/api" element={<EmptyDocumentPage title="API Inbound" parentLabel="Inbound Channels" />} />
               <Route path="/settings/plans" element={<PlanSettings />} />
-              <Route path="/onboarding" element={<Onboarding />} /> */}
-              <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
+              <Route path="/onboarding" element={<Onboarding />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
     );
   }
