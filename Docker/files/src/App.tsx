@@ -91,7 +91,38 @@ const AppContent: React.FC = () => {
         <main className={`flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar bg-brand-white dark:bg-black transition-all duration-300 ease-in-out ${isTransitioning ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'} w-full`}>
           <div className="min-w-0 h-full w-full max-w-full">
             <Routes>
-              <Route path="*" element={<UserManagement />} />
+               <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              
+              <Route path="/companies" element={<Companies />} />
+              <Route path="/companies/:id" element={<CompanyDetail />} />
+
+              <Route path="/debtors/invoice" element={<DebtorsInvoice />} />
+              <Route path="/debtors/orders" element={<DebtorsOrders />} />
+              <Route path="/debtors/delivery-notes" element={<EmptyDocumentPage title="Delivery Notes" parentLabel="Debtors" />} />
+              <Route path="/debtors/credit-notes" element={<EmptyDocumentPage title="Credit Notes" parentLabel="Debtors" />} />
+              <Route path="/creditors/invoice" element={<CreditorInvoice />} />
+              <Route path="/creditors/orders" element={<CreditorOrders />} />
+              <Route path="/creditors/delivery-notes" element={<EmptyDocumentPage title="Delivery Notes" parentLabel="Creditors" />} />
+              <Route path="/creditors/credit-notes" element={<EmptyDocumentPage title="Credit Notes" parentLabel="Creditors" />} />
+              
+              <Route path="/settings/users" element={<UserManagement />} />
+              <Route path="/settings/users/activity" element={<UserActivityDashboard />} />
+              <Route path="/settings/users/:userId" element={<UserDetail />} />
+
+              <Route path="/settings/general" element={<GeneralSettings />} />
+              <Route path="/settings/channels" element={<ChannelSettings />} />
+              <Route path="/settings/channels/priority" element={<ChannelPriority />} />
+              <Route path="/settings/channels/ebill" element={<EBillConfiguration />} />
+              <Route path="/settings/channels/edi" element={<EdiConfiguration />} />
+              <Route path="/settings/channels/email" element={<EmailConfiguration />} />
+              <Route path="/settings/channels/print" element={<PrintConfiguration />} />
+              <Route path="/settings/inbound/sftp" element={<SftpConfiguration />} />
+              <Route path="/settings/inbound/email" element={<EmailInboundConfiguration />} />
+              <Route path="/settings/inbound/api" element={<EmptyDocumentPage title="API Inbound" parentLabel="Inbound Channels" />} />
+              <Route path="/settings/plans" element={<PlanSettings />} />
+              <Route path="/onboarding" element={<Onboarding />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
         </main>
