@@ -24,7 +24,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
   const location = useLocation();
   const navigate = useAdminNavigate();
   const { t } = useTranslation();
-  const isSettingsMode = location.pathname.startsWith('/settings');
+  const isSettingsMode = location.pathname.includes('/settings');
 
   const [expandedMenus, setExpandedMenus] = useState<Record<string, boolean>>({
     'Channels': location.pathname.includes('/channels'),
