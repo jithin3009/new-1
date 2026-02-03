@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Card, Button, Input, CustomSelect } from '../components/UI';
 import {
@@ -32,6 +32,15 @@ const Onboarding: React.FC = () => {
 
   // Finalizing animation state
   const [finalizingStatus, setFinalizingStatus] = useState('Initializing Environment');
+  const navigateRef = useRef(navigate);
+  const loginRef = useRef(login);
+  const authRef = useRef(isAuthenticated);
+
+  useEffect(() => {
+    navigateRef.current = navigate;
+    loginRef.current = login;
+    authRef.current = isAuthenticated;
+  }, [navigate, login, isAuthenticated]);
 
   // Load progress
   useEffect(() => {
@@ -110,7 +119,7 @@ const Onboarding: React.FC = () => {
       }, 4800);
       return () => clearTimeout(timer);
     }
-  }, [currentStep, navigate, isAuthenticated, login]);
+  }, [currentStep]);
 
   // Save progress
   const saveProgress = (updates: any) => {
@@ -180,10 +189,10 @@ const Onboarding: React.FC = () => {
           <React.Fragment key={step.id}>
             <div className="flex items-center gap-3">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border transition-all duration-300 ${isActive
-                  ? 'bg-[#474D22] border-[#474D22] text-white scale-110 shadow-lg'
-                  : isCompleted
-                    ? 'bg-green-600 border-green-600 text-white'
-                    : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-gray-800 text-gray-400'
+                ? 'bg-[#474D22] border-[#474D22] text-white scale-110 shadow-lg'
+                : isCompleted
+                  ? 'bg-green-600 border-green-600 text-white'
+                  : 'bg-white dark:bg-[#111111] border-gray-200 dark:border-gray-800 text-gray-400'
                 }`}>
                 {isCompleted ? <Check size={14} strokeWidth={3} /> : idx + 1}
               </div>
@@ -271,14 +280,14 @@ const Onboarding: React.FC = () => {
             key={item.id}
             onClick={() => openInternalConfig(item.path, item.id, 'intake')}
             className={`relative group p-10 border flex flex-col items-center text-center gap-6 transition-all duration-300 rounded-[6px] hover:-translate-y-1 ${configuredIntake.includes(item.id)
-                ? 'border-[#474D22] bg-[#474D22]/5 dark:bg-[#474D22]/10'
-                : 'border-gray-200 dark:border-[#262626] bg-white dark:bg-[#111111] hover:border-[#474D22] hover:shadow-lg'
+              ? 'border-[#474D22] bg-[#474D22]/5 dark:bg-[#474D22]/10'
+              : 'border-gray-200 dark:border-[#262626] bg-white dark:bg-[#111111] hover:border-[#474D22] hover:shadow-lg'
               }`}
             style={{ animationDelay: `${i * 100}ms` }}
           >
             <div className={`transition-colors duration-300 ${configuredIntake.includes(item.id)
-                ? 'text-[#474D22]'
-                : 'text-gray-300 group-hover:text-[#474D22]'
+              ? 'text-[#474D22]'
+              : 'text-gray-300 group-hover:text-[#474D22]'
               }`}>
               <item.icon size={42} strokeWidth={1} />
             </div>
@@ -344,8 +353,8 @@ const Onboarding: React.FC = () => {
             key={item.id}
             onClick={() => openInternalConfig(item.path, item.id, 'dist')}
             className={`relative group p-8 border flex flex-col items-center gap-6 transition-all duration-300 rounded-[6px] hover:-translate-y-1 ${configuredDist.includes(item.id)
-                ? 'border-[#474D22] bg-[#474D22]/5 dark:bg-[#474D22]/10'
-                : 'border-gray-200 dark:border-[#262626] bg-white dark:bg-[#111111] hover:border-[#474D22] hover:shadow-lg'
+              ? 'border-[#474D22] bg-[#474D22]/5 dark:bg-[#474D22]/10'
+              : 'border-gray-200 dark:border-[#262626] bg-white dark:bg-[#111111] hover:border-[#474D22] hover:shadow-lg'
               }`}
             style={{ animationDelay: `${i * 100}ms` }}
           >
