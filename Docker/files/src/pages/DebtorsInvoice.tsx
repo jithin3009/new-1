@@ -61,6 +61,14 @@ const DebtorsInvoice: React.FC = () => {
       // 3. Column Filters
       return Object.entries(filters).every(([key, value]) => {
         if (!value) return true;
+        
+        // Special handling for assignedTo to filter by user name
+        if (key === 'assignedTo') {
+            const user = usersData.find(u => u.id === item.assignedTo);
+            const userName = user ? user.name.toLowerCase() : '';
+            return userName.includes(String(value).toLowerCase());
+        }
+
         const itemValue = String(item[key as keyof typeof item] || '').toLowerCase();
         return itemValue.includes(String(value).toLowerCase());
       });
@@ -178,11 +186,21 @@ const DebtorsInvoice: React.FC = () => {
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('company')}</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Company</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
                     placeholder="Filter..."
                     onChange={(e) => handleFilterChange('customer', e.target.value)}
+                  />
+                </div>
+              </Th>
+              <Th>
+                <div className="flex flex-col gap-1.5 pb-1">
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Customer</span>
+                  <input 
+                    className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                    placeholder="Filter..."
+                    onChange={(e) => handleFilterChange('assignedTo', e.target.value)}
                   />
                 </div>
               </Th>
@@ -265,22 +283,29 @@ const DebtorsInvoice: React.FC = () => {
                     </div>
                   </Td>
 
-                  {/* Company / User Column */}
-                  <Td>
-                    <div className="flex flex-col gap-1">
-                      <span className="text-sm font-medium text-[#161616] dark:text-white">{row.customer}</span>
-                      {assignedUser ? (
-                        <div className="flex items-center gap-2">
-                          <div className="w-5 h-5 rounded-full bg-brand-light dark:bg-[#262626] border border-gray-200 dark:border-[#333] flex items-center justify-center text-[8px] font-bold text-brand-dark dark:text-white shrink-0">
-                            {assignedUser.avatarInitials}
-                          </div>
-                          <span className="text-[10px] text-gray-500 dark:text-gray-400 truncate max-w-[120px]">{assignedUser.name}</span>
+                   {/* Company Name + Secondary User Text */}
+                <Td>
+                  <div className="flex flex-col">
+                    <span className="text-sm font-medium text-[#161616] dark:text-white">{row.customer}</span>
+                    {assignedUser && (
+                        <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className="text-[10px] font-bold text-gray-400 bg-gray-100 dark:bg-[#262626] w-4 h-4 flex items-center justify-center rounded-full">
+                                {assignedUser.avatarInitials}
+                            </span>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">{assignedUser.name}</span>
                         </div>
-                      ) : (
-                        <span className="text-[10px] text-gray-400 italic">Unassigned</span>
-                      )}
-                    </div>
-                  </Td>
+                    )}
+                  </div>
+                </Td>
+
+                {/* Customer Column (Remaining separate as requested) */}
+                <Td>
+                  {assignedUser ? (
+                    <span className="text-sm font-medium text-[#161616] dark:text-white">{assignedUser.name}</span>
+                  ) : (
+                    <span className="text-sm text-gray-400 italic">Unassigned</span>
+                  )}
+                </Td>
 
                   <Td className="text-gray-500 dark:text-gray-400">{formatDate(row.dueBy, language)}</Td>
                   <Td className="text-[#161616] dark:text-white">{formatSwissSwissCurrency(row.net)}</Td>
