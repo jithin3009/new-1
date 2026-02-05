@@ -58,6 +58,14 @@ const CompanyDetail: React.FC = () => {
     return baseInvoices.filter(item => {
         return Object.entries(invoiceFilters).every(([key, value]) => {
             if (!value) return true;
+            
+            // Special handling for assignedTo to filter by user name
+            if (key === 'assignedTo') {
+                const user = usersData.find(u => u.id === item.assignedTo);
+                const userName = user ? user.name.toLowerCase() : '';
+                return userName.includes(String(value).toLowerCase());
+            }
+
             const itemValue = String(item[key as keyof typeof item] || '').toLowerCase();
             return itemValue.includes((value as string).toLowerCase());
         });
@@ -202,6 +210,16 @@ const CompanyDetail: React.FC = () => {
                         />
                     </div>
                 </Th>
+                <Th>
+                    <div className="flex flex-col gap-1.5 pb-1">
+                        <span className="text-[10px] font-bold uppercase text-gray-500">Customer</span>
+                        <input 
+                            className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
+                            placeholder="Filter..."
+                            onChange={(e) => handleInvoiceFilterChange('customer', e.target.value)}
+                        />
+                    </div>
+                </Th>
                 {/* Assignee Column - Replaced 'Customer' label */}
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
@@ -276,6 +294,11 @@ const CompanyDetail: React.FC = () => {
                 >
                    <Td className="font-bold text-brand-dark dark:text-white">{inv.number}</Td>
                    
+                   {/* Customer Column */}
+                   <Td className="text-sm font-medium text-[#161616] dark:text-white">
+                      {inv.customer}
+                   </Td>
+
                    {/* Assignee Column showing assigned User */}
                    <Td>
                       {assignedUser ? (
@@ -316,7 +339,7 @@ const CompanyDetail: React.FC = () => {
                 </Tr>
              )}) : (
                 <Tr>
-                   <Td colSpan={7} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No invoices found for this company</Td>
+                   <Td colSpan={8} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No invoices found for this company</Td>
                 </Tr>
              )}
           </Tbody>

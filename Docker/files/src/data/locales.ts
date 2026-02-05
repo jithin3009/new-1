@@ -72,7 +72,7 @@ export const translations = {
     search_orders: "Search orders...",
     customer_name: "Customer Name",
     description: "Description",
-    due_date: "Fälligkeitsdatum",
+    due_date: "Due Date",
     amount: "Amount",
     sent: "Sent",
     draft: "Draft",
