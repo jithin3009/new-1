@@ -186,7 +186,7 @@ const DebtorsInvoice: React.FC = () => {
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">Company</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('company')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
                     placeholder="Filter..."

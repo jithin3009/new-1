@@ -53,7 +53,7 @@ export const Button: React.FC<ButtonProps> = ({
     primary: 'bg-[#474D22] text-white hover:bg-[#3A3F1C] border border-transparent',
     secondary: 'bg-[#393939] text-white hover:bg-[#4c4c4c]',
     outline: 'bg-transparent border border-[#474D22] text-[#474D22] hover:bg-[#474D22]/5 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-[#262626] dark:hover:border-gray-400',
-    ghost: 'bg-transparent text-[#474D22] hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-[#262626] dark:hover:text-white',
+    ghost: 'bg-transparent text-[#474D22] hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-[#262626] dark:hover:border-gray-400 dark:hover:text-white',
   };
 
   const sizes = {
@@ -215,7 +215,7 @@ interface PageHeaderProps {
 }
 
 export const PageHeader: React.FC<PageHeaderProps> = ({ title, breadcrumbs, actions, onBack }) => (
-  <div className="flex flex-col gap-2 mb-8 pb-5">
+  <div className="flex flex-col gap-1.5 mb-4 pb-1">
     <div className="flex items-center gap-2 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">
       {breadcrumbs.map((crumb, idx) => (
         <React.Fragment key={crumb.label}>
@@ -229,7 +229,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ title, breadcrumbs, acti
       ))}
     </div>
     
-    <div className="flex items-center justify-between mt-2">
+    <div className="flex items-center justify-between mt-1">
       <div className="flex items-center gap-4">
         {onBack && (
           <button 

@@ -14,6 +14,7 @@ import { useTranslation } from '../contexts/LanguageContext';
 import { TRANSITIONS } from '../constants/theme';
 import { Card, Button } from './UI';
 import { useAdminNavigate } from '../hooks/useAdminNavigate';
+import footerImage from '../assets/iomarket_gat2b.png';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -77,10 +78,10 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
         {/* Brand Header */}
         <div className={`h-12 flex items-center bg-white dark:bg-[#0A0A0A] border-b border-gray-200 dark:border-[#262626] ${collapsed ? 'justify-center' : 'px-5'}`}>
           {!collapsed ? (
-            <div className="flex items-center gap-3">
-              <BrandLogo type="main" size={20} />
-              <span className="text-xs font-bold tracking-widest text-[#161616] dark:text-white uppercase">OctoSuite</span>
-            </div>
+             <div className="flex items-center gap-3">
+               <BrandLogo type="main" size={20} />
+               <span className="text-xs font-bold tracking-widest text-[#161616] dark:text-white uppercase">OctoSuite</span>
+             </div>
           ) : (
             <BrandLogo type="main" size={24} />
           )}
@@ -298,10 +299,16 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
         </nav>
 
         {/* Footer / Version */}
-        <div className={`h-12 border-t border-gray-200 dark:border-[#262626] bg-white dark:bg-[#0A0A0A] flex items-center justify-center`}>
-          <span className="text-[10px] text-gray-500 dark:text-gray-500 font-bold uppercase tracking-widest whitespace-nowrap">
-            {collapsed ? 'v4' : 'v4.0.0 Enterprise'}
-          </span>
+        <div className={`h-12 border-t border-gray-200 dark:border-[#262626] bg-white dark:bg-[#0A0A0A] flex items-center justify-center px-4`}>
+          {/* <span className="text-[10px] text-gray-500 dark:text-gray-500 font-bold uppercase tracking-widest whitespace-nowrap text-center">
+            {collapsed ? 'iomarket' : 'Powered by iomarket'}
+          </span> */}
+          <img
+          className="calc_img"
+          src={footerImage}
+          style={{ height: 30 }}
+          alt="logo"
+        />
         </div>
       </div>
     </>
