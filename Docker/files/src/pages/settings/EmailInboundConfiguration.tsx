@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PageHeader, Card, Button, Input, Select } from '../../components/UI';
-import { Info, Mail, Plus, Minus, ArrowLeft } from '../../components/Icons';
+import { Info, Mail, Plus, Minus } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
@@ -67,7 +67,7 @@ const EmailInboundConfiguration: React.FC = () => {
                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-end">
                   {/* Communication */}
                   <div className="space-y-1.5">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Communication *</label>
+                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('communication')} *</label>
                      <div className="relative">
                         <div className="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-[2px] h-10 px-3 text-sm font-medium flex items-center text-brand-dark dark:text-white cursor-not-allowed opacity-80">
                            EMAIL
@@ -80,7 +80,7 @@ const EmailInboundConfiguration: React.FC = () => {
 
                   {/* Status */}
                   <div className="space-y-1.5">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Status *</label>
+                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('status')} *</label>
                      <div className="h-10 flex items-center px-4 bg-white dark:bg-black/20 border border-gray-200 dark:border-white/10 justify-between rounded-[2px]">
                         <span className="text-sm font-medium text-brand-dark dark:text-white">{isActive ? t('active') : t('inactive')}</span>
                         <button
@@ -94,7 +94,7 @@ const EmailInboundConfiguration: React.FC = () => {
 
                   {/* Direction */}
                   <div className="space-y-1.5">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Direction *</label>
+                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('direction')} *</label>
                      <Select value={direction} onChange={(e) => setDirection(e.target.value)} className="w-full">
                         <option value="INBOUND">Inbound</option>
                         <option value="OUTBOUND">Outbound</option>
@@ -103,8 +103,8 @@ const EmailInboundConfiguration: React.FC = () => {
 
                   {/* Contact Us */}
                   <div className="flex flex-col justify-end items-end space-y-2 h-full pb-1">
-                     <span className="text-[10px] text-gray-400 font-medium">Do you need a different way to communicate?</span>
-                     <Button variant="outline" size="sm" className="rounded-full px-6">Contact Us</Button>
+                     <span className="text-[10px] text-gray-400 font-medium">{t('different_comm_question')}</span>
+                     <Button variant="outline" size="sm" className="rounded-full px-6">{t('contact_us')}</Button>
                   </div>
                </div>
 
@@ -113,7 +113,7 @@ const EmailInboundConfiguration: React.FC = () => {
                   <div className="space-y-4">
                      {senderEmails.map((email, index) => (
                         <div key={index} className="space-y-1.5">
-                           <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Sender-Email *</label>
+                           <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('sender_email')} *</label>
                            <div className="flex gap-2">
                               <div className="flex-1 relative">
                                  <Input
@@ -146,12 +146,12 @@ const EmailInboundConfiguration: React.FC = () => {
                      <div className="flex gap-3 mb-2">
                         <Info size={16} className="text-brand-medium shrink-0 mt-0.5" />
                         <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                           To send the documents as a sender, the following data must be stored in the system:
+                           {t('send_docs_info')}
                         </p>
                      </div>
                      <ul className="list-disc pl-10 space-y-1">
                         <li className="text-xs text-gray-600 dark:text-gray-300">
-                           Structured data (e.g. SAPiDoc, ZUGFeRD etc.) to: <br />
+                           {t('structured_data_info')} <br />
                            <span className="text-brand-medium font-bold">edigateway@io-market.com</span>
                         </li>
                      </ul>

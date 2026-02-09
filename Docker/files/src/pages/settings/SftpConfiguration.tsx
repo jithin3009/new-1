@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PageHeader, Card, Button, Input } from '../../components/UI';
-import { Info, User, Eye, EyeOff, Key, Monitor, Plus, ArrowLeft, X } from '../../components/Icons';
+import { User, Eye, EyeOff, Key, Monitor, Plus, X } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
@@ -67,7 +67,7 @@ const SftpConfiguration: React.FC = () => {
       <div className={`p-6 max-w-[1200px] mx-auto min-h-screen space-y-6 animate-in fade-in duration-500 ${isOnboarding ? 'pt-16' : ''}`}>
          <PageHeader
             title={t('channel_configuration')}
-            breadcrumbs={[{ label: t('settings') }, { label: 'Inbound' }, { label: 'SFTP' }]}
+            breadcrumbs={[{ label: t('settings') }, { label: t('send') }, { label: 'SFTP' }]}
             onBack={goBack}
          />
 
@@ -76,7 +76,7 @@ const SftpConfiguration: React.FC = () => {
                {/* Top Section */}
                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   <div className="space-y-1.5">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Communication *</label>
+                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('communication')} *</label>
                      <div className="relative">
                         <div className="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-[2px] h-10 px-3 text-sm font-medium flex items-center text-brand-dark dark:text-white cursor-not-allowed opacity-80">
                            SFTP
@@ -88,7 +88,7 @@ const SftpConfiguration: React.FC = () => {
                   </div>
 
                   <div className="space-y-1.5">
-                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Status *</label>
+                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('status')} *</label>
                      <div className="h-10 flex items-center px-4 bg-white dark:bg-black/20 border border-gray-200 dark:border-white/10 justify-between rounded-[2px]">
                         <span className="text-sm font-medium text-brand-dark dark:text-white">{isActive ? t('active') : t('inactive')}</span>
                         <button
@@ -101,18 +101,18 @@ const SftpConfiguration: React.FC = () => {
                   </div>
 
                   <div className="flex flex-col justify-end items-end space-y-2">
-                     <span className="text-[10px] text-gray-400 font-medium">Do you need a different way to communicate?</span>
-                     <Button variant="outline" size="sm" className="rounded-full px-6">Contact Us</Button>
+                     <span className="text-[10px] text-gray-400 font-medium">{t('different_comm_question')}</span>
+                     <Button variant="outline" size="sm" className="rounded-full px-6">{t('contact_us')}</Button>
                   </div>
                </div>
 
                {/* Credentials Section */}
                <div className="pt-8 border-t border-gray-100 dark:border-white/5 space-y-8">
-                  <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-dark dark:text-brand-bright">SFTP User Credentials</h3>
+                  <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-dark dark:text-brand-bright">{t('sftp_credentials')}</h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                      <div className="space-y-1.5">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">User Name</label>
+                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('user_name')}</label>
                         <div className="relative">
                            <Input
                               type="text"
@@ -127,12 +127,12 @@ const SftpConfiguration: React.FC = () => {
                      </div>
 
                      <div className="space-y-1.5">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Password *</label>
+                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('password')} *</label>
                         <div className="relative">
                            <Input
                               type="text"
                               value={sftpPass}
-                              placeholder="Password"
+                              placeholder={t('password')}
                               onChange={(e) => setSftpPass(e.target.value)}
                               className="pr-10"
                            />
@@ -146,12 +146,12 @@ const SftpConfiguration: React.FC = () => {
                      </div>
 
                      <div className="space-y-1.5">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Public Key *</label>
+                        <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('public_key')} *</label>
                         <div className="relative">
                            <Input
                               type="text"
                               value={sftpKey}
-                              placeholder="Public Key"
+                              placeholder={t('public_key')}
                               onChange={(e) => setSftpKey(e.target.value)}
                               className="pr-10"
                            />
@@ -168,14 +168,14 @@ const SftpConfiguration: React.FC = () => {
                   <div className="space-y-4">
                      {senderEmails.map((emailRow, index) => (
                         <div key={emailRow.id} className="space-y-1.5 animate-in slide-in-from-top-2 duration-300">
-                           <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">Sender-Email *</label>
+                           <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('sender_email')} *</label>
                            <div className="flex gap-2">
                               <div className={`flex-1 relative ${showError && !emailRow.value ? 'ring-1 ring-red-500 rounded-[2px]' : ''}`}>
                                  <Input
                                     type="email"
                                     value={emailRow.value}
                                     onChange={(e) => updateEmailRow(emailRow.id, e.target.value)}
-                                    placeholder="Sender-Email"
+                                    placeholder={t('sender_email')}
                                  />
                               </div>
 
@@ -198,21 +198,21 @@ const SftpConfiguration: React.FC = () => {
                                  )}
                               </div>
                            </div>
-                           {showError && !emailRow.value && index === 0 && <p className="text-red-500 text-[10px] font-bold mt-1">These details are required</p>}
+                           {showError && !emailRow.value && index === 0 && <p className="text-red-500 text-[10px] font-bold mt-1">{t('these_details_required')}</p>}
                         </div>
                      ))}
                   </div>
 
                   <div className="bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-[2px] p-6 flex flex-col justify-center">
                      <div className="flex gap-3 mb-2">
-                        <Info size={16} className="text-brand-medium shrink-0 mt-0.5" />
+                        <Monitor size={16} className="text-brand-medium shrink-0 mt-0.5" />
                         <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                           To send the documents as a sender, the following data must be stored in the system:
+                           {t('send_docs_info')}
                         </p>
                      </div>
                      <ul className="list-disc pl-10 space-y-1">
                         <li className="text-xs text-gray-600 dark:text-gray-300">
-                           Structured data (e.g. SAPiDoc, ZUGFeRD etc.) to: <br />
+                           {t('structured_data_info')} <br />
                            <span className="text-brand-medium font-bold">edigateway@io-market.com</span>
                         </li>
                      </ul>

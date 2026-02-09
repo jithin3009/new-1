@@ -37,15 +37,15 @@ const PlanSettings: React.FC = () => {
             <div className="space-y-4 mb-8">
               <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
                 <Zap size={16} className="text-brand-bright" />
-                Unlimited Channels
+                {t('unlimited_channels')}
               </div>
               <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
                 <Zap size={16} className="text-brand-bright" />
-                SLA 99.99% Guaranteed
+                {t('sla_guaranteed')}
               </div>
               <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
                 <Zap size={16} className="text-brand-bright" />
-                24/7 Premium Support
+                {t('premium_support')}
               </div>
             </div>
             <Button variant="primary" className="w-full">{t('upgrade_plan')}</Button>
@@ -82,11 +82,11 @@ const PlanSettings: React.FC = () => {
               <div className="flex items-center gap-6">
                 <div className="w-14 h-10 bg-white border border-gray-200 rounded flex items-center justify-center font-bold text-blue-800 text-xs italic">VISA</div>
                 <div>
-                  <p className="text-sm font-black text-brand-dark uppercase tracking-widest">Visa ending in 4242</p>
-                  <p className="text-xs text-gray-400 font-medium">Expires 12 / 2028</p>
+                  <p className="text-sm font-black text-brand-dark uppercase tracking-widest">{t('visa_ending_in').replace('{n}', '4242')}</p>
+                  <p className="text-xs text-gray-400 font-medium">{t('expires')} 12 / 2028</p>
                 </div>
               </div>
-              <Button size="sm" variant="ghost">Edit</Button>
+              <Button size="sm" variant="ghost">{t('edit_profile')}</Button>
             </div>
           </Card>
 

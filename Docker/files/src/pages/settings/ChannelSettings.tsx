@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { PageHeader, Card, Button } from '../../components/UI';
 import { ChannelType } from '../../types';
 import { BrandLogo } from '../../components/BrandLogo';
-import { Settings, RefreshCw, Check, ArrowRight, ListOrdered, ChevronUp, ChevronDown, X } from '../../components/Icons';
+import { ArrowRight, ListOrdered, Check } from '../../components/Icons';
 import { topologyData } from '../../data/topology';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useAdminNavigate } from '../../hooks/useAdminNavigate';
@@ -52,8 +52,8 @@ const ChannelSettings: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <h3 className="text-lg font-bold text-brand-dark dark:text-white tracking-tight leading-none">{channel.name}</h3>
                       <span className={`px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border ${isActive
-                          ? 'bg-green-50 text-green-600 border-green-100 dark:bg-green-900/20 dark:text-green-400 dark:border-green-900/30'
-                          : 'bg-gray-100 text-gray-400 border-gray-200 dark:bg-white/5 dark:border-white/10'
+                        ? 'bg-green-50 text-green-600 border-green-100 dark:bg-green-900/20 dark:text-green-400 dark:border-green-900/30'
+                        : 'bg-gray-100 text-gray-400 border-gray-200 dark:bg-white/5 dark:border-white/10'
                         }`}>
                         {isActive ? t('live') : t('inactive')}
                       </span>
@@ -67,8 +67,8 @@ const ChannelSettings: React.FC = () => {
                 <div className="flex items-center gap-8">
                   <div className="flex flex-col items-center gap-1.5">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${isActive
-                        ? 'bg-green-50 border-green-200 text-green-600 dark:bg-green-900/10 dark:border-green-900/30 dark:text-green-500'
-                        : 'bg-gray-50 border-gray-200 text-gray-300 dark:bg-white/5 dark:border-white/10 dark:text-gray-500'
+                      ? 'bg-green-50 border-green-200 text-green-600 dark:bg-green-900/10 dark:border-green-900/30 dark:text-green-500'
+                      : 'bg-gray-50 border-gray-200 text-gray-300 dark:bg-white/5 dark:border-white/10 dark:text-gray-500'
                       }`}>
                       <Check size={18} strokeWidth={4} />
                     </div>
@@ -101,9 +101,9 @@ const ChannelSettings: React.FC = () => {
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
           <div className="flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
             <div className="space-y-3">
-              <h4 className="text-2xl font-bold tracking-tight">{t('expand_reach')}</h4>
+              <h4 className="text-2xl font-bold tracking-tight">{t('expand_reach_title')}</h4>
               <p className="text-white/60 text-[13px] max-w-lg font-medium leading-relaxed uppercase tracking-wider">
-                Integrate custom proprietary ERP formats with our specialized EDI translation layers.
+                {t('expand_reach_desc')}
               </p>
             </div>
             <Button variant="secondary" size="lg" className="!text-brand-dark !bg-brand-light shadow-2xl hover:!scale-105">
