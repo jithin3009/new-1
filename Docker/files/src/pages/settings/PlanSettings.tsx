@@ -5,16 +5,17 @@ import { TrendingUp, CreditCard, ArrowUpRight, Zap } from '../../components/Icon
 import { usageData } from '../../data/usage';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useAdminNavigate } from '../../hooks/useAdminNavigate';
+import { formatDate } from '../../utils/dateUtils';
 
 const PlanSettings: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const navigate = useAdminNavigate();
   const goBack = () => navigate('/dashboard');
 
   const invoices = [
-    { id: 'INV-2025-012', date: '01/01/2025', amount: '240.00 CHF', status: 'Paid' },
-    { id: 'INV-2024-156', date: '12/01/2024', amount: '240.00 CHF', status: 'Paid' },
-    { id: 'INV-2024-098', date: '11/01/2024', amount: '240.00 CHF', status: 'Paid' },
+    { id: 'INV-2025-012', date: '01.01.2025', amount: '240.00 CHF', status: 'Paid' },
+    { id: 'INV-2024-156', date: '12.01.2024', amount: '240.00 CHF', status: 'Paid' },
+    { id: 'INV-2024-098', date: '11.01.2024', amount: '240.00 CHF', status: 'Paid' },
   ];
 
   const usagePercent = (usageData.txe.used / usageData.txe.total) * 100;
@@ -108,7 +109,7 @@ const PlanSettings: React.FC = () => {
                   {invoices.map((inv) => (
                     <Tr key={inv.id}>
                       <Td className="font-medium text-[#161616] dark:text-white">{inv.id}</Td>
-                      <Td className="text-gray-500 dark:text-gray-400">{inv.date}</Td>
+                      <Td className="text-gray-500 dark:text-gray-400">{formatDate(inv.date, language)}</Td>
                       <Td className="text-[#161616] dark:text-white">{inv.amount}</Td>
                       <Td>
                         <span className="px-2 py-1 bg-green-50 text-green-600 rounded-full text-[10px] font-bold uppercase tracking-widest border border-green-100">

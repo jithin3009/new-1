@@ -70,7 +70,7 @@ const EmailInboundConfiguration: React.FC = () => {
                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('communication')} *</label>
                      <div className="relative">
                         <div className="w-full bg-gray-50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-[2px] h-10 px-3 text-sm font-medium flex items-center text-brand-dark dark:text-white cursor-not-allowed opacity-80">
-                           EMAIL
+                           {t('email_caps')}
                         </div>
                         <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
                            <Mail size={16} />
@@ -96,8 +96,8 @@ const EmailInboundConfiguration: React.FC = () => {
                   <div className="space-y-1.5">
                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-brand-bright/40 ml-1">{t('direction')} *</label>
                      <Select value={direction} onChange={(e) => setDirection(e.target.value)} className="w-full">
-                        <option value="INBOUND">Inbound</option>
-                        <option value="OUTBOUND">Outbound</option>
+                        <option value="INBOUND">{t('inbound')}</option>
+                        <option value="OUTBOUND">{t('outbound')}</option>
                      </Select>
                   </div>
 
@@ -120,7 +120,7 @@ const EmailInboundConfiguration: React.FC = () => {
                                     type="email"
                                     value={email}
                                     onChange={(e) => handleChangeEmail(index, e.target.value)}
-                                    placeholder="Sender-Email"
+                                    placeholder={t('sender_email')}
                                  />
                               </div>
                               <button

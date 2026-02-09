@@ -58,11 +58,11 @@ const UserDetail: React.FC = () => {
 
                   <div className="mt-6 flex flex-wrap justify-center gap-2">
                      <span className="px-3 py-1 rounded-full bg-brand-light dark:bg-[#262626] text-brand-dark dark:text-white text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
-                        <Shield size={10} /> {user.role}
+                        <Shield size={10} /> {t(user.role.toLowerCase() as any)}
                      </span>
                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 ${user.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' : 'bg-gray-100 text-gray-600'
                         }`}>
-                        {user.status}
+                        {t(user.status === 'Active' ? 'active_tab' : 'inactive_tab')}
                      </span>
                   </div>
                </Card>

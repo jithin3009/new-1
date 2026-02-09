@@ -61,12 +61,12 @@ const DebtorsInvoice: React.FC = () => {
       // 3. Column Filters
       return Object.entries(filters).every(([key, value]) => {
         if (!value) return true;
-        
+
         // Special handling for assignedTo to filter by user name
         if (key === 'assignedTo') {
-            const user = usersData.find(u => u.id === item.assignedTo);
-            const userName = user ? user.name.toLowerCase() : '';
-            return userName.includes(String(value).toLowerCase());
+          const user = usersData.find(u => u.id === item.assignedTo);
+          const userName = user ? user.name.toLowerCase() : '';
+          return userName.includes(String(value).toLowerCase());
         }
 
         const itemValue = String(item[key as keyof typeof item] || '').toLowerCase();
@@ -141,7 +141,7 @@ const DebtorsInvoice: React.FC = () => {
               />
             </div>
 
-            <button className="h-9 w-9 flex items-center justify-center bg-[#F5F7FA] dark:bg-[#262626] hover:bg-brand-medium hover:text-white text-gray-500 dark:text-gray-400 rounded-sm transition-colors" title="Advanced Search">
+            <button className="h-9 w-9 flex items-center justify-center bg-[#F5F7FA] dark:bg-[#262626] hover:bg-brand-medium hover:text-white text-gray-500 dark:text-gray-400 rounded-sm transition-colors" title={t('advanced_search')}>
               <SlidersHorizontal size={14} />
             </button>
 
@@ -179,7 +179,7 @@ const DebtorsInvoice: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('doc_number')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter')+"..."}
+                    placeholder={t('filter') + "..."}
                     onChange={(e) => handleFilterChange('number', e.target.value)}
                   />
                 </div>
@@ -189,7 +189,7 @@ const DebtorsInvoice: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('company')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter')+"..."}
+                    placeholder={t('filter') + "..."}
                     onChange={(e) => handleFilterChange('customer', e.target.value)}
                   />
                 </div>
@@ -197,9 +197,9 @@ const DebtorsInvoice: React.FC = () => {
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('customer')}</span>
-                  <input 
+                  <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter')+"..."}
+                    placeholder={t('filter') + "..."}
                     onChange={(e) => handleFilterChange('assignedTo', e.target.value)}
                   />
                 </div>
@@ -219,7 +219,7 @@ const DebtorsInvoice: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('amount')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter')+"..."}
+                    placeholder={t('filter') + "..."}
                     onChange={(e) => handleFilterChange('net', e.target.value)}
                   />
                 </div>
@@ -246,10 +246,10 @@ const DebtorsInvoice: React.FC = () => {
                     onChange={(e) => handleFilterChange('status', e.target.value)}
                   >
                     <option value="">{t('all')}</option>
-                    <option value="completed">Completed</option>
-                    <option value="sendable">Sendable</option>
-                    <option value="failed">Failed</option>
-                    <option value="rejected">Rejected</option>
+                    <option value="completed">{t('completed')}</option>
+                    <option value="sendable">{t('sendable')}</option>
+                    <option value="failed">{t('failed')}</option>
+                    <option value="rejected">{t('rejected')}</option>
                   </select>
                 </div>
               </Th>
@@ -283,36 +283,39 @@ const DebtorsInvoice: React.FC = () => {
                     </div>
                   </Td>
 
-                   {/* Company Name + Secondary User Text */}
-                <Td>
-                  <div className="flex flex-col">
-                    <span className="text-sm font-medium text-[#161616] dark:text-white">{row.customer}</span>
-                    {assignedUser && (
+                  {/* Company Name + Secondary User Text */}
+                  <Td>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium text-[#161616] dark:text-white">{row.customer}</span>
+                      {assignedUser && (
                         <div className="flex items-center gap-1.5 mt-0.5">
-                            <span className="text-[10px] font-bold text-gray-400 bg-gray-100 dark:bg-[#262626] w-4 h-4 flex items-center justify-center rounded-full">
-                                {assignedUser.avatarInitials}
-                            </span>
-                            <span className="text-xs text-gray-500 dark:text-gray-400">{assignedUser.name}</span>
+                          <span className="text-[10px] font-bold text-gray-400 bg-gray-100 dark:bg-[#262626] w-4 h-4 flex items-center justify-center rounded-full">
+                            {assignedUser.avatarInitials}
+                          </span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">{assignedUser.name}</span>
                         </div>
-                    )}
-                  </div>
-                </Td>
+                      )}
+                    </div>
+                  </Td>
 
-                {/* Customer Column (Remaining separate as requested) */}
-                <Td>
-                  {assignedUser ? (
-                    <span className="text-sm font-medium text-[#161616] dark:text-white">{assignedUser.name}</span>
-                  ) : (
-                    <span className="text-sm text-gray-400 italic">{t('unassigned')}</span>
-                  )}
-                </Td>
+                  {/* Customer Column (Remaining separate as requested) */}
+                  <Td>
+                    {assignedUser ? (
+                      <span className="text-sm font-medium text-[#161616] dark:text-white">{assignedUser.name}</span>
+                    ) : (
+                      <span className="text-sm text-gray-400 italic">{t('unassigned')}</span>
+                    )}
+                  </Td>
 
                   <Td className="text-gray-500 dark:text-gray-400">{formatDate(row.dueBy, language)}</Td>
                   <Td className="text-[#161616] dark:text-white">{formatSwissSwissCurrency(row.net)}</Td>
                   <Td>
                     {row.channel && (
                       <div className="flex items-center gap-2">
-                        <BrandLogo type={row.channel} size={20} />
+                        <BrandLogo
+                          type={row.channel}
+                          size={(row.channel === ChannelType.EDI || row.channel === ChannelType.EBILL) ? 30 : 20}
+                        />
                         <span className="text-[9px] font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{row.channel}</span>
                       </div>
                     )}
@@ -353,7 +356,7 @@ const DebtorsInvoice: React.FC = () => {
 
         <div className="px-6 py-4 border-t border-gray-200 dark:border-[#393939] flex items-center justify-between gap-2 bg-gray-50/50 dark:bg-[#161616]">
           <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-            Showing {filteredData.length} entries
+            {t('showing_entries', { n: filteredData.length })}
           </div>
           <div className="flex items-center gap-1">
             <button className="p-1.5 text-gray-400 hover:text-brand-dark dark:hover:text-white transition-colors"><ChevronLeft size={16} /></button>

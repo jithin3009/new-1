@@ -32,7 +32,7 @@ const Signup: React.FC = () => {
           className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#161616] border border-gray-200 dark:border-gray-800 text-[10px] font-bold uppercase tracking-wider text-[#474D22] dark:text-white hover:border-[#474D22] transition-colors shadow-sm"
         >
           <Globe size={14} />
-          {language === 'en' ? 'Deutsch' : 'English'}
+          {language === 'en' ? t('german') : t('english')}
         </button>
       </div>
 
@@ -42,15 +42,15 @@ const Signup: React.FC = () => {
             <BrandLogo type="main" size={32} />
           </div>
           <h1 className="text-2xl font-bold text-[#161616] dark:text-white tracking-tight uppercase">
-            Create Enterprise Account
+            {t('create_enterprise_account')}
           </h1>
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-[0.2em] mt-3">Multichannel Gateway Registration</p>
+          <p className="text-xs font-bold text-gray-500 uppercase tracking-[0.2em] mt-3">{t('multichannel_gateway_reg')}</p>
         </div>
 
         <Card className="p-10 border-t-4 border-t-[#474D22] shadow-2xl bg-white dark:bg-[#111111]">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Full Name</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('full_name')}</label>
               <div className="relative">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><User size={16} /></div>
                 <Input type="text" placeholder="John Doe" required className="pl-10 h-11" />
@@ -58,7 +58,7 @@ const Signup: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Work Email Address</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('work_email_address')}</label>
               <div className="relative">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><Mail size={16} /></div>
                 <Input type="email" placeholder="name@company.com" required className="pl-10 h-11" />
@@ -66,12 +66,12 @@ const Signup: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Password</label>
+              <label className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('password')}</label>
               <div className="relative">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><Lock size={16} /></div>
                 <Input type="password" placeholder="••••••••" required className="pl-10 h-11" />
               </div>
-              <p className="text-[9px] text-gray-400 font-medium">Minimum 12 characters with symbols.</p>
+              <p className="text-[9px] text-gray-400 font-medium">{t('min_password_requirement')}</p>
             </div>
 
             <div className="pt-4">
@@ -80,7 +80,7 @@ const Signup: React.FC = () => {
                 className="w-full h-12 text-xs font-bold tracking-[0.15em] shadow-lg"
                 disabled={isLoading}
               >
-                {isLoading ? 'CREATING ACCOUNT...' : 'START ONBOARDING'}
+                {isLoading ? t('creating_account') : t('start_onboarding')}
                 {!isLoading && <ArrowRight size={14} className="ml-2" />}
               </Button>
             </div>
@@ -88,14 +88,14 @@ const Signup: React.FC = () => {
 
           <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-800 text-center">
             <p className="text-xs text-gray-500 font-medium">
-              Already have an enterprise account? <Link to="/login" className="text-[#474D22] dark:text-[#717C26] font-bold underline underline-offset-4">Sign In</Link>
+              {t('already_have_account')} <Link to="/login" className="text-[#474D22] dark:text-[#717C26] font-bold underline underline-offset-4">{t('sign_in')}</Link>
             </p>
           </div>
         </Card>
 
         <div className="mt-8 flex items-center justify-center gap-2 text-gray-400 dark:text-gray-600 opacity-60">
           <Shield size={12} />
-          <span className="text-[10px] font-bold uppercase tracking-widest">ISO 27001 Certified Gateway</span>
+          <span className="text-[10px] font-bold uppercase tracking-widest">{t('iso_certified_gateway')}</span>
         </div>
       </div>
     </div>

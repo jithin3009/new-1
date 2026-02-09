@@ -31,6 +31,36 @@ const UserActivityDashboard: React.FC = () => {
     }
   };
 
+  const translateAction = (action: string) => {
+    const mapping: Record<string, string> = {
+      'Sent Invoice': 'sent_invoice',
+      'Exported Report': 'exported_report',
+      'Failed Login': 'failed_login',
+      'Updated Settings': 'updated_settings',
+      'Processed Order': 'processed_order',
+      'Login': 'login_action',
+      'Bulk Upload': 'bulk_upload'
+    };
+    return t(mapping[action] as any) || action;
+  };
+
+  const translateStatus = (status: string) => {
+    const mapping: Record<string, string> = {
+      'SUCCESS': 'success_status',
+      'FAILURE': 'failure_status'
+    };
+    return t(mapping[status] as any) || status;
+  };
+
+  const translateTimestamp = (timestamp: string) => {
+    if (timestamp === 'Just now') return t('just_now');
+    if (timestamp.includes('min ago')) return t('min_ago').replace('{n}', timestamp.split(' ')[0]);
+    if (timestamp === '1 hour ago') return t('hour_ago').replace('{n}', '1');
+    if (timestamp.includes('hours ago')) return t('hours_ago').replace('{n}', timestamp.split(' ')[0]);
+    if (timestamp.includes('Yesterday')) return t('yesterday_at').replace('{time}', timestamp.split(', ')[1]);
+    return timestamp;
+  };
+
   return (
     <div className="p-6 space-y-8 max-w-[1600px] mx-auto animate-in fade-in duration-500">
       <PageHeader
@@ -107,18 +137,18 @@ const UserActivityDashboard: React.FC = () => {
                     <Td>
                       <div className="flex items-center gap-2">
                         <span className="text-gray-400">{getActivityIcon(act.type)}</span>
-                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{act.action}</span>
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{translateAction(act.action)}</span>
                       </div>
                     </Td>
                     <Td className="text-gray-500 dark:text-gray-400 font-mono text-xs">{act.target}</Td>
                     <Td>
                       <span className={`px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 w-fit ${getStatusColor(act.status)}`}>
                         {act.status === 'SUCCESS' ? <Check size={10} strokeWidth={4} /> : <AlertCircle size={10} strokeWidth={4} />}
-                        {act.status}
+                        {translateStatus(act.status)}
                       </span>
                     </Td>
                     <Td className="text-right text-xs text-gray-400 font-medium">
-                      {act.timestamp}
+                      {translateTimestamp(act.timestamp)}
                     </Td>
                   </Tr>
                 ))}

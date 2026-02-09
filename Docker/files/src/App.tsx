@@ -25,10 +25,11 @@ import UserActivityDashboard from './pages/UserActivityDashboard';
 import Companies from './pages/Companies';
 import CompanyDetail from './pages/CompanyDetail';
 import Onboarding from './pages/Onboarding';
-import { LanguageProvider } from './contexts/LanguageContext';
+import { LanguageProvider, useTranslation } from './contexts/LanguageContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 
 const AppContent: React.FC = () => {
+  const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -55,12 +56,12 @@ const AppContent: React.FC = () => {
 
           <Route path="debtors/invoice" element={<DebtorsInvoice />} />
           <Route path="debtors/orders" element={<DebtorsOrders />} />
-          <Route path="debtors/delivery-notes" element={<EmptyDocumentPage title="Delivery Notes" parentLabel="Debtors" />} />
-          <Route path="debtors/credit-notes" element={<EmptyDocumentPage title="Credit Notes" parentLabel="Debtors" />} />
+          <Route path="debtors/delivery-notes" element={<EmptyDocumentPage title={t('delivery_notes')} parentLabel={t('debtors')} />} />
+          <Route path="debtors/credit-notes" element={<EmptyDocumentPage title={t('credit_notes')} parentLabel={t('debtors')} />} />
           <Route path="creditors/invoice" element={<CreditorInvoice />} />
           <Route path="creditors/orders" element={<CreditorOrders />} />
-          <Route path="creditors/delivery-notes" element={<EmptyDocumentPage title="Delivery Notes" parentLabel="Creditors" />} />
-          <Route path="creditors/credit-notes" element={<EmptyDocumentPage title="Credit Notes" parentLabel="Creditors" />} />
+          <Route path="creditors/delivery-notes" element={<EmptyDocumentPage title={t('delivery_notes')} parentLabel={t('creditors')} />} />
+          <Route path="creditors/credit-notes" element={<EmptyDocumentPage title={t('credit_notes')} parentLabel={t('creditors')} />} />
 
           <Route path="settings/users" element={<UserManagement />} />
           <Route path="settings/users/activity" element={<UserActivityDashboard />} />
@@ -75,7 +76,7 @@ const AppContent: React.FC = () => {
           <Route path="settings/channels/print" element={<PrintConfiguration />} />
           <Route path="settings/inbound/sftp" element={<SftpConfiguration />} />
           <Route path="settings/inbound/email" element={<EmailInboundConfiguration />} />
-          <Route path="settings/inbound/api" element={<EmptyDocumentPage title="API Inbound" parentLabel="Inbound Channels" />} />
+          <Route path="settings/inbound/api" element={<EmptyDocumentPage title={t('rest_api')} parentLabel={t('data_ingestion')} />} />
           <Route path="settings/plans" element={<PlanSettings />} />
           <Route path="onboarding" element={<Onboarding />} />
         </Route>
@@ -105,12 +106,12 @@ const AppContent: React.FC = () => {
 
                 <Route path="debtors/invoice" element={<DebtorsInvoice />} />
                 <Route path="debtors/orders" element={<DebtorsOrders />} />
-                <Route path="debtors/delivery-notes" element={<EmptyDocumentPage title="Delivery Notes" parentLabel="Debtors" />} />
-                <Route path="debtors/credit-notes" element={<EmptyDocumentPage title="Credit Notes" parentLabel="Debtors" />} />
+                <Route path="debtors/delivery-notes" element={<EmptyDocumentPage title={t('delivery_notes')} parentLabel={t('debtors')} />} />
+                <Route path="debtors/credit-notes" element={<EmptyDocumentPage title={t('credit_notes')} parentLabel={t('debtors')} />} />
                 <Route path="creditors/invoice" element={<CreditorInvoice />} />
                 <Route path="creditors/orders" element={<CreditorOrders />} />
-                <Route path="creditors/delivery-notes" element={<EmptyDocumentPage title="Delivery Notes" parentLabel="Creditors" />} />
-                <Route path="creditors/credit-notes" element={<EmptyDocumentPage title="Credit Notes" parentLabel="Creditors" />} />
+                <Route path="creditors/delivery-notes" element={<EmptyDocumentPage title={t('delivery_notes')} parentLabel={t('creditors')} />} />
+                <Route path="creditors/credit-notes" element={<EmptyDocumentPage title={t('credit_notes')} parentLabel={t('creditors')} />} />
 
                 <Route path="settings/users" element={<UserManagement />} />
                 <Route path="settings/users/activity" element={<UserActivityDashboard />} />
@@ -125,7 +126,7 @@ const AppContent: React.FC = () => {
                 <Route path="settings/channels/print" element={<PrintConfiguration />} />
                 <Route path="settings/inbound/sftp" element={<SftpConfiguration />} />
                 <Route path="settings/inbound/email" element={<EmailInboundConfiguration />} />
-                <Route path="settings/inbound/api" element={<EmptyDocumentPage title="API Inbound" parentLabel="Inbound Channels" />} />
+                <Route path="settings/inbound/api" element={<EmptyDocumentPage title={t('rest_api')} parentLabel={t('data_ingestion')} />} />
                 <Route path="settings/plans" element={<PlanSettings />} />
                 <Route path="onboarding" element={<Onboarding />} />
               </Route>

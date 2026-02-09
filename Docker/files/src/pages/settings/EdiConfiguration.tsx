@@ -101,7 +101,7 @@ const EdiConfiguration: React.FC = () => {
                 className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all rounded-sm ${activeTab === tab ? 'bg-white dark:bg-[#161616] text-brand-dark dark:text-white shadow-sm' : 'text-gray-500 hover:text-brand-dark dark:hover:text-white'
                   }`}
               >
-                {tab}
+                {t(tab === 'ALL' ? 'all_caps' : (tab.toLowerCase().replace(' ', '_') + '_caps') as any)}
               </button>
             ))}
           </div>
@@ -167,8 +167,8 @@ const EdiConfiguration: React.FC = () => {
                     onChange={(e) => handleFilterChange('direction', e.target.value)}
                   >
                     <option value="">{t('all')}</option>
-                    <option value="SEND">SEND</option>
-                    <option value="RECEIVE">RECEIVE</option>
+                    <option value="SEND">{t('send_caps')}</option>
+                    <option value="RECEIVE">{t('receive_caps')}</option>
                   </select>
                 </div>
               </Th>
@@ -180,9 +180,9 @@ const EdiConfiguration: React.FC = () => {
                     onChange={(e) => handleFilterChange('type', e.target.value)}
                   >
                     <option value="">{t('all')}</option>
-                    <option value="INVOICE">{t('invoice')}</option>
-                    <option value="ORDER">{t('orders')}</option>
-                    <option value="DISPATCHNOTIFICATION">{t('dispatch')}</option>
+                    <option value="INVOICE">{t('invoice_caps')}</option>
+                    <option value="ORDER">{t('orders_caps')}</option>
+                    <option value="DISPATCHNOTIFICATION">{t('dispatch_caps')}</option>
                   </select>
                 </div>
               </Th>
@@ -202,7 +202,7 @@ const EdiConfiguration: React.FC = () => {
                         : <ArrowDownLeft size={10} strokeWidth={3} />
                       }
                     </div>
-                    <span className="text-[10px] font-medium uppercase tracking-widest text-[#161616] dark:text-white">{conn.direction}</span>
+                    <span className="text-[10px] font-medium uppercase tracking-widest text-[#161616] dark:text-white">{t(conn.direction.toLowerCase() as any)}</span>
                   </div>
                 </Td>
                 <Td className="text-right">
@@ -247,7 +247,7 @@ const EdiConfiguration: React.FC = () => {
                   : 'text-gray-500 hover:bg-gray-200 dark:hover:bg-[#353535]'
                   }`}
               >
-                <ArrowUpRight size={14} /> SEND
+                <ArrowUpRight size={14} /> {t('send_caps')}
               </button>
               <button
                 onClick={() => setDirection('RECEIVE')}
@@ -256,7 +256,7 @@ const EdiConfiguration: React.FC = () => {
                   : 'text-gray-500 hover:bg-gray-200 dark:hover:bg-[#353535]'
                   }`}
               >
-                <ArrowDownLeft size={14} /> RECEIVE
+                <ArrowDownLeft size={14} /> {t('receive_caps')}
               </button>
             </div>
           </div>
@@ -273,7 +273,7 @@ const EdiConfiguration: React.FC = () => {
                     : 'bg-transparent text-gray-500 border-gray-300 dark:border-gray-600 hover:border-brand-medium'
                     }`}
                 >
-                  {type}
+                  {t((type.toLowerCase().replace(' ', '_') + '_caps') as any)}
                 </button>
               ))}
             </div>

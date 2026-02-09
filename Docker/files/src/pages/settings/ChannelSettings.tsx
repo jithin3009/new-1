@@ -13,10 +13,10 @@ const ChannelSettings: React.FC = () => {
   const { t } = useTranslation();
 
   const [channels] = useState([
-    { id: 'ebill', type: ChannelType.EBILL, name: 'eBill Network', endpoint: 'api.ebill.ch/v2/gateway', path: '/settings/channels/ebill' },
-    { id: 'edi', type: ChannelType.EDI, name: 'EDI Interface', endpoint: 'edi.io-market.com/standard', path: '/settings/channels/edi' },
-    { id: 'email', type: ChannelType.EMAIL, name: 'eMail Gateway', endpoint: 'smtp.io-market.com:587', path: '/settings/channels/email' },
-    { id: 'print', type: ChannelType.PRINT, name: 'Physical Print', endpoint: 'print-hub.local/spooler', path: '/settings/channels/print' },
+    { id: 'ebill', type: ChannelType.EBILL, name: t('ebill_network'), endpoint: 'api.ebill.ch/v2/gateway', path: '/settings/channels/ebill' },
+    { id: 'edi', type: ChannelType.EDI, name: t('edi_interface'), endpoint: 'edi.io-market.com/standard', path: '/settings/channels/edi' },
+    { id: 'email', type: ChannelType.EMAIL, name: t('email_gateway_name'), endpoint: 'smtp.io-market.com:587', path: '/settings/channels/email' },
+    { id: 'print', type: ChannelType.PRINT, name: t('physical_print'), endpoint: 'print-hub.local/spooler', path: '/settings/channels/print' },
   ]);
 
   const goBack = () => navigate('/dashboard');

@@ -8,39 +8,39 @@ import { useTranslation } from '../contexts/LanguageContext';
 const PlanSettings: React.FC = () => {
   const { t } = useTranslation();
   const invoices = [
-    { id: 'INV-2025-012', date: '01/01/2025', amount: '240.00 CHF', status: 'Paid' },
-    { id: 'INV-2024-156', date: '12/01/2024', amount: '240.00 CHF', status: 'Paid' },
-    { id: 'INV-2024-098', date: '11/01/2024', amount: '240.00 CHF', status: 'Paid' },
+    { id: 'INV-2025-012', date: '01/01/2025', amount: '240.00 CHF', status: t('paid') },
+    { id: 'INV-2024-156', date: '12/01/2024', amount: '240.00 CHF', status: t('paid') },
+    { id: 'INV-2024-098', date: '11/01/2024', amount: '240.00 CHF', status: t('paid') },
   ];
 
   const usagePercent = (usageData.txe.used / usageData.txe.total) * 100;
 
   return (
     <div className="p-6 space-y-8 max-w-[1200px] mx-auto animate-in fade-in duration-500">
-      <PageHeader 
-        title={t('plan_billing')} 
-        breadcrumbs={[ { label: t('plan_billing') }]} 
+      <PageHeader
+        title={t('plan_billing')}
+        breadcrumbs={[{ label: t('plan_billing') }]}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
+
         {/* Left Column: Current Plan Summary */}
         <div className="md:col-span-1 space-y-6">
           <Card className="p-8 border-brand-medium/20 shadow-md">
             <p className="text-[10px] font-black uppercase tracking-widest text-brand-medium mb-2">{t('current_plan')}</p>
-            <h3 className="text-3xl font-black text-brand-dark tracking-tighter mb-4 italic">Enterprise</h3>
+            <h3 className="text-3xl font-black text-brand-dark tracking-tighter mb-4 italic">{t('enterprise')}</h3>
             <div className="space-y-4 mb-8">
               <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
                 <Zap size={16} className="text-brand-bright" />
-                Unlimited Channels
+                {t('unlimited_channels')}
               </div>
               <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
                 <Zap size={16} className="text-brand-bright" />
-                SLA 99.99% Guaranteed
+                {t('sla_guaranteed')}
               </div>
               <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
                 <Zap size={16} className="text-brand-bright" />
-                24/7 Premium Support
+                {t('premium_support')}
               </div>
             </div>
             <Button variant="primary" className="w-full">{t('upgrade_plan')}</Button>
@@ -66,7 +66,7 @@ const PlanSettings: React.FC = () => {
 
         {/* Right Column: Billing & Payment */}
         <div className="md:col-span-2 space-y-8">
-          
+
           {/* Payment Method */}
           <Card className="p-8">
             <div className="flex items-center gap-3 mb-6">
@@ -77,11 +77,11 @@ const PlanSettings: React.FC = () => {
               <div className="flex items-center gap-6">
                 <div className="w-14 h-10 bg-white border border-gray-200 rounded flex items-center justify-center font-bold text-blue-800 text-xs italic">VISA</div>
                 <div>
-                  <p className="text-sm font-black text-brand-dark uppercase tracking-widest">Visa ending in 4242</p>
-                  <p className="text-xs text-gray-400 font-medium">Expires 12 / 2028</p>
+                  <p className="text-sm font-black text-brand-dark uppercase tracking-widest">{t('visa_ending_in', { n: '4242' })}</p>
+                  <p className="text-xs text-gray-400 font-medium">{t('expires')} 12 / 2028</p>
                 </div>
               </div>
-              <Button size="sm" variant="ghost">Edit</Button>
+              <Button size="sm" variant="ghost">{t('edit_singular')}</Button>
             </div>
           </Card>
 
@@ -111,7 +111,7 @@ const PlanSettings: React.FC = () => {
                         </span>
                       </Td>
                       <Td className="text-right">
-                        <button className="text-blue-500 hover:text-blue-700 transition-colors p-2">
+                        <button className="text-blue-500 hover:text-blue-700 transition-colors p-2 text-[10px] font-bold uppercase" title={t('details')}>
                           <ArrowUpRight size={18} />
                         </button>
                       </Td>

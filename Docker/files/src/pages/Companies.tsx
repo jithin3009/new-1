@@ -9,6 +9,7 @@ import { useAdminNavigate } from '../hooks/useAdminNavigate';
 import { useTranslation } from '../contexts/LanguageContext';
 
 
+
 const Companies: React.FC = () => {
   const navigate = useAdminNavigate();
   const { t } = useTranslation();
@@ -49,21 +50,13 @@ const Companies: React.FC = () => {
     });
   }, [searchTerm, filterStatus, filters]);
 
-  const getChannelIcon = (type: ChannelType) => {
-    switch (type) {
-      case ChannelType.EBILL: return <FileText size={13} className="text-white" strokeWidth={2} />;
-      case ChannelType.EDI: return <Zap size={13} className="text-white" strokeWidth={2} />;
-      case ChannelType.EMAIL: return <Mail size={13} className="text-white" strokeWidth={2} />;
-      case ChannelType.PRINT: return <Printer size={13} className="text-white" strokeWidth={2} />;
-      default: return null;
-    }
-  };
+
 
   return (
     <div className="p-6 space-y-6 max-w-[1800px] mx-auto animate-in fade-in duration-500">
       <PageHeader
         title={t('companies')}
-        breadcrumbs={[{ label: 'Main' }, { label: 'Companies' }]}
+        breadcrumbs={[{ label: t('main') }, { label: t('companies') }]}
         actions={
           <Button className="flex items-center gap-2 shadow-lg">
             <Plus size={16} /> {t('new_company')}
@@ -76,25 +69,33 @@ const Companies: React.FC = () => {
 
           {/* Filters with Common Tab Style */}
           <div className="flex items-center gap-1 bg-[#F5F7FA] dark:bg-[#262626] p-1 rounded-md">
-            {['All', 'Active', 'Inactive', 'Onboarding'].map(status => (
-              <button
-                key={status}
-                onClick={() => setFilterStatus(status)}
-                className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all rounded-sm ${filterStatus === status
+            {['All', 'Active', 'Inactive', 'Onboarding'].map(status => {
+              const statusKeyMap: Record<string, any> = {
+                'All': 'all',
+                'Active': 'active_tab',
+                'Inactive': 'inactive_tab',
+                'Onboarding': 'onboarding_tab'
+              };
+              return (
+                <button
+                  key={status}
+                  onClick={() => setFilterStatus(status)}
+                  className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all rounded-sm ${filterStatus === status
                     ? 'bg-white dark:bg-[#161616] text-brand-dark dark:text-white shadow-sm'
                     : 'text-gray-500 hover:text-brand-dark dark:hover:text-white'
-                  }`}
-              >
-                {t(status)}
-              </button>
-            ))}
+                    }`}
+                >
+                  {t(statusKeyMap[status])}
+                </button>
+              );
+            })}
           </div>
 
           <div className="relative group w-64">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-medium transition-colors" />
             <input
               type="text"
-              placeholder={t('search_companies')+"..."}
+              placeholder={t('search_companies') + "..."}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="h-9 pl-9 pr-4 bg-[#F5F7FA] dark:bg-[#262626] border border-transparent focus:border-brand-medium focus:bg-white dark:focus:bg-[#1F1F1F] rounded-sm text-xs w-full outline-none transition-all"
@@ -110,7 +111,7 @@ const Companies: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('company_name')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter')+"..."}
+                    placeholder={t('filter') + "..."}
                     onChange={(e) => handleFilterChange('name', e.target.value)}
                   />
                 </div>
@@ -120,7 +121,7 @@ const Companies: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('sector')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter')+"..."}
+                    placeholder={t('filter') + "..."}
                     onChange={(e) => handleFilterChange('sector', e.target.value)}
                   />
                 </div>
@@ -130,7 +131,7 @@ const Companies: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('uid_enterprise_id')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter')+"..."}
+                    placeholder={t('filter') + "..."}
                     onChange={(e) => handleFilterChange('uid', e.target.value)}
                   />
                 </div>
@@ -140,7 +141,7 @@ const Companies: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('location')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="City or Country..."
+                    placeholder={t('city_country_placeholder')}
                     onChange={(e) => handleFilterChange('location', e.target.value)}
                   />
                 </div>
@@ -153,9 +154,9 @@ const Companies: React.FC = () => {
                     onChange={(e) => handleFilterChange('status', e.target.value)}
                   >
                     <option value="">{t('all')}</option>
-                    <option value="Active">{t('active')}</option>
-                    <option value="Inactive">{t('inactive')}</option>
-                    <option value="Onboarding">{t('onboarding')}</option>
+                    <option value="Active">{t('active_tab')}</option>
+                    <option value="Inactive">{t('inactive_tab')}</option>
+                    <option value="Onboarding">{t('onboarding_tab')}</option>
                   </select>
                 </div>
               </Th>
@@ -186,24 +187,23 @@ const Companies: React.FC = () => {
                 <Td className="text-gray-600 dark:text-gray-300 text-xs">{company.city}, {company.country}</Td>
                 <Td>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest border ${company.status === 'Active'
-                      ? 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-900/30'
-                      : company.status === 'Onboarding'
-                        ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-900/30'
-                        : 'bg-gray-100 text-gray-500 border-gray-200 dark:bg-[#262626] dark:text-gray-400 dark:border-[#333]'
+                    ? 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-900/30'
+                    : company.status === 'Onboarding'
+                      ? 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-900/30'
+                      : 'bg-gray-100 text-gray-500 border-gray-200 dark:bg-[#262626] dark:text-gray-400 dark:border-[#333]'
                     }`}>
-                    {company.status}
+                    {t(company.status.toLowerCase() + '_tab' as any)}
                   </span>
                 </Td>
                 <Td>
                   <div className="flex items-center gap-1">
                     {company.channels.filter(c => c.status === 'Active').map((c, i) => (
-                      <div
+                      <BrandLogo
                         key={i}
-                        className="w-6 h-6 rounded-[2px] bg-[#474D22] flex items-center justify-center shadow-sm"
-                        title={c.type}
-                      >
-                        {getChannelIcon(c.type)}
-                      </div>
+                        type={c.type}
+                        size={(c.type === ChannelType.EDI || c.type === ChannelType.EBILL) ? 30 : 20}
+                        className="rounded-[2px]"
+                      />
                     ))}
                     {company.channels.filter(c => c.status === 'Active').length === 0 && (
                       <span className="text-[10px] text-gray-400 italic"> {t('no_active_channels')}</span>

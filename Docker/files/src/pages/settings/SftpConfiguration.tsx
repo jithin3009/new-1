@@ -183,7 +183,7 @@ const SftpConfiguration: React.FC = () => {
                                  <button
                                     onClick={addEmailRow}
                                     className="w-11 h-11 bg-[#474D22] hover:bg-[#5a612e] text-white flex items-center justify-center transition-all rounded-[6px] shadow-sm active:scale-95"
-                                    title="Add Row"
+                                    title={t('add_row')}
                                  >
                                     <Plus size={18} />
                                  </button>
@@ -191,7 +191,7 @@ const SftpConfiguration: React.FC = () => {
                                     <button
                                        onClick={() => removeEmailRow(emailRow.id)}
                                        className="w-11 h-11 bg-white dark:bg-[#262626] hover:bg-red-50 dark:hover:bg-red-950/30 text-gray-400 hover:text-red-600 flex items-center justify-center transition-all rounded-[6px] border border-gray-200 dark:border-[#393939] hover:border-red-200 dark:hover:border-red-900 shadow-sm active:scale-95"
-                                       title="Remove Row"
+                                       title={t('remove_row')}
                                     >
                                        <X size={18} />
                                     </button>

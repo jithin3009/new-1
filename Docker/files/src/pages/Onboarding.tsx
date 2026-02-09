@@ -11,6 +11,8 @@ import { ChannelType } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { useAdminNavigate } from '../hooks/useAdminNavigate';
 import { useTranslation } from '../contexts/LanguageContext';
+import ediLogo from '../assets/edi.png';
+import ebillLogo from '../assets/ebill.png';
 
 type Step = 'company' | 'intake' | 'distribution' | 'priority' | 'finalizing';
 
@@ -33,7 +35,7 @@ const Onboarding: React.FC = () => {
   const [shouldSkipProfile, setShouldSkipProfile] = useState(false);
 
   // Finalizing animation state
-  const [finalizingStatus, setFinalizingStatus] = useState('Initializing Environment');
+  const [finalizingStatus, setFinalizingStatus] = useState(t('initializing_environment'));
   const navigateRef = useRef(navigate);
   const loginRef = useRef(login);
   const authRef = useRef(isAuthenticated);
@@ -102,10 +104,10 @@ const Onboarding: React.FC = () => {
     if (currentStep === 'finalizing') {
       // Animation sequence
       const statusSteps = [
-        { msg: 'Verifying Domain Authority', time: 1000 },
-        { msg: 'Provisioning Secure Tenant', time: 2500 },
-        { msg: 'Activating Gateways', time: 3800 },
-        { msg: 'Setup Complete', time: 4500 }
+        { msg: t('verifying_domain'), time: 1000 },
+        { msg: t('provisioning_tenant'), time: 2500 },
+        { msg: t('activating_gateways'), time: 3800 },
+        { msg: t('setup_complete'), time: 4500 }
       ];
 
       statusSteps.forEach(({ msg, time }) => {
@@ -121,7 +123,7 @@ const Onboarding: React.FC = () => {
       }, 4800);
       return () => clearTimeout(timer);
     }
-  }, [currentStep]);
+  }, [currentStep, t]);
 
   // Save progress
   const saveProgress = (updates: any) => {
@@ -169,11 +171,11 @@ const Onboarding: React.FC = () => {
   };
 
   const allSteps = [
-    { id: 'company', label: 'Profile' },
-    { id: 'intake', label: 'Intake' },
-    { id: 'distribution', label: 'Channels' },
-    { id: 'priority', label: 'Priority' },
-    { id: 'finalizing', label: 'Finish' }
+    { id: 'company', label: t('profile_step') },
+    { id: 'intake', label: t('intake_step') },
+    { id: 'distribution', label: t('channels_step') },
+    { id: 'priority', label: t('priority_step') },
+    { id: 'finalizing', label: t('finish_step') }
   ];
 
   // Filter out Profile step if skipping profile
@@ -226,7 +228,7 @@ const Onboarding: React.FC = () => {
             <Input
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              placeholder="e.g. Acme Logistics AG"
+              placeholder={t('company_name_placeholder')}
               className="pl-12 h-14 text-lg bg-gray-50 dark:bg-[#1A1A1A] border-transparent focus:bg-white dark:focus:bg-[#111111]"
             />
           </div>
@@ -234,16 +236,16 @@ const Onboarding: React.FC = () => {
 
         <div className="grid grid-cols-2 gap-6">
           <CustomSelect
-            label="Industry Sector"
+            label={t('industry_sector')}
             value={sector}
-            options={['Manufacturing', 'Retail', 'Financial Services', 'Logistics', 'Public Sector']}
+            options={[t('manufacturing'), t('industry_retail'), t('industry_fin_services'), t('industry_logistics'), t('industry_public')]}
             onSelect={setSector}
             className="h-14"
           />
           <CustomSelect
-            label="Data Residency"
-            value="Switzerland (CH)"
-            options={['Switzerland (CH)', 'Germany (DE)', 'Austria (AT)', 'Global']}
+            label={t('data_residency')}
+            value={t('switzerland')}
+            options={[t('switzerland'), t('germany'), t('austria'), t('global_location')]}
             onSelect={() => { }}
             className="h-14"
           />
@@ -274,9 +276,9 @@ const Onboarding: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
-          { id: 'sftp', label: 'Secure SFTP', icon: Archive, desc: 'High-volume batch processing via secure shell transfer.', path: '/settings/inbound/sftp' },
-          { id: 'email', label: 'eMail Gateway', icon: Mail, desc: 'Process attachments from authorized sender domains.', path: '/settings/inbound/email' },
-          { id: 'api', label: 'REST API', icon: Zap, desc: 'Real-time JSON/XML integration for modern stacks.', path: '/settings/inbound/api' }
+          { id: 'sftp', label: t('secure_sftp'), icon: Archive, desc: t('sftp_desc'), path: '/settings/inbound/sftp' },
+          { id: 'email', label: t('email_gateway_label'), icon: Mail, desc: t('email_desc'), path: '/settings/inbound/email' },
+          { id: 'api', label: t('rest_api'), icon: Zap, desc: t('api_desc'), path: '/settings/inbound/api' }
         ].map((item, i) => (
           <button
             key={item.id}
@@ -321,7 +323,7 @@ const Onboarding: React.FC = () => {
           onClick={() => shouldSkipProfile ? navigate('/dashboard') : setCurrentStep('company')}
           className="px-12 h-12 text-gray-500"
         >
-          {shouldSkipProfile ? 'Cancel' : 'Back'}
+          {shouldSkipProfile ? t('cancel') : t('back')}
         </Button>
         <Button
           disabled={configuredIntake.length === 0}
@@ -331,7 +333,7 @@ const Onboarding: React.FC = () => {
           }}
           className="px-12 h-12 shadow-xl !bg-[#474D22] text-white hover:!bg-[#3a3f1c]"
         >
-          Next Step
+          {t('save_next')}
         </Button>
       </div>
     </div>
@@ -341,15 +343,15 @@ const Onboarding: React.FC = () => {
     <div className="space-y-10 animate-in slide-in-from-right-8 fade-in duration-500 w-full max-w-6xl mx-auto">
       <div className="text-center space-y-3">
         <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">{t('distribution_channels')}</h2>
-        <p className="text-sm text-gray-500 font-medium">Select output channels for your customer documents.</p>
+        <p className="text-sm text-gray-500 font-medium">{t('expand_reach_desc')}</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
         {[
-          { id: 'ebill', label: 'eBill', type: ChannelType.EBILL, icon: FileText, color: '#474D22', desc: 'Swiss Banking Network', path: '/settings/channels/ebill' },
-          { id: 'edi', label: 'EDI', type: ChannelType.EDI, icon: Zap, color: '#717C26', desc: 'B2B Integration', path: '/settings/channels/edi' },
-          { id: 'email', label: 'eMail', type: ChannelType.EMAIL, icon: Mail, color: '#2D5A27', desc: 'PDF Delivery', path: '/settings/channels/email' },
-          { id: 'print', label: 'Print', type: ChannelType.PRINT, icon: Printer, color: '#6A7328', desc: 'Postal Service', path: '/settings/channels/print' }
+          { id: 'ebill', label: 'eBill', type: ChannelType.EBILL, icon: ebillLogo, color: '#474D22', desc: t('swiss_banking_net'), path: '/settings/channels/ebill' },
+          { id: 'edi', label: 'EDI', type: ChannelType.EDI, icon: ediLogo, color: '#717C26', desc: t('b2b_integration'), path: '/settings/channels/edi' },
+          { id: 'email', label: 'eMail', type: ChannelType.EMAIL, icon: Mail, color: '#2D5A27', desc: t('pdf_delivery'), path: '/settings/channels/email' },
+          { id: 'print', label: 'Print', type: ChannelType.PRINT, icon: Printer, color: '#6A7328', desc: t('postal_service'), path: '/settings/channels/print' }
         ].map((item, i) => (
           <button
             key={item.id}
@@ -362,7 +364,11 @@ const Onboarding: React.FC = () => {
           >
             {/* CLEAN ICON WITHOUT BACKGROUND BOX */}
             <div className={`transition-all duration-300 ${configuredDist.includes(item.id) ? 'scale-110 drop-shadow-md' : 'grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100'}`}>
-              <item.icon size={56} style={{ color: configuredDist.includes(item.id) ? item.color : 'inherit' }} strokeWidth={1} />
+              {typeof item.icon === 'string' ? (
+                <img src={item.icon} alt={item.label} className="w-14 h-14 object-contain" />
+              ) : (
+                <item.icon size={56} style={{ color: configuredDist.includes(item.id) ? item.color : 'inherit' }} strokeWidth={1} />
+              )}
             </div>
 
             <div className="space-y-1 text-center">
@@ -386,7 +392,7 @@ const Onboarding: React.FC = () => {
       </div>
 
       <div className="flex justify-center gap-4 pt-8">
-        <Button variant="ghost" onClick={() => setCurrentStep('intake')} className="px-12 h-12 text-gray-500">Back</Button>
+        <Button variant="ghost" onClick={() => setCurrentStep('intake')} className="px-12 h-12 text-gray-500">{t('back')}</Button>
         <Button
           disabled={configuredDist.length === 0}
           onClick={() => {
@@ -401,7 +407,7 @@ const Onboarding: React.FC = () => {
           }}
           className="px-12 h-12 shadow-xl !bg-[#474D22] hover:!bg-[#3a3f1c] text-white"
         >
-          Next Step
+          {t('save_next')}
         </Button>
       </div>
     </div>
@@ -422,18 +428,18 @@ const Onboarding: React.FC = () => {
     return (
       <div className="space-y-10 animate-in slide-in-from-right-8 fade-in duration-500 max-w-2xl mx-auto w-full">
         <div className="text-center space-y-3">
-          <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">Channel Priority</h2>
-          <p className="text-sm text-gray-500 font-medium">Define the fallback order for your outbound documents.</p>
+          <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">{t('channel_priority')}</h2>
+          <p className="text-sm text-gray-500 font-medium">{t('fallback_order_desc')}</p>
         </div>
 
         <Card className="bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#262626] p-0 overflow-hidden shadow-lg">
           <div className="p-6 bg-[#f9fafb] dark:bg-[#1A1A1A] border-b border-gray-200 dark:border-[#333] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ListOrdered size={18} className="text-[#474D22]" />
-              <span className="text-xs font-bold uppercase tracking-widest text-[#161616] dark:text-white">Processing Order</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#161616] dark:text-white">{t('processing_order')}</span>
             </div>
             {priorityOrder.length === 1 && (
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#474D22] bg-[#474D22]/10 px-2 py-1 rounded">Single Channel</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#474D22] bg-[#474D22]/10 px-2 py-1 rounded">{t('single_channel')}</span>
             )}
           </div>
 
@@ -483,7 +489,7 @@ const Onboarding: React.FC = () => {
                   <span className="text-sm font-bold text-gray-400 uppercase tracking-wider">{channel.label}</span>
                 </div>
                 <div className="ml-auto text-[9px] font-bold uppercase tracking-widest text-gray-400 border border-gray-200 px-2 py-0.5 rounded">
-                  Disabled
+                  {t('inactive')}
                 </div>
               </div>
             ))}
@@ -491,7 +497,7 @@ const Onboarding: React.FC = () => {
         </Card>
 
         <div className="flex justify-center gap-4 pt-4">
-          <Button variant="ghost" onClick={() => setCurrentStep('distribution')} className="px-12 h-12 text-gray-500">Back</Button>
+          <Button variant="ghost" onClick={() => setCurrentStep('distribution')} className="px-12 h-12 text-gray-500">{t('back')}</Button>
           <Button
             onClick={() => {
               saveProgress({ priority: priorityOrder });
@@ -499,7 +505,7 @@ const Onboarding: React.FC = () => {
             }}
             className="px-12 h-12 shadow-xl !bg-[#474D22] hover:!bg-[#3a3f1c] text-white"
           >
-            Complete Setup
+            {t('finish_setup')}
           </Button>
         </div>
       </div>
@@ -542,12 +548,12 @@ const Onboarding: React.FC = () => {
                 onClick={handleSkip}
                 className="text-[10px] font-bold text-gray-400 hover:text-[#474D22] dark:hover:text-white uppercase tracking-widest transition-colors hover:underline underline-offset-4"
               >
-                Skip Setup
+                {t('skip_setup')}
               </button>
               <div className="h-4 w-px bg-gray-300 dark:bg-gray-700 hidden sm:block"></div>
               <div className="hidden sm:flex items-center gap-6 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                <span className="flex items-center gap-1.5"><Shield size={12} /> Secure Config</span>
-                <span className="flex items-center gap-1.5"><Lock size={12} /> Encrypted</span>
+                <span className="flex items-center gap-1.5"><Shield size={12} /> {t('secure_config')}</span>
+                <span className="flex items-center gap-1.5"><Lock size={12} /> {t('encrypted')}</span>
               </div>
             </div>
           </div>

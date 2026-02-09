@@ -108,7 +108,7 @@ const UserManagement: React.FC = () => {
                         <Input
                            value={formData.name}
                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                           placeholder="e.g. Jane Doe"
+                           placeholder={t('jane_doe')}
                         />
                      </div>
                      <div className="space-y-2">
@@ -116,7 +116,7 @@ const UserManagement: React.FC = () => {
                         <Input
                            value={formData.email}
                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                           placeholder="user@company.com"
+                           placeholder={t('user_email_placeholder')}
                         />
                      </div>
                      <div className="space-y-2">
@@ -175,11 +175,11 @@ const UserManagement: React.FC = () => {
                      </div>
                      <div className="flex justify-between">
                         <span className="text-gray-500">{t('role_label')}</span>
-                        <span className="font-medium text-brand-dark dark:text-white">{formData.role}</span>
+                        <span className="font-medium text-brand-dark dark:text-white">{t(formData.role?.toLowerCase() as any)}</span>
                      </div>
                      <div className="flex justify-between">
                         <span className="text-gray-500">{t('status_label')}</span>
-                        <span className={`font-bold ${formData.status === 'Active' ? 'text-green-600' : 'text-gray-400'}`}>{formData.status}</span>
+                        <span className={`font-bold ${formData.status === 'Active' ? 'text-green-600' : 'text-gray-400'}`}>{t(formData.status === 'Active' ? 'active_tab' : 'inactive_tab')}</span>
                      </div>
                      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
                         <span className="text-gray-500 block mb-2">{t('access_label')}</span>
@@ -262,7 +262,7 @@ const UserManagement: React.FC = () => {
                         <Td>
                            <div className="flex items-center gap-1.5">
                               <Shield size={12} className="text-brand-medium" />
-                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{user.role}</span>
+                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{t(user.role.toLowerCase() as any)}</span>
                            </div>
                         </Td>
                         <Td>

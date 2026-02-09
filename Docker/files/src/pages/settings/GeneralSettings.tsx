@@ -68,9 +68,9 @@ const GeneralSettings: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <Select label={t('language')} defaultValue="English (US)">
-                <option className="dark:bg-brand-card-dark">English (US)</option>
-                <option className="dark:bg-brand-card-dark">German (CH)</option>
-                <option className="dark:bg-brand-card-dark">French (FR)</option>
+                <option className="dark:bg-brand-card-dark">{t('english')} (US)</option>
+                <option className="dark:bg-brand-card-dark">{t('german')} (CH)</option>
+                <option className="dark:bg-brand-card-dark">{t('french')} (FR)</option>
               </Select>
               <Select label={t('timezone')} defaultValue="(GMT+01:00) Zurich">
                 <option className="dark:bg-brand-card-dark">(GMT+01:00) Zurich</option>
