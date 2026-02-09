@@ -13,10 +13,12 @@ import { BrandLogo } from '../components/BrandLogo';
 import { ChannelType } from '../types';
 import { DocumentPreview } from '../components/DocumentPreview';
 import { useAdminNavigate } from '../hooks/useAdminNavigate';
+import { useTranslation } from '../contexts/LanguageContext';
 
 const CompanyDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-   const navigate = useAdminNavigate();
+  const navigate = useAdminNavigate();
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'INVOICES' | 'USERS' | 'CHANNELS'>('OVERVIEW');
   const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
 
@@ -81,7 +83,7 @@ const CompanyDetail: React.FC = () => {
   };
 
   if (!company) {
-    return <div className="p-10">Company not found</div>;
+    return <div className="p-10">{t('company_not_found')}</div>;
   }
   
   // Handlers for User Management
@@ -150,7 +152,7 @@ const CompanyDetail: React.FC = () => {
 
        <Card className="p-8 space-y-6">
           <h3 className="text-xs font-bold uppercase tracking-widest text-brand-dark dark:text-white mb-4 flex items-center gap-2">
-             <MapPin size={16} /> Location & Contact
+             <MapPin size={16} /> {t('location_contact')}
           </h3>
           <div className="space-y-1">
              <p className="text-sm text-gray-700 dark:text-gray-200">{company.address}</p>
@@ -158,7 +160,7 @@ const CompanyDetail: React.FC = () => {
              <p className="text-sm text-gray-700 dark:text-gray-200">{company.country}</p>
           </div>
           <div className="pt-4 mt-4 border-t border-gray-100 dark:border-[#333]">
-             <p className="text-xs font-bold text-gray-400 uppercase mb-1">Primary Contact</p>
+             <p className="text-xs font-bold text-gray-400 uppercase mb-1">{t('primary_contact')}</p>
              <div className="flex items-center gap-2">
                 <Mail size={14} className="text-brand-medium" />
                 <span className="text-sm font-medium text-brand-dark dark:text-white">{company.contactEmail}</span>
@@ -168,10 +170,10 @@ const CompanyDetail: React.FC = () => {
 
        <Card className="p-8 flex flex-col justify-between">
           <div>
-             <h3 className="text-xs font-bold uppercase tracking-widest text-brand-dark dark:text-white mb-6">Key Metrics</h3>
+             <h3 className="text-xs font-bold uppercase tracking-widest text-brand-dark dark:text-white mb-6">{t('key_metrics')}</h3>
              <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-gray-50 dark:bg-[#1A1A1A] rounded-[6px] border border-gray-100 dark:border-[#333]">
-                   <p className="text-[10px] text-gray-400 font-bold uppercase">Total Invoices</p>
+                   <p className="text-[10px] text-gray-400 font-bold uppercase">{t('total_invoices')}</p>
                    <p className="text-2xl font-bold text-brand-dark dark:text-white mt-1">{companyInvoices.length}</p>
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-[#1A1A1A] rounded-[6px] border border-gray-100 dark:border-[#333]">
@@ -182,7 +184,7 @@ const CompanyDetail: React.FC = () => {
              </div>
           </div>
           <div className="mt-6">
-             <div className="text-[10px] font-bold text-gray-400 uppercase mb-2">Active Channels</div>
+             <div className="text-[10px] font-bold text-gray-400 uppercase mb-2">{t('active_channels')}</div>
              <div className="flex gap-2">
                 {company.channels.filter(c => c.status === 'Active').map(c => (
                    <div key={c.type} className="w-8 h-8 rounded-full border border-gray-200 dark:border-[#333] flex items-center justify-center bg-white dark:bg-[#262626]" title={c.type}>
@@ -202,20 +204,20 @@ const CompanyDetail: React.FC = () => {
              <Tr isHeader>
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
-                        <span className="text-[10px] font-bold uppercase text-gray-500">Invoice #</span>
+                        <span className="text-[10px] font-bold uppercase text-gray-500">{t('invoice')} #</span>
                         <input 
                             className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                            placeholder="Filter..."
+                            placeholder={t('filter')+"..."}
                             onChange={(e) => handleInvoiceFilterChange('number', e.target.value)}
                         />
                     </div>
                 </Th>
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
-                        <span className="text-[10px] font-bold uppercase text-gray-500">Customer</span>
+                        <span className="text-[10px] font-bold uppercase text-gray-500">{t('customer')}</span>
                         <input 
                             className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                            placeholder="Filter..."
+                            placeholder={t('filter')+"..."}
                             onChange={(e) => handleInvoiceFilterChange('customer', e.target.value)}
                         />
                     </div>
@@ -223,17 +225,17 @@ const CompanyDetail: React.FC = () => {
                 {/* Assignee Column - Replaced 'Customer' label */}
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
-                        <span className="text-[10px] font-bold uppercase text-gray-500">Assignee</span>
+                        <span className="text-[10px] font-bold uppercase text-gray-500">{t('assignee')}</span>
                         <input 
                             className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                            placeholder="Filter..."
+                            placeholder={t('filter')+"..."}
                             onChange={(e) => handleInvoiceFilterChange('assignedTo', e.target.value)}
                         />
                     </div>
                 </Th>
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
-                        <span className="text-[10px] font-bold uppercase text-gray-500">Date</span>
+                        <span className="text-[10px] font-bold uppercase text-gray-500">{t('date')}</span>
                         <input 
                             className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
                             placeholder="DD.MM.YYYY"
@@ -243,17 +245,17 @@ const CompanyDetail: React.FC = () => {
                 </Th>
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
-                        <span className="text-[10px] font-bold uppercase text-gray-500">Amount</span>
+                        <span className="text-[10px] font-bold uppercase text-gray-500">{t('amount')}</span>
                         <input 
                             className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                            placeholder="Filter..."
+                            placeholder={t('filter')+"..."}
                             onChange={(e) => handleInvoiceFilterChange('net', e.target.value)}
                         />
                     </div>
                 </Th>
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
-                        <span className="text-[10px] font-bold uppercase text-gray-500">Channel</span>
+                        <span className="text-[10px] font-bold uppercase text-gray-500">{t('channel')}</span>
                         <select 
                             className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
                             onChange={(e) => handleInvoiceFilterChange('channel', e.target.value)}
@@ -267,20 +269,20 @@ const CompanyDetail: React.FC = () => {
                 </Th>
                 <Th>
                     <div className="flex flex-col gap-1.5 pb-1">
-                        <span className="text-[10px] font-bold uppercase text-gray-500">Status</span>
+                        <span className="text-[10px] font-bold uppercase text-gray-500">{t('status')}</span>
                         <select 
                             className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
                             onChange={(e) => handleInvoiceFilterChange('status', e.target.value)}
                         >
-                            <option value="">All</option>
-                            <option value="completed">Completed</option>
-                            <option value="failed">Failed</option>
-                            <option value="draft">Draft</option>
-                            <option value="rejected">Rejected</option>
+                            <option value="">{t('all')}</option>
+                            <option value="completed">{t('completed')}</option>
+                            <option value="failed">{t('failed')}</option>
+                            <option value="draft">{t('draft')}</option>
+                            <option value="rejected">{t('rejected')}</option>
                         </select>
                     </div>
                 </Th>
-                <Th className="text-right align-bottom pb-3">Action</Th>
+                <Th className="text-right align-bottom pb-3">{t('action')}</Th>
              </Tr>
           </Thead>
           <Tbody>
@@ -304,7 +306,7 @@ const CompanyDetail: React.FC = () => {
                       {assignedUser ? (
                         <span className="text-sm font-medium text-[#161616] dark:text-white">{assignedUser.name}</span>
                       ) : (
-                        <span className="text-sm text-gray-400 italic">Unassigned</span>
+                        <span className="text-sm text-gray-400 italic">{t('unassigned')}</span>
                       )}
                    </Td>
 
@@ -318,11 +320,11 @@ const CompanyDetail: React.FC = () => {
                    </Td>
                    <Td>
                       {inv.status === 'completed' ? (
-                         <span className="text-green-600 text-[10px] font-bold uppercase flex items-center gap-1"><Check size={10} strokeWidth={4} /> Sent</span>
+                         <span className="text-green-600 text-[10px] font-bold uppercase flex items-center gap-1"><Check size={10} strokeWidth={4} /> {t('sent')}</span>
                       ) : (inv.status === 'failed' || inv.status === 'rejected') ? (
-                         <span className="text-red-600 text-[10px] font-bold uppercase flex items-center gap-1"><AlertCircle size={10} strokeWidth={4} /> Failed</span>
+                         <span className="text-red-600 text-[10px] font-bold uppercase flex items-center gap-1"><AlertCircle size={10} strokeWidth={4} /> {t('failed')}</span>
                       ) : (
-                         <span className="text-gray-400 text-[10px] font-bold uppercase">Draft</span>
+                         <span className="text-gray-400 text-[10px] font-bold uppercase">{t('draft')}</span>
                       )}
                    </Td>
                    <Td className="text-right">
@@ -339,7 +341,7 @@ const CompanyDetail: React.FC = () => {
                 </Tr>
              )}) : (
                 <Tr>
-                   <Td colSpan={8} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No invoices found for this company</Td>
+                   <Td colSpan={8} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">{t('no_invoices_found')}</Td>
                 </Tr>
              )}
           </Tbody>
@@ -350,9 +352,9 @@ const CompanyDetail: React.FC = () => {
   const renderUsers = () => (
     <Card className="overflow-hidden p-0 animate-in fade-in duration-300 border-t-4 border-t-brand-medium">
        <div className="px-6 py-4 border-b border-gray-200 dark:border-[#393939] bg-white dark:bg-[#161616] flex justify-between items-center">
-          <h3 className="font-bold text-brand-dark dark:text-white text-sm uppercase tracking-widest">Associated Users</h3>
+          <h3 className="font-bold text-brand-dark dark:text-white text-sm uppercase tracking-widest">{t('associated_users')}</h3>
           <Button size="sm" onClick={() => setIsAddingUser(true)} className="gap-2" disabled={isAddingUser}>
-             <Plus size={14} /> Add User
+             <Plus size={14} /> {t('add_user')}
           </Button>
        </div>
        <Table>
@@ -363,7 +365,7 @@ const CompanyDetail: React.FC = () => {
                     <span className="text-[10px] font-bold uppercase text-gray-500">User</span>
                     <input 
                       className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                      placeholder="Filter..."
+                      placeholder={t('filter')+"..."}
                       value={userFilters.name}
                       onChange={(e) => setUserFilters({...userFilters, name: e.target.value})}
                     />
@@ -374,7 +376,7 @@ const CompanyDetail: React.FC = () => {
                     <span className="text-[10px] font-bold uppercase text-gray-500">Email</span>
                     <input 
                       className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                      placeholder="Filter..."
+                      placeholder={t('filter')+"..."}
                       value={userFilters.email}
                       onChange={(e) => setUserFilters({...userFilters, email: e.target.value})}
                     />
@@ -388,17 +390,17 @@ const CompanyDetail: React.FC = () => {
                       value={userFilters.role}
                       onChange={(e) => setUserFilters({...userFilters, role: e.target.value})}
                     >
-                      <option value="All">All</option>
-                      <option value="Admin">Admin</option>
-                      <option value="Accountant">Accountant</option>
-                      <option value="Viewer">Viewer</option>
+                      <option value="All">{t('all')}</option>
+                      <option value="Admin">{t('admin')}</option>
+                      <option value="Accountant">{t('accountant')}</option>
+                      <option value="Viewer">{t('viewer')}</option>
                     </select>
                   </div>
                 </Th>
                 <Th>
-                  <span className="text-[10px] font-bold uppercase text-gray-500">Last Login</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('last_login')}</span>
                 </Th>
-                <Th className="text-right">Action</Th>
+                <Th className="text-right">{t('action')}</Th>
              </Tr>
           </Thead>
           <Tbody>
@@ -426,9 +428,9 @@ const CompanyDetail: React.FC = () => {
                         onChange={(e) => setNewUser({...newUser, role: e.target.value})}
                         className="h-8 w-full bg-white dark:bg-black border border-gray-200 dark:border-[#333] rounded-[6px] text-xs px-2 outline-none focus:border-brand-medium"
                       >
-                         <option>Admin</option>
-                         <option>Accountant</option>
-                         <option>Viewer</option>
+                         <option value="Admin">{t('admin')}</option>
+                         <option value="Accountant">{t('accountant')}</option>
+                         <option value="Viewer">{t('viewer')}</option>
                       </select>
                    </Td>
                    <Td><span className="text-xs text-gray-400 italic">Pending...</span></Td>
@@ -484,7 +486,7 @@ const CompanyDetail: React.FC = () => {
              )) : (
                 !isAddingUser && (
                    <Tr>
-                      <Td colSpan={5} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No users found</Td>
+                      <Td colSpan={5} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">{t('no_users_found')}</Td>
                    </Tr>
                 )
              )}
@@ -514,7 +516,7 @@ const CompanyDetail: React.FC = () => {
              
              {channel.identifier && (
                 <div className="mt-6 pt-4 border-t border-gray-100 dark:border-[#333]">
-                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Identifier / Address</p>
+                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">{t('identifier_address')}</p>
                    <p className="text-sm font-mono text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-[#1A1A1A] p-2 rounded border border-gray-200 dark:border-[#333]">
                       {channel.identifier}
                    </p>
@@ -522,7 +524,7 @@ const CompanyDetail: React.FC = () => {
              )}
              
              <div className="mt-6 flex justify-end">
-                <Button variant="outline" size="sm" className="text-[10px] h-8">Configure</Button>
+                <Button variant="outline" size="sm" className="text-[10px] h-8">{t('configure')}</Button>
              </div>
           </Card>
        ))}

@@ -46,19 +46,19 @@ const EmptyDocumentPage: React.FC<EmptyDocumentPageProps> = ({ title, parentLabe
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
                   <span className="text-[10px] font-bold uppercase text-gray-500">Document Number</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter')+"..."} />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
                   <span className="text-[10px] font-bold uppercase text-gray-500">Customer / Vendor</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter')+"..."} />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
                   <span className="text-[10px] font-bold uppercase text-gray-500">Description</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter')+"..."} />
                 </div>
               </Th>
               <Th>
@@ -70,7 +70,7 @@ const EmptyDocumentPage: React.FC<EmptyDocumentPageProps> = ({ title, parentLabe
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
                   <span className="text-[10px] font-bold uppercase text-gray-500">Amount (Net)</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter')+"..."} />
                 </div>
               </Th>
               <Th>

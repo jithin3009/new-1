@@ -6,9 +6,12 @@ import { companiesData } from '../data/companies';
 import { ChannelType } from '../types';
 import { BrandLogo } from '../components/BrandLogo';
 import { useAdminNavigate } from '../hooks/useAdminNavigate';
+import { useTranslation } from '../contexts/LanguageContext';
+
 
 const Companies: React.FC = () => {
   const navigate = useAdminNavigate();
+  const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('All');
 
@@ -59,11 +62,11 @@ const Companies: React.FC = () => {
   return (
     <div className="p-6 space-y-6 max-w-[1800px] mx-auto animate-in fade-in duration-500">
       <PageHeader
-        title="Companies"
+        title={t('companies')}
         breadcrumbs={[{ label: 'Main' }, { label: 'Companies' }]}
         actions={
           <Button className="flex items-center gap-2 shadow-lg">
-            <Plus size={16} /> New Company
+            <Plus size={16} /> {t('new_company')}
           </Button>
         }
       />
@@ -82,7 +85,7 @@ const Companies: React.FC = () => {
                     : 'text-gray-500 hover:text-brand-dark dark:hover:text-white'
                   }`}
               >
-                {status}
+                {t(status)}
               </button>
             ))}
           </div>
@@ -91,7 +94,7 @@ const Companies: React.FC = () => {
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-medium transition-colors" />
             <input
               type="text"
-              placeholder="Search companies..."
+              placeholder={t('search_companies')+"..."}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="h-9 pl-9 pr-4 bg-[#F5F7FA] dark:bg-[#262626] border border-transparent focus:border-brand-medium focus:bg-white dark:focus:bg-[#1F1F1F] rounded-sm text-xs w-full outline-none transition-all"
@@ -104,37 +107,37 @@ const Companies: React.FC = () => {
             <Tr isHeader>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">Company Name</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('company_name')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('name', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">Sector</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('sector')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('sector', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">UID / Enterprise ID</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('uid_enterprise_id')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('uid', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">Location</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('location')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
                     placeholder="City or Country..."
@@ -144,20 +147,20 @@ const Companies: React.FC = () => {
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">Status</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('status')}</span>
                   <select
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
                     onChange={(e) => handleFilterChange('status', e.target.value)}
                   >
-                    <option value="">All</option>
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                    <option value="Onboarding">Onboarding</option>
+                    <option value="">{t('all')}</option>
+                    <option value="Active">{t('active')}</option>
+                    <option value="Inactive">{t('inactive')}</option>
+                    <option value="Onboarding">{t('onboarding')}</option>
                   </select>
                 </div>
               </Th>
-              <Th>Channels</Th>
-              <Th className="text-right align-bottom pb-3">Action</Th>
+              <Th>{t('channels')}</Th>
+              <Th className="text-right align-bottom pb-3">{t('action')}</Th>
             </Tr>
           </Thead>
           <Tbody>
@@ -203,7 +206,7 @@ const Companies: React.FC = () => {
                       </div>
                     ))}
                     {company.channels.filter(c => c.status === 'Active').length === 0 && (
-                      <span className="text-[10px] text-gray-400 italic">No active channels</span>
+                      <span className="text-[10px] text-gray-400 italic"> {t('no_active_channels')}</span>
                     )}
                   </div>
                 </Td>
@@ -215,7 +218,7 @@ const Companies: React.FC = () => {
               </Tr>
             )) : (
               <Tr>
-                <Td colSpan={7} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">No companies found</Td>
+                <Td colSpan={7} className="text-center py-12 text-gray-400 font-bold uppercase tracking-widest text-xs">{t('no_companies_found')}</Td>
               </Tr>
             )}
           </Tbody>

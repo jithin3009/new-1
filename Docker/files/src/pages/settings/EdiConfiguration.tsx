@@ -5,11 +5,12 @@ import { Card, Table, Thead, Tbody, Tr, Th, Td, PageHeader, Input, Button } from
 import { Search, Plus, ArrowUpRight, ArrowLeft, RefreshCw, ChevronDown, ArrowDownLeft, SlidersHorizontal } from '../../components/Icons';
 import { ediConnectionData } from '../../data/ediConnections';
 import { useAdminNavigate } from '../../hooks/useAdminNavigate';
+import { useTranslation } from '../../contexts/LanguageContext';
 
 const EdiConfiguration: React.FC = () => {
   const navigate = useAdminNavigate();
   const location = useLocation();
-
+  const { t } = useTranslation();
   const queryParams = new URLSearchParams(location.search);
   const isOnboarding = queryParams.get('onboarding') === 'true';
   const obStep = queryParams.get('step');
@@ -133,7 +134,7 @@ const EdiConfiguration: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">ID</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('id', e.target.value)}
                   />
                 </div>
@@ -143,7 +144,7 @@ const EdiConfiguration: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">Partner Name</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('name', e.target.value)}
                   />
                 </div>
@@ -153,7 +154,7 @@ const EdiConfiguration: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">Email Gateway</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('email', e.target.value)}
                   />
                 </div>

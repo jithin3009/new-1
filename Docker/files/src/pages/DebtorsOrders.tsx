@@ -161,7 +161,7 @@ const DebtorsOrders: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">Order Number</span>
                   <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('orderNumber', e.target.value)}
                   />
                 </div>
@@ -171,7 +171,7 @@ const DebtorsOrders: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">Customer</span>
                   <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('customer', e.target.value)}
                   />
                 </div>
@@ -181,7 +181,7 @@ const DebtorsOrders: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">Amount (Net)</span>
                   <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('netAmount', e.target.value)}
                   />
                 </div>
@@ -191,7 +191,7 @@ const DebtorsOrders: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">Amount (Gross)</span>
                   <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('grossAmount', e.target.value)}
                   />
                 </div>

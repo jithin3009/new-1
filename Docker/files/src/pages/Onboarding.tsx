@@ -10,11 +10,13 @@ import { BrandLogo } from '../components/BrandLogo';
 import { ChannelType } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { useAdminNavigate } from '../hooks/useAdminNavigate';
+import { useTranslation } from '../contexts/LanguageContext';
 
 type Step = 'company' | 'intake' | 'distribution' | 'priority' | 'finalizing';
 
 const Onboarding: React.FC = () => {
   const navigate = useAdminNavigate();
+  const { t } = useTranslation();
   const location = useLocation();
   const { login, isAuthenticated } = useAuth();
 
@@ -212,13 +214,13 @@ const Onboarding: React.FC = () => {
   const renderCompanyStep = () => (
     <div className="space-y-10 animate-in slide-in-from-bottom-4 fade-in duration-500 max-w-xl mx-auto w-full">
       <div className="text-center space-y-3">
-        <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">Organization Profile</h2>
-        <p className="text-sm text-gray-500 font-medium">Establish your tenant identity.</p>
+        <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">{t('organization_profile')}</h2>
+        <p className="text-sm text-gray-500 font-medium">{t('establish_tenant_identity')}</p>
       </div>
 
       <Card className="p-10 space-y-8 bg-white dark:bg-[#111111] border border-gray-200 dark:border-[#262626] shadow-xl rounded-[4px]">
         <div className="space-y-2">
-          <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">Legal Entity Name</label>
+          <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">{t('legal_entity_name')}</label>
           <div className="relative group">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#474D22] transition-colors"><Building size={18} /></div>
             <Input
@@ -256,7 +258,7 @@ const Onboarding: React.FC = () => {
             }}
             className="w-full h-14 shadow-lg text-sm tracking-widest font-bold !bg-[#474D22] hover:!bg-[#3a3f1c]"
           >
-            CONTINUE <ArrowRight size={16} className="ml-3" />
+            {t('CONTINUE')} <ArrowRight size={16} className="ml-3" />
           </Button>
         </div>
       </Card>
@@ -266,8 +268,8 @@ const Onboarding: React.FC = () => {
   const renderIntakeStep = () => (
     <div className="space-y-10 animate-in slide-in-from-right-8 fade-in duration-500 w-full max-w-5xl mx-auto">
       <div className="text-center space-y-3">
-        <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">Data Ingestion</h2>
-        <p className="text-sm text-gray-500 font-medium">Configure how your ERP transmits data to the gateway.</p>
+        <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">{t('data_ingestion')}</h2>
+        <p className="text-sm text-gray-500 font-medium">{t('configure_erp')}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -301,11 +303,11 @@ const Onboarding: React.FC = () => {
               {configuredIntake.includes(item.id) ? (
                 <div className="text-[#474D22] font-bold text-[10px] uppercase tracking-widest flex items-center justify-center gap-2">
                   <div className="bg-[#474D22] text-white rounded-full p-0.5"><Check size={10} strokeWidth={4} /></div>
-                  Configured
+                  {t('configured')}
                 </div>
               ) : (
                 <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest group-hover:text-[#474D22] transition-colors flex items-center justify-center gap-2">
-                  Configure <ArrowRight size={12} />
+                  {t('configure')} <ArrowRight size={12} />
                 </div>
               )}
             </div>
@@ -338,7 +340,7 @@ const Onboarding: React.FC = () => {
   const renderDistStep = () => (
     <div className="space-y-10 animate-in slide-in-from-right-8 fade-in duration-500 w-full max-w-6xl mx-auto">
       <div className="text-center space-y-3">
-        <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">Distribution Channels</h2>
+        <h2 className="text-3xl font-light text-[#161616] dark:text-white tracking-tight">{t('distribution_channels')}</h2>
         <p className="text-sm text-gray-500 font-medium">Select output channels for your customer documents.</p>
       </div>
 

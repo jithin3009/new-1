@@ -221,8 +221,8 @@ const Dashboard: React.FC = () => {
                 <Check size={24} strokeWidth={3} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-green-800 dark:text-green-300">Successfully completed onboarding</h3>
-                <p className="text-sm text-green-700 dark:text-green-400 font-medium">Your multichannel gateway is live and configured for {company}.</p>
+                <h3 className="text-lg font-bold text-green-800 dark:text-green-300">{t('onboarding_success')}</h3>
+                <p className="text-sm text-green-700 dark:text-green-400 font-medium">{t('multichannel_message')} {company}.</p>
               </div>
             </div>
             <button onClick={() => setShowWelcome(false)} className="text-green-700 dark:text-green-400 hover:scale-110 transition-transform">
@@ -248,10 +248,10 @@ const Dashboard: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <h2 className="text-xl font-bold text-[#161616] dark:text-white uppercase tracking-tight">{t('multichannel_gateway')}</h2>
                   <span className="px-2 py-0.5 rounded text-[9px] font-black bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400 uppercase tracking-widest flex items-center gap-1">
-                    <Activity size={12} /> Operational
+                    <Activity size={12} /> {t('operational')}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Configure document flow from intake to distribution.</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">{t('configure_document_message')}</p>
               </div>
 
               <button
@@ -259,7 +259,7 @@ const Dashboard: React.FC = () => {
                 className="flex items-center gap-2 px-5 py-2.5 bg-[#474D22] hover:bg-[#3A3F1C] text-white rounded-[6px] transition-all shadow-sm hover:shadow-md group"
               >
                 <PlayCircle size={16} className="group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">Setup All</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest">{t('setup_all')}</span>
               </button>
             </div>
 
@@ -317,7 +317,7 @@ const Dashboard: React.FC = () => {
                   <div className="w-8 h-8 rounded-full text-white flex items-center justify-center font-bold text-sm shadow-md bg-[#474D22]">2</div>
                   <div>
                     <h3 className="text-sm font-bold text-[#161616] dark:text-white uppercase tracking-wider">{currentConfig.outboundLabel}</h3>
-                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">Destinations</p>
+                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">{t('destinations')}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -363,9 +363,9 @@ const Dashboard: React.FC = () => {
                 <div className="p-4 bg-gray-50 dark:bg-white/5 rounded-[6px] border border-gray-100 dark:border-white/5 mt-6">
                   <div className="flex items-center gap-3 mb-2">
                     <Server size={14} className="text-gray-400" />
-                    <span className="text-[10px] font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest">Current Plan</span>
+                    <span className="text-[10px] font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest">{t('current__plan')}</span>
                   </div>
-                  <p className="text-sm font-bold text-[#161616] dark:text-white">Enterprise Volume</p>
+                  <p className="text-sm font-bold text-[#161616] dark:text-white">{t('enterprise_volume')}</p>
                 </div>
               </div>
             </div>

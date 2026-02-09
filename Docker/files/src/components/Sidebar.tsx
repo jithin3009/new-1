@@ -137,7 +137,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                 >
                   <div className="flex items-center">
                     <Building size={20} strokeWidth={2} className={`${collapsed ? '' : 'mr-3'} ${location.pathname.includes('/companies') ? 'text-[#474D22] dark:text-white' : ''}`} />
-                    {!collapsed && <span className="text-sm font-medium">Companies</span>}
+                    {!collapsed && <span className="text-sm font-medium">{t('companies')}</span>}
                   </div>
                 </button>
               </>

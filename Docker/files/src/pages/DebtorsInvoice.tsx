@@ -179,7 +179,7 @@ const DebtorsInvoice: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('doc_number')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('number', e.target.value)}
                   />
                 </div>
@@ -189,17 +189,17 @@ const DebtorsInvoice: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('company')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('customer', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">Customer</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('customer')}</span>
                   <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('assignedTo', e.target.value)}
                   />
                 </div>
@@ -219,7 +219,7 @@ const DebtorsInvoice: React.FC = () => {
                   <span className="text-[10px] font-bold uppercase text-gray-500">{t('amount')}</span>
                   <input
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder="Filter..."
+                    placeholder={t('filter')+"..."}
                     onChange={(e) => handleFilterChange('net', e.target.value)}
                   />
                 </div>
@@ -303,7 +303,7 @@ const DebtorsInvoice: React.FC = () => {
                   {assignedUser ? (
                     <span className="text-sm font-medium text-[#161616] dark:text-white">{assignedUser.name}</span>
                   ) : (
-                    <span className="text-sm text-gray-400 italic">Unassigned</span>
+                    <span className="text-sm text-gray-400 italic">{t('unassigned')}</span>
                   )}
                 </Td>
 
@@ -344,7 +344,7 @@ const DebtorsInvoice: React.FC = () => {
             }) : (
               <Tr>
                 <Td colSpan={8} className="text-center py-12 text-xs text-gray-400 uppercase tracking-widest font-bold bg-[#f4f4f4]/50 dark:bg-[#161616]">
-                  No records found matching filters
+                  {t('no_records_found')}
                 </Td>
               </Tr>
             )}
