@@ -6,9 +6,11 @@ import {
 } from '../components/Icons';
 import { activityData, userStats, ActivityType } from '../data/userActivity';
 import { useAdminNavigate } from '../hooks/useAdminNavigate';
+import { useTranslation } from '../contexts/LanguageContext';
 
 const UserActivityDashboard: React.FC = () => {
   const navigate = useAdminNavigate();
+  const { t } = useTranslation();
 
   const getActivityIcon = (type: ActivityType) => {
     switch (type) {
@@ -32,8 +34,8 @@ const UserActivityDashboard: React.FC = () => {
   return (
     <div className="p-6 space-y-8 max-w-[1600px] mx-auto animate-in fade-in duration-500">
       <PageHeader
-        title="User Activity"
-        breadcrumbs={[{ label: 'Settings' }, { label: 'Users' }, { label: 'Activity' }]}
+        title={t('user_activity')}
+        breadcrumbs={[{ label: t('settings') }, { label: t('associated_users') }, { label: t('activity') }]}
         onBack={() => navigate('/settings/users')}
       />
 
@@ -41,7 +43,7 @@ const UserActivityDashboard: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="p-6 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Active Users (24h)</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('active_users_24h')}</p>
             <h3 className="text-3xl font-black text-brand-dark dark:text-white mt-1">{userStats.activeUsersToday}</h3>
           </div>
           <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400">
@@ -51,7 +53,7 @@ const UserActivityDashboard: React.FC = () => {
 
         <Card className="p-6 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Total Actions (Today)</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('total_actions_today')}</p>
             <h3 className="text-3xl font-black text-brand-dark dark:text-white mt-1">{userStats.totalActionsToday}</h3>
           </div>
           <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center text-green-600 dark:text-green-400">
@@ -61,9 +63,9 @@ const UserActivityDashboard: React.FC = () => {
 
         <Card className="p-6 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Top Contributor</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('top_contributor')}</p>
             <h3 className="text-xl font-bold text-brand-dark dark:text-white mt-1">{userStats.mostActiveUser.name}</h3>
-            <span className="text-xs text-gray-400 font-medium">{userStats.mostActiveUser.count} actions</span>
+            <span className="text-xs text-gray-400 font-medium">{t('actions_count').replace('{n}', userStats.mostActiveUser.count.toString())}</span>
           </div>
           <div className="w-12 h-12 bg-brand-light dark:bg-[#262626] rounded-full flex items-center justify-center text-brand-dark dark:text-white font-bold border border-gray-200 dark:border-[#333]">
             DK
@@ -77,18 +79,18 @@ const UserActivityDashboard: React.FC = () => {
         <div className="xl:col-span-2 space-y-6">
           <Card className="overflow-hidden border-t-4 border-t-brand-medium p-0">
             <div className="px-6 py-4 border-b border-gray-200 dark:border-[#333] flex items-center justify-between bg-white dark:bg-[#161616]">
-              <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Recent Activity Log</h3>
-              <button className="text-[10px] font-bold uppercase text-brand-medium hover:text-brand-dark transition-colors">View All</button>
+              <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">{t('recent_activity_log')}</h3>
+              <button className="text-[10px] font-bold uppercase text-brand-medium hover:text-brand-dark transition-colors">{t('view_all')}</button>
             </div>
 
             <Table>
               <Thead>
                 <Tr isHeader>
-                  <Th>User</Th>
-                  <Th>Action</Th>
-                  <Th>Target</Th>
-                  <Th>Status</Th>
-                  <Th className="text-right">Time</Th>
+                  <Th>{t('user')}</Th>
+                  <Th>{t('action_header')}</Th>
+                  <Th>{t('target')}</Th>
+                  <Th>{t('status')}</Th>
+                  <Th className="text-right">{t('time')}</Th>
                 </Tr>
               </Thead>
               <Tbody>
@@ -130,14 +132,14 @@ const UserActivityDashboard: React.FC = () => {
           <Card className="p-6">
             <div className="flex items-center gap-2 mb-6">
               <TrendingUp size={18} className="text-brand-medium" />
-              <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Action Distribution</h3>
+              <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">{t('action_distribution')}</h3>
             </div>
 
             <div className="space-y-6">
               {/* Invoice Actions */}
               <div>
                 <div className="flex justify-between items-end mb-2">
-                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Invoices Sent</span>
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{t('invoices_sent')}</span>
                   <span className="text-sm font-bold text-brand-dark dark:text-white">65%</span>
                 </div>
                 <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
@@ -148,7 +150,7 @@ const UserActivityDashboard: React.FC = () => {
               {/* System Config */}
               <div>
                 <div className="flex justify-between items-end mb-2">
-                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">System Config</span>
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{t('system_config')}</span>
                   <span className="text-sm font-bold text-brand-dark dark:text-white">15%</span>
                 </div>
                 <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
@@ -159,7 +161,7 @@ const UserActivityDashboard: React.FC = () => {
               {/* Logins */}
               <div>
                 <div className="flex justify-between items-end mb-2">
-                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Logins</span>
+                  <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{t('logins')}</span>
                   <span className="text-sm font-bold text-brand-dark dark:text-white">20%</span>
                 </div>
                 <div className="h-2 w-full bg-gray-100 dark:bg-[#333] rounded-full overflow-hidden">
@@ -170,7 +172,7 @@ const UserActivityDashboard: React.FC = () => {
 
             <div className="mt-8 p-4 bg-gray-50 dark:bg-[#1A1A1A] rounded border border-gray-100 dark:border-[#333]">
               <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                <strong>Insight:</strong> Most user activity occurs between 08:00 and 11:00 AM on Tuesdays.
+                <strong>{t('insight')}:</strong> {t('activity_insight_msg')}
               </p>
             </div>
           </Card>
