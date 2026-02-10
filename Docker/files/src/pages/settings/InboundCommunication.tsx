@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { PageHeader, Card, Button, Table, Thead, Tbody, Tr, Th, Td, Input } from '../../components/UI';
-import { Plus, Search, RefreshCw, SlidersHorizontal, Info, ChevronLeft, ChevronRight, User, Eye, EyeOff, Key, Monitor } from '../../components/Icons';
+import { Plus, Search, RefreshCw, SlidersHorizontal, ChevronLeft, ChevronRight, User, Eye, EyeOff, Key, Monitor } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
@@ -52,21 +52,21 @@ const InboundCommunication: React.FC = () => {
   const renderList = () => (
     <div className="space-y-6">
       <PageHeader
-        title="Inbound Communication"
-        breadcrumbs={[{ label: t('settings') }, { label: 'Inbound Communication' }]}
+        title={t('inbound_communication')}
+        breadcrumbs={[{ label: t('settings') }, { label: t('inbound_communication') }]}
         onBack={goBack}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Button onClick={() => setView('FORM')} className="flex items-center gap-2 bg-[#474D22] text-white px-6 h-10 text-[11px]">
-          <Plus size={16} strokeWidth={4} /> Add Communication
+          <Plus size={16} strokeWidth={4} /> {t('add_communication')}
         </Button>
       </div>
 
       <Card className="overflow-hidden border-t-4 border-t-brand-medium">
         <div className="px-6 py-4 border-b border-gray-200 dark:border-[#393939] bg-white dark:bg-[#161616] flex flex-wrap items-center justify-between gap-4">
           <div className="text-[10px] font-bold uppercase tracking-widest text-gray-500">
-            Active Communications
+            {t('active_communications')}
           </div>
           <div className="flex items-center gap-3">
             <div className="relative group">
@@ -91,12 +91,12 @@ const InboundCommunication: React.FC = () => {
         <Table>
           <Thead>
             <Tr isHeader>
-              <Th>Interface</Th>
-              <Th>Status</Th>
-              <Th>User Name</Th>
-              <Th>Send Email</Th>
-              <Th>Receive Email</Th>
-              <Th>Module</Th>
+              <Th>{t('interface')}</Th>
+              <Th>{t('status')}</Th>
+              <Th>{t('user_name')}</Th>
+              <Th>{t('send_email')}</Th>
+              <Th>{t('receive_email')}</Th>
+              <Th>{t('module')}</Th>
             </Tr>
           </Thead>
           <Tbody>
@@ -119,7 +119,7 @@ const InboundCommunication: React.FC = () => {
 
         <div className="px-6 py-4 border-t border-gray-200 dark:border-[#393939] flex items-center justify-between gap-2 bg-gray-50/50 dark:bg-[#161616]">
           <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-            Showing {communications.length} entries
+            {t('showing_entries').replace('{n}', communications.length.toString())}
           </div>
           <div className="flex items-center gap-1">
             <button className="p-1.5 text-gray-400 hover:text-brand-dark dark:hover:text-white transition-colors"><ChevronLeft size={16} /></button>
@@ -133,8 +133,8 @@ const InboundCommunication: React.FC = () => {
   const renderForm = () => (
     <div className="space-y-6 animate-in fade-in zoom-in-95 duration-300">
       <PageHeader
-        title="Communication"
-        breadcrumbs={[{ label: t('settings') }, { label: 'Inbound Communication' }, { label: 'New' }]}
+        title={t('communication')}
+        breadcrumbs={[{ label: t('settings') }, { label: t('inbound_communication') }, { label: t('new_company') }]}
         onBack={() => setView('LIST')}
       />
 
@@ -146,7 +146,7 @@ const InboundCommunication: React.FC = () => {
         <div className="grid grid-cols-12 gap-8">
           {/* Top Row: Comm Type, Status, Contact */}
           <div className="col-span-12 lg:col-span-4 space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Communication *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('communication')} *</label>
             <div className="relative">
               <select
                 value={commType}
@@ -164,9 +164,9 @@ const InboundCommunication: React.FC = () => {
           </div>
 
           <div className="col-span-12 lg:col-span-4 space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Status *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('status')} *</label>
             <div className="h-10 flex items-center px-4 bg-black border border-[#393939] justify-between rounded-[2px]">
-              <span className="text-sm text-white">Active</span>
+              <span className="text-sm text-white">{t('active')}</span>
               <button
                 onClick={() => setIsActive(!isActive)}
                 className={`w-8 h-4 rounded-full relative transition-colors ${isActive ? 'bg-white' : 'bg-gray-600'}`}
@@ -179,7 +179,7 @@ const InboundCommunication: React.FC = () => {
           <div className="col-span-12 lg:col-span-4 flex flex-col justify-end items-end space-y-2">
             <span className="text-[10px] text-gray-400">Do you need a different way to communicate?</span>
             <button className="h-9 px-4 border border-brand-medium text-brand-medium hover:bg-brand-medium hover:text-white text-xs font-bold uppercase tracking-wider rounded-[14px] transition-colors">
-              Contact us
+              {t('contact_us')}
             </button>
           </div>
 
@@ -187,11 +187,11 @@ const InboundCommunication: React.FC = () => {
           {commType === 'SFTP' && (
             <>
               <div className="col-span-12 pt-4">
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider">SFTP User Credentials</h3>
+                <h3 className="text-sm font-bold text-white uppercase tracking-wider">{t('sftp_credentials')}</h3>
               </div>
 
               <div className="col-span-12 lg:col-span-4 space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">User Name</label>
+                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('user_name')}</label>
                 <div className="relative">
                   <input
                     type="text"
@@ -206,7 +206,7 @@ const InboundCommunication: React.FC = () => {
               </div>
 
               <div className="col-span-12 lg:col-span-4 space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Password *</label>
+                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('password')} *</label>
                 <div className="relative">
                   <input
                     type={showSftpPass ? 'text' : 'password'}
@@ -225,7 +225,7 @@ const InboundCommunication: React.FC = () => {
               </div>
 
               <div className="col-span-12 lg:col-span-4 space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Public Key *</label>
+                <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('public_key')} *</label>
                 <div className="relative">
                   <input
                     type="text"
@@ -244,7 +244,7 @@ const InboundCommunication: React.FC = () => {
 
           {/* Sender Email Section */}
           <div className="col-span-12 lg:col-span-6 space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Sender-Email *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('sender_email')} *</label>
             <div className="flex gap-2">
               <div className={`flex-1 relative ${showError ? 'border border-red-500 rounded-[2px]' : ''}`}>
                 <input
@@ -259,15 +259,15 @@ const InboundCommunication: React.FC = () => {
                 <Plus size={18} />
               </button>
             </div>
-            {showError && <p className="text-red-500 text-[10px]">These details are required</p>}
+            {showError && <p className="text-red-500 text-[10px]">{t('these_details_required')}</p>}
           </div>
 
           <div className="col-span-12 lg:col-span-6">
             <div className="border border-[#393939] rounded-[2px] p-4 text-xs text-gray-400 leading-relaxed bg-black/20 relative h-full flex flex-col justify-center">
-              <p className="mb-2">To send the documents as a sender, the following data must be stored in the system:</p>
+              <p className="mb-2">{t('send_docs_info')}</p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>
-                  Structured data (e.g. SAPiDoc, ZUGFeRD etc.) to: <br />
+                  {t('structured_data_info')} <br />
                   <span className="text-brand-medium">edigateway@io-market.com</span>
                 </li>
               </ul>
@@ -280,13 +280,13 @@ const InboundCommunication: React.FC = () => {
             onClick={() => setView('LIST')}
             className="h-10 px-8 border border-brand-medium text-brand-medium hover:bg-brand-medium/10 rounded-[18px] text-xs font-bold uppercase tracking-wider transition-colors"
           >
-            Cancel
+            {t('cancel')}
           </button>
           <button
             onClick={handleSubmit}
             className="h-10 px-8 bg-brand-medium text-white hover:bg-brand-dark rounded-[18px] text-xs font-bold uppercase tracking-wider transition-colors shadow-lg"
           >
-            Submit
+            {t('submit')}
           </button>
         </div>
       </Card>

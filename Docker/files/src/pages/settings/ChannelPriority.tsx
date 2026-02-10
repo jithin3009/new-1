@@ -48,7 +48,7 @@ const ChannelPriority: React.FC = () => {
                   <ListOrdered className="text-brand-medium" size={20} />
                   <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">{t('processing_order')}</h3>
                </div>
-               <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Drag or use arrows to reorder</p>
+               <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">{t('drag_reorder_info')}</p>
             </div>
 
             <div className="divide-y divide-gray-100 dark:divide-[#262626] bg-white dark:bg-[#161616]">
@@ -63,7 +63,7 @@ const ChannelPriority: React.FC = () => {
                            <div>
                               <p className="text-sm font-bold text-[#161616] dark:text-white">{channel.name}</p>
                               <p className="text-[10px] text-gray-400 font-medium uppercase tracking-wider">
-                                 {index === 0 ? 'Primary Channel' : `Fallback Priority ${index}`}
+                                 {index === 0 ? t('primary_channel_label') : t('fallback_priority_label').replace('{n}', index.toString())}
                               </p>
                            </div>
                         </div>
@@ -90,8 +90,8 @@ const ChannelPriority: React.FC = () => {
             </div>
 
             <div className="p-6 bg-gray-50 dark:bg-[#1A1A1A] border-t border-gray-200 dark:border-[#333] flex justify-end gap-4">
-               <Button variant="ghost" onClick={() => navigate('/dashboard')}>Cancel</Button>
-               <Button onClick={handleSave} className="px-8 shadow-lg">Save Order</Button>
+               <Button variant="ghost" onClick={() => navigate('/dashboard')}>{t('cancel')}</Button>
+               <Button onClick={handleSave} className="px-8 shadow-lg">{t('save_order')}</Button>
             </div>
          </Card>
       </div>

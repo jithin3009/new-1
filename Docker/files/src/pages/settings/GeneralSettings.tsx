@@ -27,7 +27,7 @@ const GeneralSettings: React.FC = () => {
               DK
             </div>
             <h3 className="text-xl font-bold text-brand-dark dark:text-white mb-1">Daniel Kohler</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 font-medium">Platform Administrator</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 font-medium">{t('admin')}</p>
             <Button size="sm" variant="primary" className="w-full mb-2">{t('change_avatar')}</Button>
             <Button size="sm" variant="ghost" className="w-full">{t('delete_photo')}</Button>
           </Card>
@@ -68,9 +68,9 @@ const GeneralSettings: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <Select label={t('language')} defaultValue="English (US)">
-                <option className="dark:bg-brand-card-dark">English (US)</option>
-                <option className="dark:bg-brand-card-dark">German (CH)</option>
-                <option className="dark:bg-brand-card-dark">French (FR)</option>
+                <option className="dark:bg-brand-card-dark">{t('english')} (US)</option>
+                <option className="dark:bg-brand-card-dark">{t('german')} (CH)</option>
+                <option className="dark:bg-brand-card-dark">{t('french')} (FR)</option>
               </Select>
               <Select label={t('timezone')} defaultValue="(GMT+01:00) Zurich">
                 <option className="dark:bg-brand-card-dark">(GMT+01:00) Zurich</option>

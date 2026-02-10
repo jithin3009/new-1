@@ -17,7 +17,7 @@ const UserDetail: React.FC = () => {
    const user = usersData.find(u => u.id === userId);
 
    if (!user) {
-      return <div className="p-10">User not found</div>;
+      return <div className="p-10">{t('user_not_found')}</div>;
    }
 
    // Filter invoices for this user
@@ -36,10 +36,10 @@ const UserDetail: React.FC = () => {
       <div className="p-6 space-y-8 max-w-[1400px] mx-auto animate-in fade-in duration-500">
          <PageHeader
             title={user.name}
-            breadcrumbs={[{ label: 'Settings' }, { label: 'Users' }, { label: user.name }]}
+            breadcrumbs={[{ label: t('settings') }, { label: t('associated_users') }, { label: user.name }]}
             onBack={() => navigate('/settings/users')}
             actions={
-               <Button variant="outline" size="sm" onClick={handleEdit}>Edit Profile</Button>
+               <Button variant="outline" size="sm" onClick={handleEdit}>{t('edit_profile')}</Button>
             }
          />
 
@@ -58,17 +58,17 @@ const UserDetail: React.FC = () => {
 
                   <div className="mt-6 flex flex-wrap justify-center gap-2">
                      <span className="px-3 py-1 rounded-full bg-brand-light dark:bg-[#262626] text-brand-dark dark:text-white text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
-                        <Shield size={10} /> {user.role}
+                        <Shield size={10} /> {t(user.role.toLowerCase() as any)}
                      </span>
                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 ${user.status === 'Active' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' : 'bg-gray-100 text-gray-600'
                         }`}>
-                        {user.status}
+                        {t(user.status === 'Active' ? 'active_tab' : 'inactive_tab')}
                      </span>
                   </div>
                </Card>
 
                <Card className="p-6">
-                  <h3 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-4">Authorized Channels</h3>
+                  <h3 className="text-xs font-black uppercase tracking-widest text-gray-500 mb-4">{t('authorized_channels')}</h3>
                   <div className="grid grid-cols-2 gap-3">
                      {user.authorizedChannels.map(channel => (
                         <div key={channel} className="flex items-center gap-3 p-3 border border-gray-100 dark:border-[#333] rounded-[6px] bg-gray-50/50 dark:bg-[#1A1A1A]">
@@ -84,19 +84,19 @@ const UserDetail: React.FC = () => {
             <div className="lg:col-span-2 space-y-6">
                <Card className="p-0 overflow-hidden border-t-4 border-t-brand-medium">
                   <div className="px-6 py-4 border-b border-gray-200 dark:border-[#333] flex justify-between items-center bg-white dark:bg-[#161616]">
-                     <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">Assigned Invoices</h3>
-                     <span className="text-[10px] font-bold bg-brand-light dark:bg-[#262626] px-2 py-1 rounded text-brand-dark dark:text-white">{userInvoices.length} Total</span>
+                     <h3 className="text-sm font-bold text-brand-dark dark:text-white uppercase tracking-widest">{t('assigned_invoices')}</h3>
+                     <span className="text-[10px] font-bold bg-brand-light dark:bg-[#262626] px-2 py-1 rounded text-brand-dark dark:text-white">{t('total_total').replace('{n}', userInvoices.length.toString())}</span>
                   </div>
 
                   <Table>
                      <Thead>
                         <Tr isHeader>
-                           <Th>Invoice #</Th>
-                           <Th>Customer</Th>
-                           <Th>Amount</Th>
-                           <Th>Channel</Th>
-                           <Th>Status</Th>
-                           <Th className="text-right">Action</Th>
+                           <Th>{t('invoice_no')}</Th>
+                           <Th>{t('customer')}</Th>
+                           <Th>{t('amount')}</Th>
+                           <Th>{t('channel')}</Th>
+                           <Th>{t('status')}</Th>
+                           <Th className="text-right">{t('action_singular')}</Th>
                         </Tr>
                      </Thead>
                      <Tbody>
@@ -116,11 +116,11 @@ const UserDetail: React.FC = () => {
                               </Td>
                               <Td>
                                  {inv.status === 'completed' ? (
-                                    <span className="text-green-600 text-[10px] font-bold uppercase flex items-center gap-1"><Check size={10} strokeWidth={4} /> Sent</span>
+                                    <span className="text-green-600 text-[10px] font-bold uppercase flex items-center gap-1"><Check size={10} strokeWidth={4} /> {t('sent')}</span>
                                  ) : (inv.status === 'failed' || inv.status === 'rejected') ? (
-                                    <span className="text-red-600 text-[10px] font-bold uppercase flex items-center gap-1"><AlertCircle size={10} strokeWidth={4} /> Failed</span>
+                                    <span className="text-red-600 text-[10px] font-bold uppercase flex items-center gap-1"><AlertCircle size={10} strokeWidth={4} /> {t('failed')}</span>
                                  ) : (
-                                    <span className="text-gray-400 text-[10px] font-bold uppercase">Draft</span>
+                                    <span className="text-gray-400 text-[10px] font-bold uppercase">{t('draft')}</span>
                                  )}
                               </Td>
                               <Td className="text-right">
@@ -131,7 +131,7 @@ const UserDetail: React.FC = () => {
                            </Tr>
                         )) : (
                            <Tr>
-                              <Td colSpan={6} className="text-center py-8 text-gray-400 text-xs uppercase tracking-widest font-bold">No assigned invoices</Td>
+                              <Td colSpan={6} className="text-center py-8 text-gray-400 text-xs uppercase tracking-widest font-bold">{t('no_assigned_invoices')}</Td>
                            </Tr>
                         )}
                      </Tbody>

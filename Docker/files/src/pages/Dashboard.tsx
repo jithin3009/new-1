@@ -31,10 +31,13 @@ import { transactionData } from '../data/transactions';
 import { usageData } from '../data/usage';
 import { topologyData } from '../data/topology';
 import { useAdminNavigate } from '../hooks/useAdminNavigate';
+import ediLogo from '../assets/edi.png';
+import ebillLogo from '../assets/ebill.png';
 
 // Reusable Tile for Outbound Channels (Right Side)
 const OutboundTile: React.FC<{ type: string; isActive?: boolean; isInternal?: boolean }> = ({ type, isActive, isInternal }) => {
   const navigate = useAdminNavigate();
+  const { t } = useTranslation();
 
   const handleNavigation = () => {
     // Map types to settings pages
@@ -51,6 +54,8 @@ const OutboundTile: React.FC<{ type: string; isActive?: boolean; isInternal?: bo
   const getIcon = () => {
     // Using lighter olive for dark mode contrast
     if (type === 'SFTP') return <Archive size={28} className="text-[#474D22] dark:text-[#B5BF50]" />;
+    if (type === ChannelType.EDI) return <img src={ediLogo} alt="EDI" className="w-7 h-7 object-contain" />;
+    if (type === ChannelType.EBILL) return <img src={ebillLogo} alt="eBill" className="w-7 h-7 object-contain" />;
     return <BrandLogo type={type as ChannelType} size={28} />;
   };
 
@@ -58,8 +63,8 @@ const OutboundTile: React.FC<{ type: string; isActive?: boolean; isInternal?: bo
     <button
       onClick={handleNavigation}
       className={`flex items-center justify-between px-4 py-3 border ${TRANSITIONS} w-full group relative rounded-[6px] ${isActive
-          ? 'bg-[#F5F7FA] dark:bg-[#262626] border-gray-200 dark:border-gray-700 hover:border-[#474D22] shadow-sm'
-          : 'border-dashed border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10 hover:border-amber-300 dark:hover:border-amber-700'
+        ? 'bg-[#F5F7FA] dark:bg-[#262626] border-gray-200 dark:border-gray-700 hover:border-[#474D22] shadow-sm'
+        : 'border-dashed border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10 hover:border-amber-300 dark:hover:border-amber-700'
         }`}
     >
       <div className="flex items-center gap-3">
@@ -71,7 +76,7 @@ const OutboundTile: React.FC<{ type: string; isActive?: boolean; isInternal?: bo
             {type}
           </span>
           <span className={`text-[9px] font-medium ${isActive ? 'text-gray-400' : 'text-amber-600 dark:text-amber-500'}`}>
-            {isActive ? (isInternal ? 'Internal Route' : 'Active') : 'Not Configured'}
+            {isActive ? (isInternal ? t('internal_route') : t('active_msg')) : t('not_configured_msg')}
           </span>
         </div>
       </div>
@@ -92,6 +97,7 @@ const OutboundTile: React.FC<{ type: string; isActive?: boolean; isInternal?: bo
 // Reusable Tile for Inbound Channels (Left Side)
 const InboundTile: React.FC<{ type: string; path?: string; isActive?: boolean }> = ({ type, path, isActive }) => {
   const navigate = useAdminNavigate();
+  const { t } = useTranslation();
 
   const getIcon = () => {
     // Consistent color with FlowDiagram nodes: Brand Medium in Light, Lighter Olive in Dark
@@ -100,7 +106,7 @@ const InboundTile: React.FC<{ type: string; path?: string; isActive?: boolean }>
       case 'SFTP': return <Archive size={16} className={activeClass} />;
       case 'eMail': return <Mail size={16} className={activeClass} />;
       case 'API': return <Zap size={16} className={activeClass} />;
-      case 'EDI': return <Zap size={16} className={activeClass} />;
+      case 'EDI': return <img src={ediLogo} alt="EDI" className={`w-4 h-4 object-contain ${isActive ? "" : "grayscale opacity-50"}`} />;
       default: return <ArrowDownLeft size={16} className={activeClass} />;
     }
   };
@@ -109,8 +115,8 @@ const InboundTile: React.FC<{ type: string; path?: string; isActive?: boolean }>
     <button
       onClick={() => path && navigate(path)}
       className={`flex items-center justify-between px-4 py-3 border ${TRANSITIONS} w-full group relative rounded-[6px] ${isActive
-          ? 'bg-[#F5F7FA] dark:bg-[#262626] border-gray-200 dark:border-gray-700 hover:border-[#474D22] shadow-sm'
-          : 'border-dashed border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10 hover:border-amber-300 dark:hover:border-amber-700'
+        ? 'bg-[#F5F7FA] dark:bg-[#262626] border-gray-200 dark:border-gray-700 hover:border-[#474D22] shadow-sm'
+        : 'border-dashed border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10 hover:border-amber-300 dark:hover:border-amber-700'
         }`}
     >
       <div className="flex items-center gap-3">
@@ -122,7 +128,7 @@ const InboundTile: React.FC<{ type: string; path?: string; isActive?: boolean }>
             {type}
           </span>
           <span className={`text-[9px] font-medium ${isActive ? 'text-gray-400' : 'text-amber-600 dark:text-amber-500'}`}>
-            {isActive ? 'Receiving' : 'Setup Required'}
+            {isActive ? t('receiving') : t('setup_required_msg')}
           </span>
         </div>
       </div>
@@ -173,9 +179,9 @@ const Dashboard: React.FC = () => {
       { type: ChannelType.EMAIL, isActive: true },
       { type: ChannelType.PRINT, isActive: true }
     ],
-    centerLabel: 'Processing',
-    inboundLabel: 'Data Intake (ERP)',
-    outboundLabel: 'Distribution (Customer)'
+    centerLabel: t('processing'),
+    inboundLabel: t('data_intake_erp'),
+    outboundLabel: t('distribution_customer')
   };
 
   const currentConfig = debtorConfig;
@@ -221,8 +227,8 @@ const Dashboard: React.FC = () => {
                 <Check size={24} strokeWidth={3} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-green-800 dark:text-green-300">Successfully completed onboarding</h3>
-                <p className="text-sm text-green-700 dark:text-green-400 font-medium">Your multichannel gateway is live and configured for {company}.</p>
+                <h3 className="text-lg font-bold text-green-800 dark:text-green-300">{t('onboarding_success')}</h3>
+                <p className="text-sm text-green-700 dark:text-green-400 font-medium">{t('multichannel_message')} {company}.</p>
               </div>
             </div>
             <button onClick={() => setShowWelcome(false)} className="text-green-700 dark:text-green-400 hover:scale-110 transition-transform">
@@ -248,10 +254,10 @@ const Dashboard: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <h2 className="text-xl font-bold text-[#161616] dark:text-white uppercase tracking-tight">{t('multichannel_gateway')}</h2>
                   <span className="px-2 py-0.5 rounded text-[9px] font-black bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400 uppercase tracking-widest flex items-center gap-1">
-                    <Activity size={12} /> Operational
+                    <Activity size={12} /> {t('operational')}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Configure document flow from intake to distribution.</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">{t('configure_document_message')}</p>
               </div>
 
               <button
@@ -259,7 +265,7 @@ const Dashboard: React.FC = () => {
                 className="flex items-center gap-2 px-5 py-2.5 bg-[#474D22] hover:bg-[#3A3F1C] text-white rounded-[6px] transition-all shadow-sm hover:shadow-md group"
               >
                 <PlayCircle size={16} className="group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">Setup All</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest">{t('setup_all')}</span>
               </button>
             </div>
 
@@ -271,7 +277,7 @@ const Dashboard: React.FC = () => {
                   <div className="w-8 h-8 rounded-full bg-[#474D22] text-white flex items-center justify-center font-bold text-sm shadow-md">1</div>
                   <div>
                     <h3 className="text-sm font-bold text-[#161616] dark:text-white uppercase tracking-wider">{currentConfig.inboundLabel}</h3>
-                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">Sources</p>
+                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">{t('sources_subtitle')}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 gap-3 relative z-10">
@@ -317,7 +323,7 @@ const Dashboard: React.FC = () => {
                   <div className="w-8 h-8 rounded-full text-white flex items-center justify-center font-bold text-sm shadow-md bg-[#474D22]">2</div>
                   <div>
                     <h3 className="text-sm font-bold text-[#161616] dark:text-white uppercase tracking-wider">{currentConfig.outboundLabel}</h3>
-                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">Destinations</p>
+                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">{t('destinations')}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -363,9 +369,9 @@ const Dashboard: React.FC = () => {
                 <div className="p-4 bg-gray-50 dark:bg-white/5 rounded-[6px] border border-gray-100 dark:border-white/5 mt-6">
                   <div className="flex items-center gap-3 mb-2">
                     <Server size={14} className="text-gray-400" />
-                    <span className="text-[10px] font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest">Current Plan</span>
+                    <span className="text-[10px] font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest">{t('current__plan')}</span>
                   </div>
-                  <p className="text-sm font-bold text-[#161616] dark:text-white">Enterprise Volume</p>
+                  <p className="text-sm font-bold text-[#161616] dark:text-white">{t('enterprise_volume')}</p>
                 </div>
               </div>
             </div>

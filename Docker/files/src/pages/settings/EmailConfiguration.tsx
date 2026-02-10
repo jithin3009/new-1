@@ -188,14 +188,14 @@ const EmailConfiguration: React.FC = () => {
 
         <div className="flex justify-end gap-4 pt-10 border-t border-gray-100 dark:border-white/5">
           <Button variant="ghost" onClick={goBack} className="px-10">{t('discard_changes')}</Button>
-          <Button 
+          <Button
             onClick={() => {
               if (isOnboarding) {
                 handleFinish();
               } else {
                 setShowSuccess(true);
               }
-            }} 
+            }}
             className="px-10"
           >
             {t('establish_gateway')}
@@ -219,7 +219,7 @@ const EmailConfiguration: React.FC = () => {
               }}
               className="w-full py-5 !bg-brand-dark dark:!bg-brand-medium hover:!bg-brand-medium shadow-2xl"
             >
-              {isOnboarding ? 'Continue Onboarding' : t('continue_dashboard')}
+              {isOnboarding ? t('continue_onboarding') : t('continue_dashboard')}
             </Button>
           </Card>
         </div>

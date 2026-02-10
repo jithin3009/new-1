@@ -59,58 +59,58 @@ const EBillConfiguration: React.FC = () => {
           <Info size={14} className="text-gray-400" />
         </div>
         <div className="space-y-1">
-          <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-dark dark:text-white">Requirements</h4>
+          <h4 className="text-[10px] font-black uppercase tracking-widest text-brand-dark dark:text-white">{t('requirements')}</h4>
           <p className="text-[11px] text-gray-500 leading-relaxed font-medium">
-            Images must be in JPEG/PNG format, max 1024x1024px and under 100 KB.
+            {t('image_requirements')}
           </p>
         </div>
       </div>
 
       <div className="space-y-8">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-dark dark:text-brand-bright">Biller Details</h3>
+        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-dark dark:text-brand-bright">{t('biller_details')}</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Legal Name *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('legal_name')} *</label>
             <Input value={formData.legalName} onChange={(e) => setFormData({ ...formData, legalName: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Enterprise ID</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('enterprise_id')}</label>
             <Input value={formData.enterpriseId} onChange={(e) => setFormData({ ...formData, enterpriseId: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Default Language *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('default_lang')} *</label>
             <Select value={formData.language} onChange={(e) => setFormData({ ...formData, language: e.target.value })}>
-              <option>English</option>
-              <option>German</option>
-              <option>French</option>
-              <option>Italian</option>
+              <option>{t('english')}</option>
+              <option>{t('german')}</option>
+              <option>{t('french')}</option>
+              <option>{t('italian')}</option>
             </Select>
           </div>
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Sector *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('sector')} *</label>
             <Select value={formData.sector} onChange={(e) => setFormData({ ...formData, sector: e.target.value })}>
-              <option>Miscellaneous</option>
-              <option>Manufacturing</option>
-              <option>Logistics</option>
-              <option>Financial</option>
+              <option>{t('miscellaneous')}</option>
+              <option>{t('manufacturing')}</option>
+              <option>{t('logistics')}</option>
+              <option>{t('financial')}</option>
             </Select>
           </div>
         </div>
       </div>
 
       <div className="space-y-8 pb-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-dark dark:text-brand-bright">Financial Interface</h3>
+        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-dark dark:text-brand-bright">{t('financial_interface')}</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">IBAN *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('iban')} *</label>
             <Input placeholder="CH..." value={formData.iban} onChange={(e) => setFormData({ ...formData, iban: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">IID / Clearing</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('iid_clearing')}</label>
             <Input value={formData.iid} onChange={(e) => setFormData({ ...formData, iid: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Currency</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('currency')}</label>
             <Input value={formData.currency} readOnly className="bg-gray-50/50 cursor-not-allowed opacity-60" />
           </div>
           <div className="pb-0.5">
@@ -132,8 +132,8 @@ const EBillConfiguration: React.FC = () => {
             key={lang}
             onClick={() => setActiveLang(lang)}
             className={`px-8 py-3 text-[10px] font-black uppercase tracking-widest transition-all ${activeLang === lang
-                ? 'bg-brand-dark text-white'
-                : 'text-gray-400 hover:text-brand-dark dark:hover:text-white'
+              ? 'bg-brand-dark text-white'
+              : 'text-gray-400 hover:text-brand-dark dark:hover:text-white'
               }`}
           >
             {lang}
@@ -149,8 +149,8 @@ const EBillConfiguration: React.FC = () => {
               <Camera size={32} strokeWidth={1.5} />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Company Logo</p>
-              <p className="text-[9px] text-gray-400 font-bold uppercase mt-1">PNG/JPG</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">{t('company_logo')}</p>
+              <p className="text-[9px] text-gray-400 font-bold uppercase mt-1">{t('image_format')}</p>
             </div>
           </div>
         </div>
@@ -158,14 +158,14 @@ const EBillConfiguration: React.FC = () => {
         {/* Form Fields */}
         <div className="md:col-span-2 space-y-8">
           <div className="space-y-2">
-            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Display Name ({activeLang}) *</label>
+            <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{t('display_name')} ({activeLang}) *</label>
             <Input
               value={activeLang === 'ENGLISH' ? formData.displayNameEn : ''}
-              placeholder={activeLang === 'ENGLISH' ? '' : `Enter ${activeLang.toLowerCase()} name`}
+              placeholder={activeLang === 'ENGLISH' ? '' : t('enter_lang_name').replace('{lang}', activeLang.toLowerCase())}
               onChange={(e) => activeLang === 'ENGLISH' && setFormData({ ...formData, displayNameEn: e.target.value })}
             />
             <p className="text-[10px] text-gray-400 font-medium italic mt-2">
-              This name will be visible to end-customers in their eBill portal.
+              {t('display_name_help')}
             </p>
           </div>
         </div>
@@ -176,8 +176,8 @@ const EBillConfiguration: React.FC = () => {
   return (
     <div className={`p-10 max-w-[1200px] mx-auto min-h-screen space-y-10 animate-in fade-in duration-500 ${isOnboarding ? 'pt-24' : ''}`}>
       <PageHeader
-        title="eBill configuration"
-        breadcrumbs={[{ label: 'SETTINGS' }, { label: 'CHANNELS' }, { label: 'EBILL' }]}
+        title={t('ebill_config')}
+        breadcrumbs={[{ label: t('settings_caps') }, { label: t('channels_caps') }, { label: t('ebill_caps') }]}
         onBack={goBack}
       />
 
@@ -187,20 +187,20 @@ const EBillConfiguration: React.FC = () => {
           <button
             onClick={() => setActiveTab('DETAILS')}
             className={`flex-1 py-4 text-[10px] font-black uppercase tracking-[0.25em] transition-all border-t-2 ${activeTab === 'DETAILS'
-                ? 'bg-white dark:bg-[#111111] text-brand-dark dark:text-white border-brand-medium'
-                : 'text-gray-400 border-transparent hover:text-brand-dark dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
+              ? 'bg-white dark:bg-[#111111] text-brand-dark dark:text-white border-brand-medium'
+              : 'text-gray-400 border-transparent hover:text-brand-dark dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
               }`}
           >
-            Biller Details
+            {t('biller_details')}
           </button>
           <button
             onClick={() => setActiveTab('BRANDING')}
             className={`flex-1 py-4 text-[10px] font-black uppercase tracking-[0.25em] transition-all border-t-2 ${activeTab === 'BRANDING'
-                ? 'bg-white dark:bg-[#111111] text-brand-dark dark:text-white border-brand-medium'
-                : 'text-gray-400 border-transparent hover:text-brand-dark dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
+              ? 'bg-white dark:bg-[#111111] text-brand-dark dark:text-white border-brand-medium'
+              : 'text-gray-400 border-transparent hover:text-brand-dark dark:hover:text-white hover:bg-white/50 dark:hover:bg-white/5'
               }`}
           >
-            Branding
+            {t('branding')}
           </button>
         </div>
 
@@ -214,19 +214,19 @@ const EBillConfiguration: React.FC = () => {
           {activeTab === 'DETAILS' ? (
             <>
               <Button variant="ghost" onClick={goBack} className="px-10 bg-white dark:bg-[#262626] border border-gray-200 dark:border-gray-800">
-                Cancel
+                {t('cancel')}
               </Button>
               <Button onClick={() => setActiveTab('BRANDING')} className="px-14 shadow-lg !bg-brand-dark hover:!bg-brand-medium">
-                Save Next
+                {t('save_next')}
               </Button>
             </>
           ) : (
             <>
               <Button variant="ghost" onClick={() => setActiveTab('DETAILS')} className="px-10 bg-white dark:bg-[#262626] border border-gray-200 dark:border-gray-800">
-                Back
+                {t('back')}
               </Button>
               <Button onClick={handleFinish} className="px-14 shadow-lg !bg-brand-dark hover:!bg-brand-medium">
-                Update
+                {t('update')}
               </Button>
             </>
           )}
