@@ -69,6 +69,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
+      - name: Set Docker API version
+        run: echo "DOCKER_API_VERSION=1.44" >> $GITHUB_ENV
+        
       - name: Log into registry
         run: echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u $GITHUB_ACTOR --password-stdin
 
