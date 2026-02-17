@@ -1,3 +1,4 @@
+
 export const transactionData = {
   "transactions": [
     {
@@ -23,7 +24,7 @@ export const transactionData = {
       "type": "Order",
       "doc": "OR-99210",
       "date": "21.12.2025",
-      "channel": "EDI",
+      "channel": "Connectivity",
       "direction": "Receive",
       "status": "COMPLETED"
     },

@@ -1,152 +1,122 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { ChannelType, Period } from '../types';
-import {
-  Check,
-  RefreshCw,
-  ArrowUpRight,
-  ArrowRight,
-  Shuffle,
-  TrendingUp,
-  Archive,
-  Mail,
-  Zap,
-  ArrowDownLeft,
-  Settings,
-  Server,
+import { useNavigate, useLocation } from 'react-router-dom';
+import { Period } from '../types';
+import { 
+  Check, 
+  TrendingUp, 
   Activity,
-  FileText,
-  AlertCircle,
-  X,
-  PlayCircle
+  X
 } from '../components/Icons';
 import FlowDiagram from '../components/FlowDiagram';
-import { Card, Button, PageHeader } from '../components/UI';
-import { BrandLogo } from '../components/BrandLogo';
-import { TRANSITIONS } from '../constants/theme';
+import { Card, Button, PageHeader, Table, Thead, Tbody, Tr, Th, Td } from '../components/UI';
 import { useTranslation } from '../contexts/LanguageContext';
 
 import { transactionData } from '../data/transactions';
 import { usageData } from '../data/usage';
 import { topologyData } from '../data/topology';
-import { useAdminNavigate } from '../hooks/useAdminNavigate';
-import ediLogo from '../assets/edi.png';
-import ebillLogo from '../assets/ebill.png';
+import { companiesData } from '../data/companies';
 
-// Reusable Tile for Outbound Channels (Right Side)
-const OutboundTile: React.FC<{ type: string; isActive?: boolean; isInternal?: boolean }> = ({ type, isActive, isInternal }) => {
-  const navigate = useAdminNavigate();
-  const { t } = useTranslation();
+type ChartPeriod = 'Week' | 'Month' | 'Year';
 
-  const handleNavigation = () => {
-    // Map types to settings pages
-    const pathMap: Record<string, string> = {
-      [ChannelType.EBILL]: '/settings/channels/ebill',
-      [ChannelType.EDI]: '/settings/channels/edi',
-      [ChannelType.EMAIL]: '/settings/channels/email',
-      [ChannelType.PRINT]: '/settings/channels/print',
-      'SFTP': '/settings/inbound/sftp', // Reusing SFTP config for outbound for now
-    };
-    navigate(pathMap[type] || '/settings/channels');
-  };
-
-  const getIcon = () => {
-    // Using lighter olive for dark mode contrast
-    if (type === 'SFTP') return <Archive size={28} className="text-[#474D22] dark:text-[#B5BF50]" />;
-    if (type === ChannelType.EDI) return <img src={ediLogo} alt="EDI" className="w-7 h-7 object-contain" />;
-    if (type === ChannelType.EBILL) return <img src={ebillLogo} alt="eBill" className="w-7 h-7 object-contain" />;
-    return <BrandLogo type={type as ChannelType} size={28} />;
-  };
-
-  return (
-    <button
-      onClick={handleNavigation}
-      className={`flex items-center justify-between px-4 py-3 border ${TRANSITIONS} w-full group relative rounded-[6px] ${isActive
-        ? 'bg-[#F5F7FA] dark:bg-[#262626] border-gray-200 dark:border-gray-700 hover:border-[#474D22] shadow-sm'
-        : 'border-dashed border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10 hover:border-amber-300 dark:hover:border-amber-700'
-        }`}
-    >
-      <div className="flex items-center gap-3">
-        <div className={isActive ? "" : "grayscale opacity-80"}>
-          {getIcon()}
-        </div>
-        <div className="flex flex-col items-start">
-          <span className={`text-xs font-bold tracking-wide uppercase ${isActive ? 'text-[#161616] dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>
-            {type}
-          </span>
-          <span className={`text-[9px] font-medium ${isActive ? 'text-gray-400' : 'text-amber-600 dark:text-amber-500'}`}>
-            {isActive ? (isInternal ? t('internal_route') : t('active_msg')) : t('not_configured_msg')}
-          </span>
-        </div>
-      </div>
-
-      {isActive ? (
-        <div className="w-5 h-5 rounded-full bg-[#474D22]/10 dark:bg-[#474D22]/30 flex items-center justify-center">
-          <Check size={12} className="text-[#474D22] dark:text-[#B5BF50]" strokeWidth={4} />
-        </div>
-      ) : (
-        <div className="w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center animate-pulse">
-          <Settings size={12} className="text-amber-600 dark:text-amber-500" />
-        </div>
-      )}
-    </button>
-  );
+const mockChartData: Record<ChartPeriod, { label: string; sent: number }[]> = {
+  Week: [
+    { label: 'Mon', sent: 1240 },
+    { label: 'Tue', sent: 1560 },
+    { label: 'Wed', sent: 1890 },
+    { label: 'Thu', sent: 1450 },
+    { label: 'Fri', sent: 2100 },
+    { label: 'Sat', sent: 890 },
+    { label: 'Sun', sent: 450 },
+  ],
+  Month: [
+    { label: '01', sent: 1240 }, { label: '03', sent: 1560 }, { label: '05', sent: 1890 },
+    { label: '07', sent: 1450 }, { label: '09', sent: 2100 }, { label: '11', sent: 1780 },
+    { label: '13', sent: 2400 }, { label: '15', sent: 2650 }, { label: '17', sent: 2200 },
+    { label: '19', sent: 1950 }, { label: '21', sent: 2800 }, { label: '23', sent: 3100 },
+    { label: '25', sent: 2900 }, { label: '27', sent: 2400 }, { label: '29', sent: 2100 },
+  ],
+  Year: [
+    { label: 'Jan', sent: 15000 },
+    { label: 'Feb', sent: 18000 },
+    { label: 'Mar', sent: 16500 },
+    { label: 'Apr', sent: 21000 },
+    { label: 'May', sent: 24000 },
+    { label: 'Jun', sent: 28500 },
+    { label: 'Jul', sent: 26000 },
+    { label: 'Aug', sent: 31000 },
+    { label: 'Sep', sent: 34500 },
+    { label: 'Oct', sent: 38000 },
+    { label: 'Nov', sent: 42000 },
+    { label: 'Dec', sent: 45000 },
+  ]
 };
 
-// Reusable Tile for Inbound Channels (Left Side)
-const InboundTile: React.FC<{ type: string; path?: string; isActive?: boolean }> = ({ type, path, isActive }) => {
-  const navigate = useAdminNavigate();
+const TransactionVolumeChart: React.FC = () => {
+  const [period, setPeriod] = useState<ChartPeriod>('Month');
   const { t } = useTranslation();
-
-  const getIcon = () => {
-    // Consistent color with FlowDiagram nodes: Brand Medium in Light, Lighter Olive in Dark
-    const activeClass = isActive ? "text-[#474D22] dark:text-[#B5BF50]" : "text-gray-400";
-    switch (type) {
-      case 'SFTP': return <Archive size={16} className={activeClass} />;
-      case 'eMail': return <Mail size={16} className={activeClass} />;
-      case 'API': return <Zap size={16} className={activeClass} />;
-      case 'EDI': return <img src={ediLogo} alt="EDI" className={`w-4 h-4 object-contain ${isActive ? "" : "grayscale opacity-50"}`} />;
-      default: return <ArrowDownLeft size={16} className={activeClass} />;
-    }
-  };
+  const data = mockChartData[period];
+  const maxVal = Math.max(...data.map(d => d.sent));
 
   return (
-    <button
-      onClick={() => path && navigate(path)}
-      className={`flex items-center justify-between px-4 py-3 border ${TRANSITIONS} w-full group relative rounded-[6px] ${isActive
-        ? 'bg-[#F5F7FA] dark:bg-[#262626] border-gray-200 dark:border-gray-700 hover:border-[#474D22] shadow-sm'
-        : 'border-dashed border-amber-200 dark:border-amber-900/50 bg-amber-50/30 dark:bg-amber-950/10 hover:border-amber-300 dark:hover:border-amber-700'
-        }`}
-    >
-      <div className="flex items-center gap-3">
-        <div className={`w-7 h-7 flex items-center justify-center rounded-full ${isActive ? 'bg-white dark:bg-[#353535]' : 'bg-gray-100 dark:bg-white/5'}`}>
-          {getIcon()}
+    <div className="p-8 h-full flex flex-col justify-between">
+      <div className="flex items-center justify-between mb-8">
+        <div className="space-y-1">
+           <div className="flex items-center gap-3">
+              <h3 className="text-lg font-bold text-brand-dark dark:text-white uppercase tracking-tight">{t('transaction_volume')}</h3>
+           </div>
+           <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">{t('processing_volume_desc')}</p>
         </div>
-        <div className="flex flex-col items-start">
-          <span className={`text-xs font-bold tracking-wide uppercase ${isActive ? 'text-[#161616] dark:text-white' : 'text-gray-500 dark:text-gray-400'}`}>
-            {type}
-          </span>
-          <span className={`text-[9px] font-medium ${isActive ? 'text-gray-400' : 'text-amber-600 dark:text-amber-500'}`}>
-            {isActive ? t('receiving') : t('setup_required_msg')}
-          </span>
+        <div className="flex items-center gap-6">
+           <div className="flex bg-gray-100 dark:bg-white/5 p-1 rounded-lg">
+              {(['Week', 'Month', 'Year'] as ChartPeriod[]).map((p) => (
+                <button
+                  key={p}
+                  onClick={() => setPeriod(p)}
+                  className={`px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-md transition-all ${
+                    period === p 
+                      ? 'bg-white dark:bg-[#262626] text-brand-dark dark:text-white shadow-sm' 
+                      : 'text-gray-500 dark:text-gray-400 hover:text-brand-dark dark:hover:text-white'
+                  }`}
+                >
+                  {t(p.toLowerCase() as any)}
+                </button>
+              ))}
+           </div>
+           <div className="flex items-center gap-2">
+              <div className="w-3 h-3 bg-[#474D22] rounded-sm"></div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('sent')}</span>
+           </div>
         </div>
       </div>
-      {isActive ? (
-        <div className="w-5 h-5 rounded-full bg-[#474D22]/10 dark:bg-[#474D22]/30 flex items-center justify-center">
-          <Check size={12} className="text-[#474D22] dark:text-[#B5BF50]" strokeWidth={4} />
-        </div>
-      ) : (
-        <div className="w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center animate-pulse">
-          <AlertCircle size={12} className="text-amber-600 dark:text-amber-500" />
-        </div>
-      )}
-    </button>
+      
+      <div className="w-full h-64 flex items-end justify-between gap-2">
+        {data.map((item, i) => {
+          const sentHeight = (item.sent / maxVal) * 100;
+          
+          return (
+            <div key={i} className="flex flex-col items-center gap-3 flex-1 h-full justify-end group cursor-crosshair">
+               <div className="w-full max-w-[32px] flex flex-col justify-end h-full gap-1">
+                  <div 
+                    className="w-full bg-[#474D22] rounded-[2px] transition-all duration-500 relative hover:opacity-90"
+                    style={{ height: `${sentHeight}%` }}
+                  >
+                     <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#161616] text-white px-2 py-1 rounded text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-lg pointer-events-none">
+                       {item.sent.toLocaleString()}
+                     </div>
+                  </div>
+               </div>
+               <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">{item.label}</span>
+            </div>
+          )
+        })}
+      </div>
+    </div>
   );
 };
 
 const Dashboard: React.FC = () => {
-  const navigate = useAdminNavigate();
+  const navigate = useNavigate();
   const location = useLocation();
   const [selectedPeriod, setSelectedPeriod] = useState<Period | 'Custom'>('Day');
   const [company, setCompany] = useState('OctoSuite Enterprise');
@@ -163,28 +133,6 @@ const Dashboard: React.FC = () => {
   }, [location]);
 
   const usagePercent = (usageData.txe.used / usageData.txe.total) * 100;
-
-  // --- Configuration Data Maps ---
-
-  // Debtors: Sending Invoices (Source -> Channel)
-  const debtorConfig = {
-    inbound: [
-      { type: 'SFTP', isActive: true, path: '/settings/inbound/sftp' },
-      { type: 'eMail', isActive: true, path: '/settings/inbound/email' },
-      { type: 'API', isActive: true, path: '/settings/inbound/api' }
-    ],
-    outbound: [
-      { type: ChannelType.EBILL, isActive: true },
-      { type: ChannelType.EDI, isActive: true },
-      { type: ChannelType.EMAIL, isActive: true },
-      { type: ChannelType.PRINT, isActive: true }
-    ],
-    centerLabel: t('processing'),
-    inboundLabel: t('data_intake_erp'),
-    outboundLabel: t('distribution_customer')
-  };
-
-  const currentConfig = debtorConfig;
 
   // --- Chart Logic ---
 
@@ -216,129 +164,48 @@ const Dashboard: React.FC = () => {
     return sum.toLocaleString().replace(',', '.');
   }, [reactiveTopology]);
 
+  // Generate mock stats for top companies
+  const companyStats = useMemo(() => {
+    return companiesData.map(c => ({
+        ...c,
+        transactions: Math.floor(Math.random() * 10000) + 2000,
+        volume: Math.floor(Math.random() * 5000000) + 100000,
+        activeChannels: c.channels.filter(ch => ch.status === 'Active').length
+    })).sort((a, b) => b.transactions - a.transactions);
+  }, []);
+
   return (
     <div className="p-6 max-w-[1920px] mx-auto space-y-6">
-
+      
       {showWelcome && (
         <div className="animate-in slide-in-from-top-4 duration-500 mb-6">
           <Card className="p-6 bg-green-50 dark:bg-green-900/10 border-green-200 dark:border-green-800 flex items-center justify-between shadow-lg">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center text-white shadow-md">
-                <Check size={24} strokeWidth={3} />
+                 <Check size={24} strokeWidth={3} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-green-800 dark:text-green-300">{t('onboarding_success')}</h3>
-                <p className="text-sm text-green-700 dark:text-green-400 font-medium">{t('multichannel_message')} {company}.</p>
+                <h3 className="text-lg font-bold text-green-800 dark:text-green-300">Successfully completed onboarding</h3>
+                <p className="text-sm text-green-700 dark:text-green-400 font-medium">Your multichannel gateway is live and configured for {company}.</p>
               </div>
             </div>
             <button onClick={() => setShowWelcome(false)} className="text-green-700 dark:text-green-400 hover:scale-110 transition-transform">
-              <X size={20} />
+               <X size={20} />
             </button>
           </Card>
         </div>
       )}
 
-      <PageHeader
-        title={t('gateway_dashboard')}
+      <PageHeader 
+        title={t('gateway_dashboard')} 
         breadcrumbs={[{ label: t('main') }, { label: t('dashboard') }]}
       />
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-        {/* Main Gateway Visualization Card */}
+        {/* Main Gateway Visualization Card - Replaced with Transaction Graph */}
         <div className="xl:col-span-9 flex flex-col">
-          <Card overflowHidden className="flex flex-col flex-grow bg-white dark:bg-[#161616] p-0 border-t-4 border-t-[#474D22]">
-
-            {/* Header */}
-            <div className="px-8 py-6 border-b border-gray-100 dark:border-[#393939] flex flex-col sm:flex-row justify-between items-center gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-3">
-                  <h2 className="text-xl font-bold text-[#161616] dark:text-white uppercase tracking-tight">{t('multichannel_gateway')}</h2>
-                  <span className="px-2 py-0.5 rounded text-[9px] font-black bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-400 uppercase tracking-widest flex items-center gap-1">
-                    <Activity size={12} /> {t('operational')}
-                  </span>
-                </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">{t('configure_document_message')}</p>
-              </div>
-
-              <button
-                onClick={() => navigate('/onboarding?step=intake&skipProfile=true')}
-                className="flex items-center gap-2 px-5 py-2.5 bg-[#474D22] hover:bg-[#3A3F1C] text-white rounded-[6px] transition-all shadow-sm hover:shadow-md group"
-              >
-                <PlayCircle size={16} className="group-hover:scale-110 transition-transform" />
-                <span className="text-[10px] font-bold uppercase tracking-widest">{t('setup_all')}</span>
-              </button>
-            </div>
-
-            <div className="flex flex-col lg:flex-row h-full relative">
-
-              {/* Zone 1: Inbound (Left) */}
-              <div className="flex-1 p-8 bg-gray-50/50 dark:bg-[#1A1A1A]">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-8 h-8 rounded-full bg-[#474D22] text-white flex items-center justify-center font-bold text-sm shadow-md">1</div>
-                  <div>
-                    <h3 className="text-sm font-bold text-[#161616] dark:text-white uppercase tracking-wider">{currentConfig.inboundLabel}</h3>
-                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">{t('sources_subtitle')}</p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 gap-3 relative z-10">
-                  {currentConfig.inbound.map((conn) => (
-                    <InboundTile key={conn.type} type={conn.type} path={conn.path} isActive={conn.isActive} />
-                  ))}
-                </div>
-              </div>
-
-              {/* Zone 2: Processing (Center) */}
-              <div className="relative w-full lg:w-32 flex items-center justify-center py-6 lg:py-0 border-t lg:border-t-0 lg:border-l lg:border-r border-gray-100 dark:border-[#393939] z-20 bg-white dark:bg-[#161616]">
-                {/* Decorative Background Line */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="h-full w-px bg-gray-100 dark:bg-[#393939] hidden lg:block"></div>
-                  <div className="w-full h-px bg-gray-100 dark:bg-[#393939] lg:hidden"></div>
-                </div>
-
-                <div className="relative z-10 flex flex-col items-center gap-2">
-                  <div className="w-16 h-16 bg-[#F5F7FA] dark:bg-[#262626] border-2 rounded-full flex items-center justify-center shadow-lg group cursor-pointer hover:scale-105 transition-transform border-[#474D22] dark:border-[#B5BF50]">
-                    <Shuffle size={24} className="text-[#474D22] dark:text-[#B5BF50] group-hover:animate-spin-slow" />
-                  </div>
-                  <span className="text-[9px] font-black uppercase tracking-widest bg-white dark:bg-[#161616] px-2 text-[#474D22] dark:text-[#B5BF50]">
-                    {currentConfig.centerLabel}
-                  </span>
-                </div>
-
-                {/* Flow Arrows */}
-                <div className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 z-30 hidden lg:block">
-                  <div className="w-6 h-6 bg-white dark:bg-[#161616] border border-gray-200 dark:border-[#393939] rounded-full flex items-center justify-center text-gray-400">
-                    <ArrowRight size={12} />
-                  </div>
-                </div>
-                <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 z-30 hidden lg:block">
-                  <div className="w-6 h-6 bg-white dark:bg-[#161616] border border-gray-200 dark:border-[#393939] rounded-full flex items-center justify-center text-gray-400">
-                    <ArrowRight size={12} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Zone 3: Outbound (Right) */}
-              <div className="flex-1 p-8 bg-white dark:bg-[#161616]">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-8 h-8 rounded-full text-white flex items-center justify-center font-bold text-sm shadow-md bg-[#474D22]">2</div>
-                  <div>
-                    <h3 className="text-sm font-bold text-[#161616] dark:text-white uppercase tracking-wider">{currentConfig.outboundLabel}</h3>
-                    <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">{t('destinations')}</p>
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {currentConfig.outbound.map((conn) => (
-                    <OutboundTile
-                      key={conn.type}
-                      type={conn.type}
-                      isActive={conn.isActive}
-                      isInternal={false}
-                    />
-                  ))}
-                </div>
-              </div>
-
-            </div>
+          <Card overflowHidden className="flex flex-col flex-grow bg-white dark:bg-[#161616] p-0 border-t-4 border-t-[#474D22] min-h-[400px]">
+             <TransactionVolumeChart />
           </Card>
         </div>
 
@@ -347,55 +214,99 @@ const Dashboard: React.FC = () => {
           <Card overflowHidden className="p-8 h-full flex flex-col justify-between bg-white dark:bg-[#161616] border border-gray-200 dark:border-[#393939]">
             <div>
               <div className="flex justify-between items-center mb-10">
-                <h3 className="text-lg font-bold tracking-wider text-[#161616] dark:text-white uppercase">{t('txe_usage')}</h3>
-                <div className="p-2 bg-gray-100 dark:bg-white/10 rounded-full">
-                  <TrendingUp size={20} className="text-[#474D22] dark:text-white" />
-                </div>
+                 <h3 className="text-lg font-bold tracking-wider text-[#161616] dark:text-white uppercase">{t('txe_usage')}</h3>
+                 <div className="p-2 bg-gray-100 dark:bg-white/10 rounded-full">
+                    <TrendingUp size={20} className="text-[#474D22] dark:text-white" />
+                 </div>
               </div>
               <div className="space-y-6">
-                <div>
-                  <div className="flex justify-between items-end mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('used_available')}</span>
-                    <div className="text-2xl font-light text-[#161616] dark:text-white">
-                      {usageData.txe.used.toLocaleString()}
-                      <span className="text-sm font-normal text-gray-400 dark:text-gray-500 ml-1">/ {usageData.txe.total.toLocaleString()}</span>
+                 <div>
+                    <div className="flex justify-between items-end mb-3">
+                       <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">Total Transactions</span>
+                       <div className="text-2xl font-light text-[#161616] dark:text-white">
+                         {usageData.txe.used.toLocaleString()} 
+                       </div>
                     </div>
-                  </div>
-                  <div className="h-1.5 w-full bg-gray-200 dark:bg-[#393939] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#474D22]" style={{ width: `${usagePercent}%` }} />
-                  </div>
-                </div>
-
-                <div className="p-4 bg-gray-50 dark:bg-white/5 rounded-[6px] border border-gray-100 dark:border-white/5 mt-6">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Server size={14} className="text-gray-400" />
-                    <span className="text-[10px] font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest">{t('current__plan')}</span>
-                  </div>
-                  <p className="text-sm font-bold text-[#161616] dark:text-white">{t('enterprise_volume')}</p>
-                </div>
+                    <div className="h-1.5 w-full bg-gray-200 dark:bg-[#393939] rounded-full overflow-hidden">
+                       <div className="h-full bg-[#474D22]" style={{ width: `${usagePercent}%` }} />
+                    </div>
+                 </div>
               </div>
             </div>
             <div className="flex flex-col gap-3 mt-8">
-              <Button variant="outline" className="w-full border-gray-300 dark:border-gray-600 text-brand-dark dark:text-white hover:bg-gray-50 dark:hover:bg-white/10 rounded-[6px]">{t('details')}</Button>
+               <Button variant="outline" className="w-full border-gray-300 dark:border-gray-600 text-brand-dark dark:text-white hover:bg-gray-50 dark:hover:bg-white/10 rounded-[6px]">{t('details')}</Button>
             </div>
           </Card>
         </div>
       </div>
 
       <div className="mt-6">
-        <FlowDiagram
-          period={selectedPeriod}
-          onPeriodChange={setSelectedPeriod}
-          customNodes={reactiveTopology}
+        <FlowDiagram 
+          period={selectedPeriod} 
+          onPeriodChange={setSelectedPeriod} 
+          customNodes={reactiveTopology} 
           customIngestionValue={primaryIngestionValue}
           filters={{ company, view: 'debitor', status, dateRange }}
           onFilterChange={{
             setCompany,
-            setView: () => { }, // No-op
+            setView: () => {}, // No-op
             setStatus,
             setDateRange
           }}
         />
+      </div>
+
+      {/* Top Companies Table */}
+      <div className="mt-6">
+        <Card className="overflow-hidden border-t-4 border-t-brand-medium p-0">
+            <div className="px-6 py-4 border-b border-gray-200 dark:border-[#393939] bg-white dark:bg-[#161616] flex justify-between items-center">
+                <h3 className="font-bold text-brand-dark dark:text-white text-sm uppercase tracking-widest">{t('company_transaction_overview')}</h3>
+                <Button variant="ghost" size="sm" onClick={() => navigate('/companies')}>{t('view_all')}</Button>
+            </div>
+            <Table>
+                <Thead>
+                    <Tr isHeader>
+                        <Th>{t('company')}</Th>
+                        <Th>{t('sector')}</Th>
+                        <Th className="text-right">{t('transactions')}</Th>
+                        <Th className="text-right">{t('volume')}</Th>
+                        <Th className="text-center">{t('active_channels')}</Th>
+                        <Th className="text-right">{t('status')}</Th>
+                    </Tr>
+                </Thead>
+                <Tbody>
+                    {companyStats.map((company) => (
+                        <Tr key={company.id} onClick={() => navigate(`/companies/${company.id}`)} className="cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1A1A1A]">
+                            <Td>
+                                <div className="flex items-center gap-3">
+                                    <div className="w-8 h-8 rounded-full bg-brand-light dark:bg-[#262626] border border-gray-200 dark:border-[#333] flex items-center justify-center text-xs font-bold text-brand-dark dark:text-white">
+                                        {company.logo}
+                                    </div>
+                                    <span className="font-bold text-brand-dark dark:text-white text-sm">{company.name}</span>
+                                </div>
+                            </Td>
+                            <Td className="text-gray-600 dark:text-gray-300 text-xs">{company.sector}</Td>
+                            <Td className="text-right font-mono text-brand-dark dark:text-white">{company.transactions.toLocaleString()}</Td>
+                            <Td className="text-right font-mono text-gray-600 dark:text-gray-300">CHF {company.volume.toLocaleString()}</Td>
+                            <Td className="text-center">
+                                <span className="inline-flex items-center justify-center bg-gray-100 dark:bg-[#262626] text-gray-600 dark:text-gray-300 rounded-full px-2 py-0.5 text-xs font-bold border border-gray-200 dark:border-gray-800">
+                                    {company.activeChannels}
+                                </span>
+                            </Td>
+                            <Td className="text-right">
+                                <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest border ${
+                                    company.status === 'Active' 
+                                    ? 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-900/30' 
+                                    : 'bg-gray-100 text-gray-500 border-gray-200 dark:bg-[#262626] dark:text-gray-400 dark:border-[#333]'
+                                }`}>
+                                    {company.status}
+                                </span>
+                            </Td>
+                        </Tr>
+                    ))}
+                </Tbody>
+            </Table>
+        </Card>
       </div>
     </div>
   );

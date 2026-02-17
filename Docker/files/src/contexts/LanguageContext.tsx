@@ -10,7 +10,7 @@ type TranslationKeys = keyof typeof translations.en;
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: TranslationKeys, values?: Record<string, string | number>) => string;
+  t: (key: TranslationKeys) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -26,20 +26,13 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     localStorage.setItem('octosuite_lang', lang);
   };
 
-  const t = (key: TranslationKeys, values?: Record<string, string | number>): string => {
+  const t = (key: TranslationKeys): string => {
     // Accessing the appropriate translation data based on selected language
     const langData = translations[language] as Record<string, string>;
     const enData = translations.en as Record<string, string>;
-
-    let text = langData[key as any] || enData[key as any] || String(key);
-
-    if (values) {
-      Object.entries(values).forEach(([k, v]) => {
-        text = text.replace(`{${k}}`, String(v));
-      });
-    }
-
-    return text;
+    
+    // Fix: cast 'key' to any to bypass symbol indexing error and use String() for fallback return to satisfy string return type
+    return langData[key as any] || enData[key as any] || String(key);
   };
 
   return (

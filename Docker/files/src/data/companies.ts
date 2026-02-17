@@ -15,10 +15,17 @@ export interface Company {
   website?: string;
   status: 'Active' | 'Inactive' | 'Onboarding';
   logo: string;
+  transactionCount: number;
+  automateProcess?: boolean; // Global automation setting
   channels: {
     type: ChannelType;
     status: 'Active' | 'Inactive' | 'Pending';
     identifier?: string; // e.g. eBill Account ID or EDI GLN
+  }[];
+  inboundChannels?: {
+    type: ChannelType;
+    status: 'Active' | 'Inactive' | 'Pending';
+    identifier?: string;
   }[];
 }
 
@@ -37,11 +44,17 @@ export const companiesData: Company[] = [
     website: 'www.geberit.com',
     status: 'Active',
     logo: 'GB',
+    transactionCount: 12450,
+    automateProcess: true,
     channels: [
       { type: ChannelType.EBILL, status: 'Active', identifier: '41010000000000000' },
       { type: ChannelType.EMAIL, status: 'Active', identifier: 'invoice.ch@geberit.com' },
       { type: ChannelType.EDI, status: 'Inactive' },
       { type: ChannelType.PRINT, status: 'Active' }
+    ],
+    inboundChannels: [
+      { type: ChannelType.SFTP, status: 'Active', identifier: 'sftp.geberit.com' },
+      { type: ChannelType.API, status: 'Active', identifier: 'api.geberit.com/v1' }
     ]
   },
   {
@@ -57,11 +70,16 @@ export const companiesData: Company[] = [
     website: 'www.sika.com',
     status: 'Active',
     logo: 'SK',
+    transactionCount: 8920,
+    automateProcess: false,
     channels: [
       { type: ChannelType.EDI, status: 'Active', identifier: '7601000000001' },
       { type: ChannelType.EBILL, status: 'Inactive' },
       { type: ChannelType.EMAIL, status: 'Active' },
       { type: ChannelType.PRINT, status: 'Inactive' }
+    ],
+    inboundChannels: [
+      { type: ChannelType.SFTP, status: 'Active', identifier: 'sftp.sika.com' }
     ]
   },
   {
@@ -76,11 +94,17 @@ export const companiesData: Company[] = [
     contactEmail: 'ap.ch@lonza.com',
     status: 'Active',
     logo: 'LZ',
+    transactionCount: 15600,
+    automateProcess: true,
     channels: [
       { type: ChannelType.EDI, status: 'Active', identifier: '7601000000002' },
       { type: ChannelType.EBILL, status: 'Active' },
       { type: ChannelType.EMAIL, status: 'Inactive' },
       { type: ChannelType.PRINT, status: 'Inactive' }
+    ],
+    inboundChannels: [
+      { type: ChannelType.API, status: 'Active', identifier: 'erp-connect.lonza.com' },
+      { type: ChannelType.EMAIL, status: 'Active', identifier: 'inbound@lonza.com' }
     ]
   },
   {
@@ -95,11 +119,17 @@ export const companiesData: Company[] = [
     contactEmail: 'billing@swisscom.com',
     status: 'Active',
     logo: 'SC',
+    transactionCount: 42100,
+    automateProcess: true,
     channels: [
       { type: ChannelType.EBILL, status: 'Active' },
       { type: ChannelType.EDI, status: 'Active' },
       { type: ChannelType.EMAIL, status: 'Active' },
       { type: ChannelType.PRINT, status: 'Active' }
+    ],
+    inboundChannels: [
+      { type: ChannelType.SFTP, status: 'Active' },
+      { type: ChannelType.API, status: 'Active' }
     ]
   },
   {
@@ -114,11 +144,16 @@ export const companiesData: Company[] = [
     contactEmail: 'invoice-center@mgb.ch',
     status: 'Onboarding',
     logo: 'MG',
+    transactionCount: 210,
+    automateProcess: false,
     channels: [
       { type: ChannelType.EDI, status: 'Pending' },
       { type: ChannelType.EMAIL, status: 'Active' },
       { type: ChannelType.EBILL, status: 'Inactive' },
       { type: ChannelType.PRINT, status: 'Active' }
+    ],
+    inboundChannels: [
+      { type: ChannelType.SFTP, status: 'Pending' }
     ]
   }
 ];

@@ -1,10 +1,9 @@
 
 import React from 'react';
-import {
+import { 
   Search, RefreshCw, Archive, ChevronLeft, ChevronRight, SlidersHorizontal
 } from '../components/Icons';
 import { Card, Table, Thead, Tbody, Tr, Th, PageHeader } from '../components/UI';
-import { useTranslation } from '../contexts/LanguageContext';
 
 interface EmptyDocumentPageProps {
   title: string;
@@ -12,12 +11,11 @@ interface EmptyDocumentPageProps {
 }
 
 const EmptyDocumentPage: React.FC<EmptyDocumentPageProps> = ({ title, parentLabel }) => {
-  const { t } = useTranslation();
   return (
     <div className="p-6 space-y-4 max-w-[1800px] mx-auto animate-in fade-in duration-500">
-
-      <PageHeader
-        title={title}
+      
+      <PageHeader 
+        title={title} 
         breadcrumbs={[
           { label: parentLabel },
           { label: title }
@@ -28,9 +26,9 @@ const EmptyDocumentPage: React.FC<EmptyDocumentPageProps> = ({ title, parentLabe
         <div className="px-6 py-4 border-b border-gray-200 dark:border-[#393939] bg-white dark:bg-[#161616] flex items-center justify-end gap-3">
           <div className="relative group">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-medium transition-colors" />
-            <input
-              type="text"
-              placeholder={t('search_placeholder').replace('{n}', title.toLowerCase())}
+            <input 
+              type="text" 
+              placeholder={`Search ${title.toLowerCase()}...`}
               className="h-9 pl-9 pr-4 bg-[#F5F7FA] dark:bg-[#262626] border border-transparent focus:border-brand-medium focus:bg-white dark:focus:bg-[#1F1F1F] rounded-sm text-xs w-64 outline-none transition-all"
             />
           </div>
@@ -47,45 +45,45 @@ const EmptyDocumentPage: React.FC<EmptyDocumentPageProps> = ({ title, parentLabe
             <Tr isHeader>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('doc_number')}</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter') + "..."} />
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Document Number</span>
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('customer_vendor')}</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter') + "..."} />
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Customer / Vendor</span>
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('description')}</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter') + "..."} />
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Description</span>
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('date')}</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('date_format_placeholder')} />
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Date</span>
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="DD.MM.YYYY" />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('amount_net')}</span>
-                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder={t('filter') + "..."} />
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Amount (Net)</span>
+                  <input className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors" placeholder="Filter..." />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('status')}</span>
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Status</span>
                   <select className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300">
-                    <option value="">{t('all')}</option>
-                    <option value="Draft">{t('draft')}</option>
-                    <option value="Sent">{t('sent')}</option>
+                    <option value="">All</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Sent">Sent</option>
                   </select>
                 </div>
               </Th>
-              <Th className="text-right align-bottom pb-3">{t('action_singular')}</Th>
+              <Th className="text-right align-bottom pb-3">Action</Th>
             </Tr>
           </Thead>
           <Tbody>
@@ -96,8 +94,8 @@ const EmptyDocumentPage: React.FC<EmptyDocumentPageProps> = ({ title, parentLabe
                     <Archive size={32} strokeWidth={1.5} />
                   </div>
                   <div className="space-y-1.5">
-                    <p className="text-lg font-bold text-brand-dark dark:text-white tracking-tight">{t('system_archive_empty')}</p>
-                    <p className="text-xs text-gray-400 font-bold uppercase tracking-widest opacity-60">{t('no_records_recorded').replace('{n}', title.toLowerCase())}</p>
+                    <p className="text-lg font-bold text-brand-dark dark:text-white tracking-tight">System Archive Empty</p>
+                    <p className="text-xs text-gray-400 font-bold uppercase tracking-widest opacity-60">There are currently no {title.toLowerCase()} recorded.</p>
                   </div>
                 </div>
               </td>
@@ -107,7 +105,7 @@ const EmptyDocumentPage: React.FC<EmptyDocumentPageProps> = ({ title, parentLabe
 
         <div className="px-6 py-4 border-t border-gray-200 dark:border-[#393939] flex items-center justify-between gap-2 bg-gray-50/50 dark:bg-[#161616]">
           <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-            {t('no_records_found')}
+            No records found
           </div>
           <div className="flex items-center gap-1">
             <button disabled className="p-1.5 text-gray-200 cursor-not-allowed"><ChevronLeft size={16} /></button>

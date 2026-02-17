@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo } from 'react';
-import {
+import { 
   Search, Calendar, RefreshCw, ChevronLeft, ChevronRight, Send, Check, SlidersHorizontal, AlertCircle
 } from '../components/Icons';
 import { Card, Table, Thead, Tbody, Tr, Th, Td, PageHeader } from '../components/UI';
@@ -16,12 +16,7 @@ const DebtorsOrders: React.FC = () => {
   const [filters, setFilters] = useState<Record<string, string>>({});
   const [globalSearch, setGlobalSearch] = useState('');
 
-  const tabs = [
-    { id: 'All', label: 'all' },
-    { id: 'Sent', label: 'sent' },
-    { id: 'Failed', label: 'failed' },
-    { id: 'Draft', label: 'draft' }
-  ];
+  const tabs = ['All', 'Sent', 'Failed', 'Draft'];
 
   const formatSwissCurrency = (val: string | number) => {
     if (val === '-') return '-';
@@ -46,7 +41,7 @@ const DebtorsOrders: React.FC = () => {
       // 2. Global Search
       if (globalSearch) {
         const searchLower = globalSearch.toLowerCase();
-        const matchesGlobal =
+        const matchesGlobal = 
           item.orderNumber.toLowerCase().includes(searchLower) ||
           item.customer.toLowerCase().includes(searchLower) ||
           String(item.netAmount).includes(searchLower);
@@ -89,8 +84,8 @@ const DebtorsOrders: React.FC = () => {
 
   return (
     <div className="p-6 space-y-4 max-w-[1800px] mx-auto animate-in fade-in duration-500">
-      <PageHeader
-        title={t('order_management')}
+      <PageHeader 
+        title={t('order_management' as any)} 
         breadcrumbs={[
           { label: t('debtors') },
           { label: t('orders') }
@@ -99,19 +94,20 @@ const DebtorsOrders: React.FC = () => {
 
       <Card className="overflow-hidden border-t-4 border-t-brand-medium">
         <div className="px-6 py-4 border-b border-gray-200 dark:border-[#393939] bg-white dark:bg-[#161616] flex flex-wrap items-center justify-between gap-4">
-
+          
           {/* Tabs */}
           <div className="flex items-center gap-1 bg-[#F5F7FA] dark:bg-[#262626] p-1 rounded-md">
             {tabs.map(tab => (
               <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all rounded-sm ${activeTab === tab.id
-                  ? 'bg-white dark:bg-[#161616] text-brand-dark dark:text-white shadow-sm'
-                  : 'text-gray-500 hover:text-brand-dark dark:hover:text-white'
-                  }`}
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`h-8 px-4 text-[10px] font-bold uppercase tracking-widest transition-all rounded-sm ${
+                  activeTab === tab 
+                    ? 'bg-white dark:bg-[#161616] text-brand-dark dark:text-white shadow-sm' 
+                    : 'text-gray-500 hover:text-brand-dark dark:hover:text-white'
+                }`}
               >
-                {t(tab.label as any)}
+                {t(tab.toLowerCase() as any)}
               </button>
             ))}
           </div>
@@ -119,29 +115,30 @@ const DebtorsOrders: React.FC = () => {
           <div className="flex items-center gap-3">
             <div className="relative group">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-medium transition-colors" />
-              <input
-                type="text"
-                placeholder={t('search_orders')}
+              <input 
+                type="text" 
+                placeholder={t('search_orders')} 
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 className="h-9 pl-9 pr-4 bg-[#F5F7FA] dark:bg-[#262626] border border-transparent focus:border-brand-medium focus:bg-white dark:focus:bg-[#1F1F1F] rounded-sm text-xs w-64 outline-none transition-all"
               />
             </div>
-            <button className="h-9 w-9 flex items-center justify-center bg-[#F5F7FA] dark:bg-[#262626] hover:bg-brand-medium hover:text-white text-gray-500 dark:text-gray-400 rounded-sm transition-colors" title={t('advanced_search')}>
+            <button className="h-9 w-9 flex items-center justify-center bg-[#F5F7FA] dark:bg-[#262626] hover:bg-brand-medium hover:text-white text-gray-500 dark:text-gray-400 rounded-sm transition-colors" title="Advanced Search">
               <SlidersHorizontal size={14} />
             </button>
-            <button className="h-9 w-9 flex items-center justify-center bg-[#F5F7FA] dark:bg-[#262626] hover:text-brand-dark dark:hover:text-white text-gray-500 dark:text-gray-400 rounded-sm transition-colors" title={t('auto_refresh')}>
+            <button className="h-9 w-9 flex items-center justify-center bg-[#F5F7FA] dark:bg-[#262626] hover:text-brand-dark dark:hover:text-white text-gray-500 dark:text-gray-400 rounded-sm transition-colors">
               <RefreshCw size={14} />
             </button>
 
             <div className="h-4 w-px bg-gray-300 dark:bg-gray-700 mx-1"></div>
 
-            <button
+            <button 
               disabled={selectedIds.size === 0}
-              className={`h-9 px-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest rounded-sm transition-all ${selectedIds.size > 0
-                ? 'bg-brand-dark text-white hover:bg-brand-medium shadow-md'
+              className={`h-9 px-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest rounded-sm transition-all ${
+                selectedIds.size > 0 
+                ? 'bg-brand-dark text-white hover:bg-brand-medium shadow-md' 
                 : 'bg-gray-100 dark:bg-[#262626] text-gray-400 cursor-not-allowed'
-                }`}
+              }`}
             >
               <Send size={12} /> {t('send')}
             </button>
@@ -152,84 +149,84 @@ const DebtorsOrders: React.FC = () => {
           <Thead>
             <Tr isHeader>
               <Th className="w-12 !px-6 text-center">
-                <input
-                  type="checkbox"
+                <input 
+                  type="checkbox" 
                   checked={selectedIds.size === selectableItems.length && selectableItems.length > 0}
                   onChange={toggleSelectAll}
-                  className="w-4 h-4 rounded-sm border-gray-300 text-brand-medium focus:ring-0 cursor-pointer accent-brand-medium"
+                  className="w-4 h-4 rounded-sm border-gray-300 text-brand-medium focus:ring-0 cursor-pointer accent-brand-medium" 
                 />
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('order_number')}</span>
-                  <input
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Order Number</span>
+                  <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter') + "..."}
+                    placeholder="Filter..."
                     onChange={(e) => handleFilterChange('orderNumber', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('customer')}</span>
-                  <input
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Customer</span>
+                  <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter') + "..."}
+                    placeholder="Filter..."
                     onChange={(e) => handleFilterChange('customer', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('amount_net')}</span>
-                  <input
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Amount (Net)</span>
+                  <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter') + "..."}
+                    placeholder="Filter..."
                     onChange={(e) => handleFilterChange('netAmount', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('gross_amount')}</span>
-                  <input
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Amount (Gross)</span>
+                  <input 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-2 focus:outline-none focus:border-brand-medium transition-colors"
-                    placeholder={t('filter') + "..."}
+                    placeholder="Filter..."
                     onChange={(e) => handleFilterChange('grossAmount', e.target.value)}
                   />
                 </div>
               </Th>
               <Th>
                 <div className="flex flex-col gap-1.5 pb-1">
-                  <span className="text-[10px] font-bold uppercase text-gray-500">{t('status')}</span>
-                  <select
+                  <span className="text-[10px] font-bold uppercase text-gray-500">Status</span>
+                  <select 
                     className="w-full bg-white dark:bg-[#1F1F1F] border border-gray-200 dark:border-gray-700 rounded-sm h-7 text-[10px] px-1 focus:outline-none focus:border-brand-medium transition-colors cursor-pointer text-gray-600 dark:text-gray-300"
                     onChange={(e) => handleFilterChange('status', e.target.value)}
                   >
-                    <option value="">{t('all')}</option>
-                    <option value="DONE">{t('completed')}</option>
-                    <option value="PENDING">{t('pending')}</option>
+                    <option value="">All</option>
+                    <option value="DONE">Done</option>
+                    <option value="PENDING">Pending</option>
                   </select>
                 </div>
               </Th>
-              <Th className="text-right align-bottom pb-3">{t('actions')}</Th>
+              <Th className="text-right align-bottom pb-3">Action</Th>
             </Tr>
           </Thead>
           <Tbody>
             {filteredData.length > 0 ? filteredData.map((row) => (
               <Tr key={row.id}>
                 <Td className="!px-6 text-center">
-                  <input
-                    type="checkbox"
+                  <input 
+                    type="checkbox" 
                     disabled={row.status === 'DONE'}
                     checked={selectedIds.has(row.id)}
                     onChange={(e) => toggleSelectRow(e as any, row.id)}
-                    className={`w-4 h-4 rounded-sm border-gray-300 text-brand-medium focus:ring-0 accent-brand-medium ${row.status === 'DONE' ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`}
+                    className={`w-4 h-4 rounded-sm border-gray-300 text-brand-medium focus:ring-0 accent-brand-medium ${row.status === 'DONE' ? 'opacity-30 cursor-not-allowed' : 'cursor-pointer'}`} 
                   />
                 </Td>
                 <Td>
                   <div className="flex flex-col">
-                    <button
+                    <button 
                       onClick={() => setSelectedOrder({ ...row, net: row.netAmount, gross: row.grossAmount })}
                       className="text-left font-medium text-[#161616] dark:text-white hover:text-brand-medium cursor-pointer transition-all"
                     >
@@ -265,14 +262,14 @@ const DebtorsOrders: React.FC = () => {
                 <Td>
                   <div className="flex items-center justify-end gap-3 min-h-[32px]">
                     {row.status === 'DONE' ? (
-                      <button
+                      <button 
                         disabled
                         className="p-1.5 bg-gray-100 dark:bg-[#262626] text-gray-300 rounded-sm cursor-not-allowed"
                       >
                         <Send size={14} />
                       </button>
                     ) : (
-                      <button className="p-1.5 bg-brand-dark text-white rounded-sm hover:bg-brand-medium transition-all shadow-sm" title={t('send')}>
+                      <button className="p-1.5 bg-brand-dark text-white rounded-sm hover:bg-brand-medium transition-all shadow-sm">
                         <Send size={14} />
                       </button>
                     )}
@@ -281,7 +278,7 @@ const DebtorsOrders: React.FC = () => {
               </Tr>
             )) : (
               <Tr>
-                <Td colSpan={7} className="text-center py-12 text-xs text-gray-400 uppercase tracking-widest font-bold">{t('no_records_found_generic')}</Td>
+                <Td colSpan={7} className="text-center py-12 text-xs text-gray-400 uppercase tracking-widest font-bold">No records found.</Td>
               </Tr>
             )}
           </Tbody>
@@ -289,11 +286,11 @@ const DebtorsOrders: React.FC = () => {
 
         <div className="px-6 py-4 border-t border-gray-200 dark:border-[#393939] flex items-center justify-between gap-2 bg-gray-50/50 dark:bg-[#161616]">
           <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-            {t('showing_entries', { n: filteredData.length })}
+            Showing {filteredData.length} entries
           </div>
           <div className="flex items-center gap-1">
-            <button className="p-1.5 text-gray-400 hover:text-brand-dark dark:hover:text-white transition-colors" title={t('back')}><ChevronLeft size={16} /></button>
-            <button className="p-1.5 text-gray-400 hover:text-brand-dark dark:hover:text-white transition-colors" title={t('save_next')}><ChevronRight size={16} /></button>
+            <button className="p-1.5 text-gray-400 hover:text-brand-dark dark:hover:text-white transition-colors"><ChevronLeft size={16} /></button>
+            <button className="p-1.5 text-gray-400 hover:text-brand-dark dark:hover:text-white transition-colors"><ChevronRight size={16} /></button>
           </div>
         </div>
       </Card>
