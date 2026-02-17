@@ -6,9 +6,10 @@ import { Plus, Search, User, MoreHorizontal, Shield, Mail, Filter, ArrowLeft, Ch
 import { usersData, User as UserType } from '../../data/users';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { ChannelType } from '../../types';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const UserManagement: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   const { t } = useTranslation();
   const [view, setView] = useState<'LIST' | 'FORM'>('LIST');

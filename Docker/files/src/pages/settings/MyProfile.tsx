@@ -4,10 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import { PageHeader, Card, Button, Input, Select } from '../../components/UI';
 import { User, Globe } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const MyProfile: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
 
   return (
     <div className="p-6 space-y-8 max-w-[1400px] mx-auto animate-in fade-in duration-500">

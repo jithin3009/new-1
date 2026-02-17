@@ -7,9 +7,10 @@ import { BrandLogo } from '../../components/BrandLogo';
 import { Settings, RefreshCw, Check, ArrowRight, ListOrdered, ChevronUp, ChevronDown, X } from '../../components/Icons';
 import { topologyData } from '../../data/topology';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const ChannelSettings: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const { t } = useTranslation();
 
   const [channels] = useState([

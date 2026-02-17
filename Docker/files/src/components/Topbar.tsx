@@ -8,6 +8,7 @@ import {
 } from './Icons';
 import { useTranslation } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 interface TopbarProps {
   toggleSidebar: () => void;
@@ -33,7 +34,7 @@ const Topbar: React.FC<TopbarProps> = ({ toggleSidebar, collapsed }) => {
   
   const { language, setLanguage, t } = useTranslation();
   const { logout, user } = useAuth();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const switcherRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
@@ -141,7 +142,7 @@ const Topbar: React.FC<TopbarProps> = ({ toggleSidebar, collapsed }) => {
         </div>
 
         <button 
-           onClick={() => navigate('/settings/general')}
+           onClick={() => navigate('/settings/profile')}
            className="h-full w-12 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-[#1A1A1A] border-l border-gray-200 dark:border-[#262626] transition-colors"
          >
            <Settings size={18} className="text-gray-600 dark:text-white" />
@@ -202,7 +203,7 @@ const Topbar: React.FC<TopbarProps> = ({ toggleSidebar, collapsed }) => {
               <div>
                 <button 
                   onClick={() => {
-                    navigate('/settings/general');
+                    navigate('/settings/profile');
                     setIsProfileOpen(false);
                   }}
                   className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-[#1A1A1A] text-sm text-gray-700 dark:text-gray-200 transition-colors"

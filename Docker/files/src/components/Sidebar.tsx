@@ -8,6 +8,7 @@ import {
 import { BrandLogo } from './BrandLogo';
 import { useTranslation } from '../contexts/LanguageContext';
 import { TRANSITIONS } from '../constants/theme';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -16,11 +17,11 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
   const location = useLocation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const { t } = useTranslation();
-  const isSettingsMode = location.pathname.startsWith('/settings');
+  const isSettingsMode = location.pathname.includes('/settings');
 
-  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + '/');
+  const isActive = (path: string) => location.pathname.includes(path);
 
   return (
     <>
@@ -84,13 +85,13 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
               <button
                 onClick={() => navigate('/companies')}
                 className={`w-full flex items-center h-10 ${TRANSITIONS} ${collapsed ? 'justify-center px-0' : 'justify-between pl-5 pr-4'} ${
-                  location.pathname.startsWith('/companies')
+                  location.pathname.includes('/companies')
                     ? 'bg-gray-100 dark:bg-[#161616] font-bold text-[#161616] dark:text-white border-l-[3px] border-[#474D22]' 
                     : 'border-l-[3px] border-transparent text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#1A1A1A] hover:text-[#161616] dark:hover:text-white'
                 }`}
               >
                 <div className="flex items-center">
-                  <Building size={20} strokeWidth={2} className={`${collapsed ? '' : 'mr-3'} ${location.pathname.startsWith('/companies') ? 'text-[#474D22] dark:text-white' : ''}`} />
+                  <Building size={20} strokeWidth={2} className={`${collapsed ? '' : 'mr-3'} ${location.pathname.includes('/companies') ? 'text-[#474D22] dark:text-white' : ''}`} />
                   {!collapsed && <span className="text-sm font-medium">{t('companies')}</span>}
                 </div>
               </button>

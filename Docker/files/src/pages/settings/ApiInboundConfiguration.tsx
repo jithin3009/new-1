@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { PageHeader, Card, Button, Input } from '../../components/UI';
 import { Plus, Edit, Trash2, Copy, Check, Server, ArrowLeft, Terminal, Book, Search, FileText, ChevronDown, Lock, Globe, ExternalLink } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 interface Project {
   id: string;
@@ -15,7 +16,7 @@ interface Project {
 
 const ApiInboundConfiguration: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const [view, setView] = useState<'LIST' | 'FORM'>('LIST');
   const [projects, setProjects] = useState<Project[]>([
     { id: '1', name: 'test', clientId: 'e6m7JTwvtTg0buBEufXp3sYcWAH5k6GB75pTRojM', created: '04/11/2025, 15:20:37', lastUsed: '04/11/2025, 15:20:37' },

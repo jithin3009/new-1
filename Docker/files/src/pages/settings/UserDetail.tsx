@@ -7,10 +7,11 @@ import { usersData } from '../../data/users';
 import { invoiceData } from '../../data/invoices';
 import { BrandLogo } from '../../components/BrandLogo';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const UserDetail: React.FC = () => {
   const { userId } = useParams<{ userId: string }>();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const { t } = useTranslation();
 
   const user = usersData.find(u => u.id === userId);

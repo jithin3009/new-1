@@ -6,9 +6,10 @@ import { ChannelType } from '../../types';
 import { BrandLogo } from '../../components/BrandLogo';
 import { ListOrdered, ChevronUp, ChevronDown } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const ChannelPriority: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const { t } = useTranslation();
 
   // Mock initial state

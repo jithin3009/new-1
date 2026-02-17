@@ -5,10 +5,11 @@ import { BrandLogo } from '../components/BrandLogo';
 import { Button, Input, Card } from '../components/UI';
 import { Shield, Globe, Lock, User, Mail, ArrowRight } from '../components/Icons';
 import { useTranslation } from '../contexts/LanguageContext';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 const Signup: React.FC = () => {
   const { t, language, setLanguage } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {

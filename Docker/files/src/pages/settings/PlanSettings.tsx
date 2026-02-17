@@ -5,10 +5,11 @@ import { PageHeader, Card, Button, Table, Thead, Tbody, Tr, Th, Td } from '../..
 import { TrendingUp, CreditCard, ArrowUpRight, Zap } from '../../components/Icons';
 import { usageData } from '../../data/usage';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const PlanSettings: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const goBack = () => navigate('/dashboard');
 
   const invoices = [

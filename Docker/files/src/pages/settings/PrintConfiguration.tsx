@@ -7,9 +7,10 @@ import {
   Printer, Mail, Package, User, MapPin, TrendingUp
 } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const PrintConfiguration: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   const { t } = useTranslation();
   

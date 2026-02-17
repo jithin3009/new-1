@@ -16,6 +16,7 @@ import { transactionData } from '../data/transactions';
 import { usageData } from '../data/usage';
 import { topologyData } from '../data/topology';
 import { companiesData } from '../data/companies';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 type ChartPeriod = 'Week' | 'Month' | 'Year';
 
@@ -116,7 +117,7 @@ const TransactionVolumeChart: React.FC = () => {
 };
 
 const Dashboard: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   const [selectedPeriod, setSelectedPeriod] = useState<Period | 'Custom'>('Day');
   const [company, setCompany] = useState('OctoSuite Enterprise');

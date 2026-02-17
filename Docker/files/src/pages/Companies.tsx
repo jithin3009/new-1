@@ -7,9 +7,10 @@ import { companiesData } from '../data/companies';
 import { ChannelType } from '../types';
 import { BrandLogo } from '../components/BrandLogo';
 import { useTranslation } from '../contexts/LanguageContext';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 const Companies: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('All');

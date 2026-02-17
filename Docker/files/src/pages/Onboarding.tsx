@@ -10,11 +10,12 @@ import { BrandLogo } from '../components/BrandLogo';
 import { ChannelType } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { useTranslation } from '../contexts/LanguageContext';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 type Step = 'company' | 'intake' | 'distribution' | 'priority' | 'finalizing';
 
 const Onboarding: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   const { login, isAuthenticated } = useAuth();
   const { t } = useTranslation();

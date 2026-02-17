@@ -6,9 +6,10 @@ import {
   Check, AlertCircle, Eye, EyeOff
 } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const EmailConfiguration: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   const { t } = useTranslation();
 

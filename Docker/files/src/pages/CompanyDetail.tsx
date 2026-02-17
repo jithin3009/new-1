@@ -13,10 +13,11 @@ import { BrandLogo } from '../components/BrandLogo';
 import { ChannelType } from '../types';
 import { DocumentPreview } from '../components/DocumentPreview';
 import { useTranslation } from '../contexts/LanguageContext';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 const CompanyDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'INVOICES' | 'USERS' | 'CHANNELS'>('OVERVIEW');
   const [selectedInvoice, setSelectedInvoice] = useState<any>(null);

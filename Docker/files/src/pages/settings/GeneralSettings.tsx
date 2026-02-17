@@ -12,10 +12,11 @@ import { activityData, userStats, ActivityType } from '../../data/userActivity';
 import { usageData } from '../../data/usage';
 import { ChannelType } from '../../types';
 import { BrandLogo } from '../../components/BrandLogo';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const GeneralSettings: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   
   // Tab State

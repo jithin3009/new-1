@@ -6,9 +6,10 @@ import {
   Activity, User, Check, AlertCircle, FileText, Settings, Download, Lock, TrendingUp 
 } from '../components/Icons';
 import { activityData, userStats, ActivityType } from '../data/userActivity';
+import { useAdminNavigate } from '../hooks/useAdminNavigate';
 
 const UserActivityDashboard: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
 
   const getActivityIcon = (type: ActivityType) => {
     switch (type) {

@@ -4,10 +4,11 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { PageHeader, Card, Button, Input } from '../../components/UI';
 import { User, Eye, EyeOff, Key, Monitor } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const SftpConfiguration: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
 
   const queryParams = new URLSearchParams(location.search);

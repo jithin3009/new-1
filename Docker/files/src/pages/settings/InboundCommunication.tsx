@@ -4,10 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import { PageHeader, Card, Button, Table, Thead, Tbody, Tr, Th, Td, Input, Select } from '../../components/UI';
 import { Plus, Search, RefreshCw, SlidersHorizontal, Info, ChevronLeft, ChevronRight, User, Eye, EyeOff, Key, Monitor, Mail, Minus } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const InboundCommunication: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const [view, setView] = useState<'LIST' | 'FORM'>('LIST');
   const [globalSearch, setGlobalSearch] = useState('');
 

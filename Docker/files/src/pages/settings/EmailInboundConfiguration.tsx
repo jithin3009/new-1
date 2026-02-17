@@ -4,10 +4,11 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { PageHeader, Card, Button, Input, Select } from '../../components/UI';
 import { Info, Mail, Plus, Minus, ArrowLeft } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const EmailInboundConfiguration: React.FC = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   
   const queryParams = new URLSearchParams(location.search);

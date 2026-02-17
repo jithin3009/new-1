@@ -4,9 +4,10 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Card, Table, Thead, Tbody, Tr, Th, Td, PageHeader, Input, Button } from '../../components/UI';
 import { Search, Plus, ArrowUpRight, ArrowLeft, RefreshCw, ChevronDown, ArrowDownLeft, SlidersHorizontal } from '../../components/Icons';
 import { ediConnectionData } from '../../data/ediConnections';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 const EdiConfiguration: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   
   const queryParams = new URLSearchParams(location.search);

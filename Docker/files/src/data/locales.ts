@@ -297,7 +297,8 @@ export const translations = {
     project_name: "Project Name",
     what_happens_next: "What happens next?",
     api_next_step: "Once created, we'll generate a unique Client ID and Client Secret for this project. You'll need these credentials to authenticate your API requests.",
-    create_project: "Create Project"
+    create_project: "Create Project",
+    rest_api: "Rest API"
   },
   de: {
     dashboard: "Dashboard",
@@ -596,6 +597,7 @@ export const translations = {
     project_name: "Projektname",
     what_happens_next: "Was passiert als Nächstes?",
     api_next_step: "Nach der Erstellung generieren wir eine eindeutige Client-ID und ein Client-Secret für dieses Projekt. Sie benötigen diese Zugangsdaten, um Ihre API-Anfragen zu authentifizieren.",
-    create_project: "Projekt erstellen"
+    create_project: "Projekt erstellen",
+    rest_api: "Rest API"
   }
 };

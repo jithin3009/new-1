@@ -4,12 +4,13 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Card, Button, PageHeader, Input, Select } from '../../components/UI';
 import { Info, ArrowLeft, Check, Camera, Plus, ImageIcon } from '../../components/Icons';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useAdminNavigate } from '../../hooks/useAdminNavigate';
 
 type TabType = 'DETAILS' | 'BRANDING';
 type LangType = 'GERMAN' | 'FRENCH' | 'ITALIAN' | 'ENGLISH';
 
 const EBillConfiguration: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useAdminNavigate();
   const location = useLocation();
   const { t } = useTranslation();
   
