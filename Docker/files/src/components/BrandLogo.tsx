@@ -1,58 +1,40 @@
 
 import React from 'react';
 import { ChannelType } from '../types';
-import { Zap, FileText, Mail, Printer, Send, Archive, Server } from 'lucide-react';
-import { COLORS } from '../constants/theme';
+import { FileText, Mail, Printer, Zap } from 'lucide-react';
 
 interface BrandLogoProps {
-  type?: ChannelType | 'main';
+  type?: ChannelType | 'main' | string;
   size?: number;
   className?: string;
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({ type = 'main', size = 40, className = '' }) => {
-  const getLogoConfig = () => {
-    switch (type) {
-      case ChannelType.EDI:
-        return { color: COLORS.channel.edi, icon: Zap, label: 'CN' };
-      case ChannelType.EBILL:
-        return { color: COLORS.channel.ebill, icon: FileText, label: 'eB' };
-      case ChannelType.EMAIL:
-        return { color: '#2D5A27', icon: Mail, label: 'EM' }; // Darker green for contrast
-      case ChannelType.PRINT:
-        return { color: '#6A7328', icon: Printer, label: 'PR' }; // Olive for print
-      case ChannelType.EPOST:
-        return { color: '#4B5563', icon: Send, label: 'EP' }; // Slate for post
-      case ChannelType.SFTP:
-        return { color: '#666666', icon: Archive, label: 'FTP' }; // Gray for SFTP
-      case ChannelType.API:
-        return { color: '#333333', icon: Server, label: 'API' }; // Dark for API
-      case 'main':
-      default:
-        return { color: COLORS.brand.medium, icon: null, label: 'OS' };
-    }
-  };
-
-  const { color, icon: Icon, label } = getLogoConfig();
-
-  return (
-    <div 
-      className={`relative flex items-center justify-center shrink-0 ${className}`}
-      style={{ width: size, height: size }}
-    >
-      <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0">
-        {/* Changed rx from 10 to 0 for sharp corners */}
-        <rect width="40" height="40" rx="0" fill={color}/>
-        {type === 'main' ? (
-          <>
-            <path d="M20 10C14.4772 10 10 14.4772 10 20C10 25.5228 14.4772 30 20 30C25.5228 30 30 25.5228 30 20C30 14.4772 25.5228 10 20 10ZM20 13C23.866 13 27 16.134 27 20C27 23.866 23.866 27 20 27C16.134 27 13 20C13 16.134 16.134 13 20 13Z" fill="white" fillOpacity="0.4"/>
-            <circle cx="20" cy="20" r="4" fill="white"/>
-          </>
-        ) : null}
+  if (type === 'main') {
+    return (
+      <svg 
+        width={size} 
+        height={size} 
+        viewBox="0 0 40 40" 
+        fill="none" 
+        xmlns="http://www.w3.org/2000/svg" 
+        className={className}
+      >
+        <path d="M20 0C8.954 0 0 8.954 0 20s8.954 20 20 20 20-8.954 20-20S31.046 0 20 0zm0 36c-8.837 0-16-7.163-16-16S11.163 4 20 4s16 7.163 16 16-7.163 16-16 16z" fill="#474D22"/>
+        <path d="M20 10c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 16c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z" fill="#474D22"/>
+        <path d="M20 16c-2.209 0-4 1.791-4 4s1.791 4 4 4 4-1.791 4-4-1.791-4-4-4z" fill="#474D22"/>
       </svg>
-      {type !== 'main' && Icon && (
-        <Icon size={size * 0.5} className="text-white relative z-10" strokeWidth={2} />
-      )}
-    </div>
-  );
+    );
+  }
+
+  switch (type) {
+    case ChannelType.EMAIL:
+      return <Mail size={size} strokeWidth={1.5} className={`text-[#2D5A27] ${className}`} />;
+    case ChannelType.EBILL:
+      return <FileText size={size} strokeWidth={1.5} className={`text-[#474D22] ${className}`} />;
+    case ChannelType.PRINT:
+      return <Printer size={size} strokeWidth={1.5} className={`text-[#6A7328] ${className}`} />;
+    default:
+      return <Zap size={size} strokeWidth={1.5} className={`text-gray-300 ${className}`} />;
+  }
 };

@@ -29,19 +29,6 @@ export const invoiceData = [
     assignedTo: 'u2'
   },
   {
-    id: '3',
-    number: 'RE-01251',
-    date: '19.12.2025',
-    customer: 'Lonza AG',
-    title: 'Laboratory Service Agreement',
-    dueBy: '17.01.2026',
-    net: 4500.00,
-    gross: 4864.50,
-    channel: ChannelType.EDI,
-    status: 'sendable',
-    assignedTo: 'u1'
-  },
-  {
     id: '4',
     number: 'RE-01250',
     date: '18.12.2025',
@@ -81,19 +68,6 @@ export const invoiceData = [
     status: 'failed',
     failDate: '17.12.2025, 20:59:49',
     assignedTo: 'u1'
-  },
-  {
-    id: '7',
-    number: 'RE-01246',
-    date: '16.12.2025',
-    customer: 'ABB Schweiz AG',
-    title: 'Grid Management Services',
-    dueBy: '14.01.2026',
-    net: 12500.00,
-    gross: 13512.50,
-    channel: ChannelType.EDI,
-    status: 'completed',
-    assignedTo: 'u4'
   },
   {
     id: '13',
@@ -146,19 +120,6 @@ export const invoiceData = [
     channel: ChannelType.EBILL,
     status: 'completed',
     assignedTo: 'u4'
-  },
-  {
-    id: '11',
-    number: 'RE-01242',
-    date: '12.12.2025',
-    customer: 'SGS SA',
-    title: 'Certification Services',
-    dueBy: '10.01.2026',
-    net: 18500.00,
-    gross: 19998.50,
-    channel: ChannelType.EDI,
-    status: 'sendable',
-    assignedTo: 'u1'
   },
   {
     id: '12',

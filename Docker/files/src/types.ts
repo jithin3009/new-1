@@ -1,6 +1,5 @@
 export enum ChannelType {
   EMAIL = 'eMail',
-  EDI = 'Connectivity',
   EBILL = 'eBill',
   PRINT = 'Print',
   EPOST = 'ePost',
