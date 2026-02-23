@@ -173,10 +173,10 @@ const DigitalTransformationChart: React.FC = () => {
 
   // Colors
   const colors = {
-    ebill: '#0EA5E9', // Deep Sky Blue (unchanged)
-    email: '#10B981', // Emerald Green
-    print: '#8B5CF6', // Vivid Violet
-    line: '#F59E0B'   // Amber (warm contrast)
+    ebill: '#5abdeb', // Deep Sky Blue (unchanged)
+    email: '#a7dde4', // Emerald Green
+    print: '#b1bbeb', // Vivid Violet
+    line: '#E5A8A0'   // Amber (warm contrast)
   };
 
   const companyOptions = useMemo(() => ['All', ...companiesData.map(c => c.name)], []);
