@@ -75,7 +75,7 @@ const Topbar: React.FC<TopbarProps> = ({ toggleSidebar, collapsed }) => {
 
   const handleSignOut = () => {
     logout();
-    navigate('/login');
+    window.location.href = window.location.origin;
   };
 
   return (
