@@ -62,7 +62,7 @@ const InboundNode: React.FC<InboundNodeProps> = ({ incomingValue, outgoingValue,
         <div className="w-[180px] p-4 flex flex-col justify-between relative">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-1.5 h-1.5 rounded-full bg-brand-medium" />
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('intake_volume')}</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('intake_volume')}</p>
           </div>
           <div>
             <div className="flex items-baseline justify-between mb-1">
@@ -85,7 +85,7 @@ const InboundNode: React.FC<InboundNodeProps> = ({ incomingValue, outgoingValue,
         <div className="w-[180px] p-4 flex flex-col justify-between relative">
           <div className="flex items-center gap-2 mb-3">
             <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('effective_count')}</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">{t('outbound_count')}</p>
           </div>
           <div>
             <div className="flex items-baseline justify-between mb-1">
@@ -116,32 +116,41 @@ interface OutboundNodeProps {
   totalValue: string;
   effectiveValue: string;
   statusColor?: string;
+  fallbackValue?: string;
+  errorValue?: string;
 }
 
-const OutboundNode: React.FC<OutboundNodeProps> = ({ label, totalValue, effectiveValue, statusColor = '#71CFC4' }) => {
-  const { t } = useTranslation();
-  return (
-    <div className="bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-[#333] p-4 w-[240px] hover:border-brand-medium transition-colors relative group z-20 rounded-lg shadow-sm">
-      <div className="absolute left-[-5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-white border-2 border-brand-medium rounded-full z-30 hidden lg:block" />
-
-      <div className="flex items-center justify-between mb-3">
-        <p className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">{label}</p>
-        <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: statusColor }}></div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4 border-t border-gray-100 dark:border-[#333] pt-3">
-        <div>
-          <p className="text-[9px] text-gray-400 uppercase font-bold tracking-wider mb-0.5">{t('total')}</p>
-          <p className="text-lg font-medium text-brand-dark dark:text-white leading-none">{totalValue}</p>
-        </div>
-        <div className="border-l border-gray-100 dark:border-[#333] pl-4">
-          <p className="text-[9px] text-brand-medium uppercase font-bold tracking-wider mb-0.5">{t('effective')}</p>
-          <p className="text-lg font-medium text-brand-dark dark:text-white leading-none">{effectiveValue}</p>
-        </div>
-      </div>
+const OutboundNode: React.FC<OutboundNodeProps> = ({ label, totalValue, effectiveValue, statusColor = '#71CFC4', fallbackValue, errorValue }) => (
+  <div className="bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-[#333] p-4 w-[280px] hover:border-brand-medium transition-colors relative group z-20 rounded-lg shadow-sm">
+    <div className="absolute left-[-5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-white border-2 border-brand-medium rounded-full z-30 hidden lg:block" />
+    
+    <div className="flex items-center justify-between mb-3">
+      <p className="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">{label}</p>
+      <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: statusColor }}></div>
     </div>
-  );
-};
+    
+    <div className={`grid ${fallbackValue || errorValue ? 'grid-cols-3' : 'grid-cols-2'} gap-2 border-t border-gray-100 dark:border-[#333] pt-3`}>
+       <div>
+          <p className="text-[9px] text-gray-400 uppercase font-bold tracking-wider mb-0.5">TOTAL</p>
+          <p className="text-lg font-medium text-brand-dark dark:text-white leading-none">{totalValue}</p>
+       </div>
+       {(fallbackValue || errorValue) && (
+         <div className="border-l border-gray-100 dark:border-[#333] pl-2">
+            <p className={`text-[9px] uppercase font-bold tracking-wider mb-0.5 ${errorValue ? 'text-red-500' : 'text-orange-500'}`}>
+                {errorValue ? 'ERROR' : 'FALLBACK'}
+            </p>
+            <p className={`text-lg font-medium leading-none ${errorValue ? 'text-red-500' : 'text-orange-500'}`}>
+                {errorValue || fallbackValue}
+            </p>
+         </div>
+       )}
+       <div className="border-l border-gray-100 dark:border-[#333] pl-2">
+          <p className="text-[9px] text-brand-medium uppercase font-bold tracking-wider mb-0.5">EFFECTIVE</p>
+          <p className="text-lg font-medium text-brand-dark dark:text-white leading-none">{effectiveValue}</p>
+       </div>
+    </div>
+  </div>
+);
 
 const Dropdown: React.FC<{
   label: string;
@@ -401,16 +410,28 @@ const FlowDiagram: React.FC<FlowDiagramProps> = ({
   // Calculate Outgoing and Errors
   const { outgoingTotal, nodesWithMetrics, outgoingErrorRate } = useMemo(() => {
     const withMetrics = nodesToRender.map(node => {
-      // Pseudo-random error generation based on the value to keep it consistent-ish
-      const totalVal = parseInt(node.value.replace(/\./g, '')) || 0;
-      const errorCount = Math.floor(totalVal * 0.012) + (totalVal % 3); // Approx 1.2% errors + randomness
-      const effectiveVal = totalVal - errorCount;
+        const totalVal = parseInt(node.value.replace(/\./g, '')) || 0;
+        
+        let effectiveVal = totalVal;
+        let fallbackVal = 0;
+        let errorVal = 0;
 
-      return {
-        ...node,
-        totalValue: node.value,
-        effectiveValue: effectiveVal.toLocaleString().replace(/,/g, '.')
-      };
+        if (node.label === 'PHYSICAL PRINT') {
+             errorVal = Math.floor(totalVal * 0.012) + (totalVal % 3);
+             effectiveVal = totalVal - errorVal;
+        } else {
+             // For Ebill and Email, calculate fallback
+             fallbackVal = Math.floor(totalVal * 0.008) + (totalVal % 2);
+             effectiveVal = totalVal - fallbackVal;
+        }
+        
+        return { 
+            ...node, 
+            totalValue: node.value, 
+            effectiveValue: effectiveVal.toLocaleString().replace(/,/g, '.'),
+            fallbackValue: fallbackVal > 0 ? fallbackVal.toLocaleString().replace(/,/g, '.') : undefined,
+            errorValue: errorVal > 0 ? errorVal.toLocaleString().replace(/,/g, '.') : undefined
+        };
     });
 
     const totalOut = withMetrics.reduce((acc, curr) => {
@@ -620,6 +641,8 @@ const FlowDiagram: React.FC<FlowDiagramProps> = ({
                 totalValue={node.totalValue}
                 effectiveValue={node.effectiveValue}
                 statusColor={node.color}
+                fallbackValue={node.fallbackValue}
+                 errorValue={node.errorValue}
               />
             ))}
           </div>
