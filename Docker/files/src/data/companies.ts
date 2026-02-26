@@ -17,6 +17,7 @@ export interface Company {
   logo: string;
   transactionCount: number;
   automateProcess?: boolean; // Global automation setting
+  automatedChannelFallback?: boolean; 
   channels: {
     type: ChannelType;
     status: 'Active' | 'Inactive' | 'Pending';
@@ -46,6 +47,7 @@ export const companiesData: Company[] = [
     logo: 'GB',
     transactionCount: 12450,
     automateProcess: true,
+    automatedChannelFallback: true,
     channels: [
       { type: ChannelType.EBILL, status: 'Active', identifier: '41010000000000000' },
       { type: ChannelType.EMAIL, status: 'Active', identifier: 'invoice.ch@geberit.com' },
@@ -72,6 +74,7 @@ export const companiesData: Company[] = [
     logo: 'SK',
     transactionCount: 8920,
     automateProcess: false,
+    automatedChannelFallback: true,
     channels: [
       { type: ChannelType.EDI, status: 'Active', identifier: '7601000000001' },
       { type: ChannelType.EBILL, status: 'Inactive' },
@@ -96,6 +99,7 @@ export const companiesData: Company[] = [
     logo: 'LZ',
     transactionCount: 15600,
     automateProcess: true,
+    automatedChannelFallback: true,
     channels: [
       { type: ChannelType.EDI, status: 'Active', identifier: '7601000000002' },
       { type: ChannelType.EBILL, status: 'Active' },
@@ -121,6 +125,7 @@ export const companiesData: Company[] = [
     logo: 'SC',
     transactionCount: 42100,
     automateProcess: true,
+    automatedChannelFallback: true,
     channels: [
       { type: ChannelType.EBILL, status: 'Active' },
       { type: ChannelType.EDI, status: 'Active' },
@@ -146,6 +151,7 @@ export const companiesData: Company[] = [
     logo: 'MG',
     transactionCount: 210,
     automateProcess: false,
+    automatedChannelFallback: true,
     channels: [
       { type: ChannelType.EDI, status: 'Pending' },
       { type: ChannelType.EMAIL, status: 'Active' },

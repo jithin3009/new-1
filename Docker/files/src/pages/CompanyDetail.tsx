@@ -4,7 +4,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { PageHeader, Card, Table, Thead, Tbody, Tr, Th, Td, Button, Input, Toggle } from '../components/UI';
 import { 
   Building, MapPin, Mail, Globe, Shield, Check, AlertCircle, FileText, 
-  Users, Zap, Printer, ArrowUpRight, Send, Plus, Trash2, X, Save 
+  Users, Zap, Printer, ArrowUpRight, Send, Plus, Trash2, X, Save, 
+  RefreshCw
 } from '../components/Icons';
 import { companiesData, companyUsersData } from '../data/companies';
 import { invoiceData } from '../data/invoices';
@@ -21,7 +22,7 @@ const CompanyDetail: React.FC = () => {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<'OVERVIEW' | 'INVOICES' | 'USERS' | 'CHANNELS'>('OVERVIEW');
   const [selectedInvoice, setSelectedInvoice] = useState<any>(null);
-
+  const [isAutoChannel, setIsAutoChannel] = useState(true);
   // Local state for company data to allow toggling
   const [company, setCompany] = useState(companiesData.find(c => c.id === id));
 
@@ -70,6 +71,11 @@ const CompanyDetail: React.FC = () => {
   const toggleCompanyAutomation = () => {
     if (!company) return;
     setCompany({ ...company, automateProcess: !company.automateProcess });
+  };
+
+  const toggleChannelFallback = () => {
+    if (!company) return;
+    setCompany({ ...company, automatedChannelFallback: !company.automatedChannelFallback });
   };
 
   // Filtered Users Logic
@@ -124,7 +130,6 @@ const CompanyDetail: React.FC = () => {
     } else {
         const outboundMap: Record<string, string> = {
             [ChannelType.EBILL]: '/settings/channels/ebill',
-            [ChannelType.EDI]: '/settings/channels/edi',
             [ChannelType.EMAIL]: '/settings/channels/email',
             [ChannelType.PRINT]: '/settings/channels/print',
         };
@@ -630,6 +635,28 @@ const CompanyDetail: React.FC = () => {
              </div>
           </Card>
 
+          {/* Automated Channel Fallback Toggle */}
+          <Card className="p-6 mb-6 border-l-4 border-l-brand-dark bg-white dark:bg-[#1A1A1A] border-gray-200 dark:border-gray-800">
+             <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                   <div className="w-10 h-10 rounded-full bg-[#4ade80]/10 dark:bg-[#4ade80]/20 flex items-center justify-center text-[#16a34a] dark:text-[#4ade80]">
+                      <RefreshCw size={20} />
+                   </div>
+                   <div>
+                      <h4 className="font-bold text-brand-dark dark:text-white text-sm uppercase tracking-wider">{t('automated_channel_fallback')}</h4>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 max-w-xl">
+                        {t('auto_channel_fallback_desc')}
+                      </p>
+                   </div>
+                </div>
+                <Toggle 
+                   label={company.automatedChannelFallback ? 'ACTIVE' : 'INACTIVE'}
+                   enabled={!!company.automatedChannelFallback} 
+                   onChange={toggleChannelFallback} 
+                   labelClassName="!text-[#16a34a] dark:!text-[#4ade80] font-bold tracking-widest text-xs"
+                />
+             </div>
+          </Card>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {company.channels.filter(c => c.type !== ChannelType.EDI).map(channel => (
                 <Card key={channel.type} className={`p-6 border-l-4 ${channel.status === 'Active' ? 'border-l-brand-medium' : channel.status === 'Pending' ? 'border-l-yellow-500' : 'border-l-gray-300'}`}>
